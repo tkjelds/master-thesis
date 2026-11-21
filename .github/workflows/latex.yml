@@ -17,14 +17,16 @@ jobs:
       - name: Set up TeX Live for thesis
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: main.tex
+          root_file: thesis/main.tex
+          work_in_root_file_dir: true
           latexmk_use_lualatex: false
           latexmk_shell_escape: false
 
       - name: Set up TeX Live for preliminary problem statement
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: preliminary_problem_statement.tex
+          root_file: thesis/preliminary_problem_statement/preliminary_problem_statement.tex
+          work_in_root_file_dir: true
           latexmk_use_lualatex: false
           latexmk_shell_escape: false
 
@@ -32,10 +34,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: thesis
-          path: main.pdf
+          path: thesis/main.pdf
 
       - name: Upload PDF Preliminary Problem Statement
         uses: actions/upload-artifact@v4
         with:
           name: Preliminary_problem_statement(tokj@itu.dk)
-          path: preliminary_problem_statement.pdf
+          path: thesis/preliminary_problem_statement/preliminary_problem_statement.pdf
