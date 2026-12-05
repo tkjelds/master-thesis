@@ -44,9 +44,14 @@ clearly labeled alternative without changing the source thesis documents.
 
 ## Working rules
 
-- Do not edit LaTeX source or bibliography files. Provide writing feedback and
-  proposed text in a `session-feedback-{date}.md` file in the session feedback
-  folder instead.
+- In proposed LaTeX prose, put each sentence on its own source line, including
+  prose inside list items. Preserve paragraph breaks with blank lines; do not
+  insert `\\` merely to separate sentences. Do not split at abbreviations,
+  citation keys, or decimal points.
+- Do not edit LaTeX source or bibliography files. Save writing feedback and
+  proposed text in the repository-root `writing_feedback/` folder, using a
+  `session-feedback-{date}.md` filename. Create the folder if it does not
+  already exist.
 - When a request includes a section heading or TODO comment, suggest a useful
   opening, outline, or paragraph direction for that section.
 - Explain writing suggestions briefly and connect them to the relevant research
