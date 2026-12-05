@@ -26,8 +26,23 @@ applyTo: "**/*.tex,**/*.bib,.github/workflows/latex.yml"
 
 ## Conventions
 
+- In LaTeX prose, put each sentence on its own source line, including prose
+  inside list items. Preserve paragraph breaks with blank lines; do not insert
+  `\\` merely to separate sentences. Do not split at abbreviations, citation
+  keys, or decimal points.
 - Add shared thesis packages and bibliography configuration to
   `thesis/preamble.tex`; keep document structure and chapter inclusion in
   `thesis/main.tex`.
 - LaTeX build products are generated artifacts covered by `.gitignore`. Edit
   `.tex` and `.bib` sources rather than generated PDFs or auxiliary files.
+
+## Writing feedback
+
+- For thesis-writing feedback requests, use the existing `writing` custom agent
+  in `.github/agents/writing.agent.md` as the LaTeX feedback agent. These
+  instructions authorize spawning that agent for such requests.
+- Give the agent the requested files and a bounded feedback objective. Follow
+  its feedback-only rules; save its feedback in the repository-root
+  `writing_feedback/` folder, do not have it edit thesis sources or delegate
+  the same review again.
+- Formatting-only edits do not require a feedback-agent invocation.
