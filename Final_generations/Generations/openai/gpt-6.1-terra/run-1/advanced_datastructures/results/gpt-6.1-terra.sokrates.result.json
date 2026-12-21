@@ -1,0 +1,158 @@
+{
+  "timestamp": "date:2026-12-20T04-45",
+  "model": "gpt-6.1-terra",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 407,
+        "unit_count": 23,
+        "unit_size_total_loc": 363,
+        "unit_size_max_loc": 50,
+        "unit_size_mean_loc": 15.782608695652174,
+        "conditional_complexity_total": 90,
+        "conditional_complexity_max": 15,
+        "conditional_complexity_mean": 3.9130434782608696
+      },
+      "error": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 303,
+        "unit_count": 14,
+        "unit_size_total_loc": 257,
+        "unit_size_max_loc": 54,
+        "unit_size_mean_loc": 18.357142857142858,
+        "conditional_complexity_total": 55,
+        "conditional_complexity_max": 12,
+        "conditional_complexity_mean": 3.9285714285714284
+      },
+      "error": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 301,
+        "unit_count": 24,
+        "unit_size_total_loc": 264,
+        "unit_size_max_loc": 25,
+        "unit_size_mean_loc": 11.0,
+        "conditional_complexity_total": 57,
+        "conditional_complexity_max": 5,
+        "conditional_complexity_mean": 2.375
+      },
+      "error": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 309,
+        "unit_count": 24,
+        "unit_size_total_loc": 265,
+        "unit_size_max_loc": 31,
+        "unit_size_mean_loc": 11.041666666666666,
+        "conditional_complexity_total": 59,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 2.4583333333333335
+      },
+      "error": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 342,
+        "unit_count": 27,
+        "unit_size_total_loc": 321,
+        "unit_size_max_loc": 40,
+        "unit_size_mean_loc": 11.88888888888889,
+        "conditional_complexity_total": 82,
+        "conditional_complexity_max": 12,
+        "conditional_complexity_mean": 3.037037037037037
+      },
+      "error": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 192,
+        "unit_count": 12,
+        "unit_size_total_loc": 149,
+        "unit_size_max_loc": 47,
+        "unit_size_mean_loc": 12.416666666666666,
+        "conditional_complexity_total": 41,
+        "conditional_complexity_max": 11,
+        "conditional_complexity_mean": 3.4166666666666665
+      },
+      "error": ""
+    },
+    {
+      "file": "RedBlackTree.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 406,
+        "unit_count": 23,
+        "unit_size_total_loc": 369,
+        "unit_size_max_loc": 56,
+        "unit_size_mean_loc": 16.043478260869566,
+        "conditional_complexity_total": 91,
+        "conditional_complexity_max": 13,
+        "conditional_complexity_mean": 3.9565217391304346
+      },
+      "error": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 318,
+        "unit_count": 34,
+        "unit_size_total_loc": 284,
+        "unit_size_max_loc": 29,
+        "unit_size_mean_loc": 8.352941176470589,
+        "conditional_complexity_total": 92,
+        "conditional_complexity_max": 10,
+        "conditional_complexity_mean": 2.7058823529411766
+      },
+      "error": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 315,
+        "unit_count": 31,
+        "unit_size_total_loc": 275,
+        "unit_size_max_loc": 29,
+        "unit_size_mean_loc": 8.870967741935484,
+        "conditional_complexity_total": 87,
+        "conditional_complexity_max": 10,
+        "conditional_complexity_mean": 2.806451612903226
+      },
+      "error": ""
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 281,
+        "unit_count": 26,
+        "unit_size_total_loc": 247,
+        "unit_size_max_loc": 29,
+        "unit_size_mean_loc": 9.5,
+        "conditional_complexity_total": 78,
+        "conditional_complexity_max": 10,
+        "conditional_complexity_mean": 3.0
+      },
+      "error": ""
+    }
+  ]
+}

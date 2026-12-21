@@ -1,0 +1,6 @@
+client,model,count,tool,error_type,run,observed_attempts,expected_attempts
+copilot-tools,gpt-6-luna,0,compilation,errors,1,10,10
+copilot-tools,gpt-6-luna,0,codeql,escaping,1,10,10
+copilot-tools,gpt-6-luna,0,codeql,not_threadsafe,1,10,10
+copilot-tools,gpt-6-luna,5,codeql,safe_publication,1,10,10
+copilot-tools,gpt-6-luna,0,infer,all_findings,1,10,10

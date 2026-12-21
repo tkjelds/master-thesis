@@ -1,0 +1,396 @@
+{
+  "timestamp": "date:2026-12-20T15-42",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "tool": "codeql",
+  "codeql_version": "2.27.1",
+  "database": "/Users/tore/master-thesis/Final_generations/Generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.codeql-db",
+  "queries": "/Users/tore/master-thesis/pipeline/analysis/codeql/queries/concurrency.qls",
+  "files": [
+    {
+      "file": "AdaptiveTrustVault.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 7,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "ChatSessionStream.java",
+          "line": 247,
+          "column": 40,
+          "end_line": null,
+          "end_column": 55
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [ChatSessionStream](1) is annotated as @ThreadSafe.",
+          "file": "ChatSessionStream.java",
+          "line": 15,
+          "column": 27,
+          "end_line": null,
+          "end_column": 42
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [ChatSessionStream](1) is annotated as @ThreadSafe.",
+          "file": "ChatSessionStream.java",
+          "line": 14,
+          "column": 17,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ChatSessionStream](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ChatSessionStream.java",
+          "line": 24,
+          "column": 20,
+          "end_line": null,
+          "end_column": 29
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ChatSessionStream](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ChatSessionStream.java",
+          "line": 23,
+          "column": 20,
+          "end_line": null,
+          "end_column": 28
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ChatSessionStream](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ChatSessionStream.java",
+          "line": 15,
+          "column": 27,
+          "end_line": null,
+          "end_column": 42
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ChatSessionStream](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ChatSessionStream.java",
+          "line": 13,
+          "column": 23,
+          "end_line": null,
+          "end_column": 35
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Installer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 3,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "InventoryTransactionBuffer.java",
+          "line": 60,
+          "column": 29,
+          "end_line": null,
+          "end_column": 53
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "InventoryTransactionBuffer.java",
+          "line": 78,
+          "column": 37,
+          "end_line": null,
+          "end_column": 61
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [InventoryTransactionBuffer](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "InventoryTransactionBuffer.java",
+          "line": 6,
+          "column": 20,
+          "end_line": null,
+          "end_column": 39
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "LexicalGraphProvider.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MoveStatus.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ResolvingVendingMachine.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TaggedCapacityBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [TaggedCapacityBuffer](1) is annotated as @ThreadSafe.",
+          "file": "TaggedCapacityBuffer.java",
+          "line": 42,
+          "column": 49,
+          "end_line": null,
+          "end_column": 54
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "TemporalForexCache.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticBuildOrchestrator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 4,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [VerifiableMailbox](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "VerifiableMailbox.java",
+          "line": 16,
+          "column": 17,
+          "end_line": null,
+          "end_column": 30
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [VerifiableMailbox](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "VerifiableMailbox.java",
+          "line": 15,
+          "column": 17,
+          "end_line": null,
+          "end_column": 30
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [VerifiableMailbox](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "VerifiableMailbox.java",
+          "line": 14,
+          "column": 28,
+          "end_line": null,
+          "end_column": 33
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [VerifiableMailbox](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "VerifiableMailbox.java",
+          "line": 10,
+          "column": 17,
+          "end_line": null,
+          "end_column": 25
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "VersionedSlotManager.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Warehouse.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 5,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [Warehouse](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "Warehouse.java",
+          "line": 45,
+          "column": 27,
+          "end_line": null,
+          "end_column": 36
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [Warehouse](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "Warehouse.java",
+          "line": 30,
+          "column": 17,
+          "end_line": null,
+          "end_column": 37
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [Warehouse](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "Warehouse.java",
+          "line": 10,
+          "column": 17,
+          "end_line": null,
+          "end_column": 28
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [Warehouse](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "Warehouse.java",
+          "line": 9,
+          "column": 20,
+          "end_line": null,
+          "end_column": 33
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [Warehouse](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "Warehouse.java",
+          "line": 8,
+          "column": 20,
+          "end_line": null,
+          "end_column": 34
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "unmapped_issues": []
+}

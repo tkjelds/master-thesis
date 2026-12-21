@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "Bag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BoundedQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/ConcurrentDeque.java:65: error: cannot assign a value to final variable elements\n        elements = newElements;\n        ^\n1 error\n"
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/ConcurrentSet.java:51: error: missing return statement\n    }\n    ^\n1 error\n"
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LockFreeQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "MyPriorityQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "SkipListSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/SkipListSet.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "SynchronizedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/SynchronizedList.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "skip_list_map.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:182: error: cannot find symbol\n    public Set<K> keySet() {\n           ^\n  symbol:   class Set\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:195: error: cannot find symbol\n    public Collection<V> values() {\n           ^\n  symbol:   class Collection\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:208: error: cannot find symbol\n    public Set<Map.Entry<K, V>> entrySet() {\n           ^\n  symbol:   class Set\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:208: error: package Map does not exist\n    public Set<Map.Entry<K, V>> entrySet() {\n                  ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:161: error: cannot find symbol\n                throw new NoSuchElementException();\n                          ^\n  symbol:   class NoSuchElementException\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:175: error: cannot find symbol\n                throw new NoSuchElementException();\n                          ^\n  symbol:   class NoSuchElementException\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:184: error: cannot find symbol\n            Set<K> set = new HashSet<>();\n            ^\n  symbol:   class Set\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:184: error: cannot find symbol\n            Set<K> set = new HashSet<>();\n                             ^\n  symbol:   class HashSet\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:197: error: cannot find symbol\n            Collection<V> collection = new ArrayList<>();\n            ^\n  symbol:   class Collection\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:197: error: cannot find symbol\n            Collection<V> collection = new ArrayList<>();\n                                           ^\n  symbol:   class ArrayList\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:210: error: cannot find symbol\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n            ^\n  symbol:   class Set\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:210: error: package Map does not exist\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n                   ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:210: error: cannot find symbol\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n                                           ^\n  symbol:   class HashSet\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-3/datastructures/skip_list_map.java:213: error: package AbstractMap does not exist\n                set.add(new AbstractMap.SimpleEntry<>(current.key, current.value));\n                                       ^\n14 errors\n"
+    }
+  ]
+}

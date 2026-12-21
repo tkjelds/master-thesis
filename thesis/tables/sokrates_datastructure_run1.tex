@@ -1,0 +1,33 @@
+% Source: Final_generations/visualisation/errors.csv.
+% Sokrates structural metrics for Datastructure, run 1.
+\begin{table}[!htbp]
+    \centering
+    \caption{Sokrates structural metrics for Datastructure (run 1).}
+    \label{tab:sokrates-datastructure-run-1}
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrrrrr@{}}
+        \toprule
+        Client & Model & \shortstack{Programs\\($n$)} & \shortstack{Lines of\\code} & Units & \shortstack{Unit LOC\\total} & \shortstack{Unit LOC\\max} & \shortstack{Unit LOC\\mean} & \shortstack{Conditional\\complexity\\total} & \shortstack{Conditional\\complexity\\max} & \shortstack{Conditional\\complexity\\mean} \\
+        \midrule
+        Anthropic API & Claude Haiku 5.5 & 18 & 171.61 & 14.78 & 149.67 & 25.28 & 9.92 & 35.44 & 5.67 & 2.32 \\
+        Anthropic API & Claude Sonnet 5.5 & 18 & 195.61 & 15.06 & 162.89 & 28.83 & 10.95 & 42.94 & 7.33 & 2.87 \\
+        \midrule
+        OpenAI API & GPT-6 Luna & 17 & 164.18 & 12.29 & 135.12 & 26.71 & 10.86 & 33.35 & 6.65 & 2.74 \\
+        OpenAI API & GPT-6.1 Terra & 18 & 169.00 & 14.00 & 142.56 & 25.11 & 9.89 & 35.22 & 6.11 & 2.48 \\
+        \midrule
+        Harness & Claude Haiku 5.5 & 18 & 176.33 & 15.61 & 154.06 & 25.33 & 9.68 & 36.50 & 5.83 & 2.26 \\
+        Harness & Claude Sonnet 5.5 & 17 & 157.65 & 13.65 & 133.29 & 22.18 & 9.77 & 35.41 & 5.82 & 2.57 \\
+        Harness & GPT-6 Luna & 18 & 147.72 & 11.17 & 129.33 & 27.67 & 11.18 & 32.17 & 6.33 & 2.78 \\
+        Harness & GPT-6.1 Terra & 18 & 148.72 & 11.61 & 122.61 & 23.83 & 10.59 & 30.39 & 5.83 & 2.57 \\
+        \midrule
+        Local & Gemma 4 E4B & 18 & 97.28 & 7.83 & 82.28 & 20.94 & 10.78 & 21.00 & 5.56 & 2.84 \\
+        Local & Qwen2.5-Coder 7B Instruct (MLX) & 18 & 56.83 & 5.89 & 46.83 & 14.06 & 8.14 & 12.78 & 3.50 & 2.23 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Metrics are averaged across programs with successful Sokrates analyses in run 1; $n$ is the number of measured programs. These structural measures are descriptive, not quality scores.
+    \end{minipage}
+\end{table}

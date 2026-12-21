@@ -42,3 +42,89 @@ Follow with a short paragraph on the design strategies above and a closing trans
 The sentence fragments “Which describes its invariants and the post-conditions of its operations” and “Which is the case for compound actions” should be joined to their preceding sentences.
 The sentence beginning “A central threat to thread safety” repeats material from the JMM subsection and could be revised to make the data-race-versus-race-condition distinction instead.
 Correct the typo “concurrenct class.”
+
+# Feedback on the “Infer” subsubsection in `thesis/chapters/background.tex` (updated after revisions)
+
+## Resolved since the first review
+
+- Citations: RacerD scope now cites `infer-racerd`, the Starvation description cites `infer-starvation`, and `infer-issue-types` exists in `bibliography.bib`.
+- “manifest” is back to “summary”, and the grammar slips in the RacerD paragraph are fixed (“The tool computes”, “reuse”, “Facebook”, full stop).
+- The opening was split into two sentences, and the language list was replaced by “a multitude of languages, Java being one of them”.
+
+## Remaining issues
+
+1. **Opening sentence:** “a collection of static tool analysis tools” is still garbled.
+   Suggest “Infer is a framework of static analyzers.”
+   The next two sentences then repeat the same idea (“bundled as a single program… a collection of static analysis tools”); merge them.
+   Also use “null-pointer dereferences” instead of “null pointer de-references”, and fix “due to not every tool being able to analyse every language” (e.g. “because not every checker supports every language”).
+2. **Unsourced CI claim:** “runs as part of the continuous integration pipeline to check every code modification” is cited only to the homepage.
+   Soften it (“is used in Meta's continuous integration”) or cite the NFM 2015 paper (Calcagno et al.).
+3. **Draft placeholder left in the text:** “The issue types reported by these two tools can be found here (cite both racerd and starvation docs.)” and “The most prevalent errors for this thesis is:” must be rewritten.
+   Suggested: “The issue types of these checkers that correspond to the concurrency errors in Section~\ref{subsec:concurrency-errors} are listed below\cite{infer-racerd,infer-starvation,infer-issue-types}.”
+4. **Starvation scope:** The text still reduces the checker to deadlocks and blocking under a lock.
+   The docs also list `LOCK_ON_UI_THREAD`, `STRICT_MODE_VIOLATION`, `LOCKLESS_VIOLATION` and others.
+   State that the list is a selection relevant to the thesis, and say that the checker has further Android-specific categories.
+5. **No dedicated paper:** The earlier sentence saying that no paper exists was removed.
+   Consider keeping a short note, or just let the docs citations speak for themselves.
+6. **RacerD trigger wording:** “classes annotated as `@ThreadSafe` or that use `synchronized`” is fine, but say they are alternative triggers, and that RacerD does not prove absence of races.
+7. **Deployment claim:** “deployed internally at Facebook since 2017” is attributed only to the docs; check it against the RacerD paper and cite that.
+8. **List item grammar:** the `STARVATION` explanation still reads as a separate sentence; fold it into the item.
+9. **Framing:** state that these are analyzer-reported findings, not confirmed bugs.
+
+## Sources checked
+
+- Meta, [Starvation checker documentation](https://fbinfer.com/docs/checker-starvation), version 1.3.0.
+- Meta, [RacerD documentation](https://fbinfer.com/docs/checker-racerd), version 1.3.0.
+- Blackshear et al., “RacerD: Compositional Static Race Detection”, OOPSLA 2018, DOI: [10.1145/3276514](https://doi.org/10.1145/3276514).
+
+# Feedback on “Software quality metrics” in `thesis/chapters/background.tex`
+
+The section currently introduces software quality in a few general sentences, then ends with placeholder bullets under “Sokrates”.
+To make it a complete background section, define the quality concept first, explain why this thesis uses a limited set of source-code metrics, and then describe Sokrates and the exact metrics extracted by the pipeline.
+This material supports RQ.2, which concerns structural code-quality characteristics; keep it distinct from compilation, functional-correctness estimates, and CodeQL/Infer findings.
+
+## Recommended additions and structure
+
+1. **Give software quality an academic, explicitly scoped definition.**
+   Explain that quality is multidimensional and depends on the product properties and stakeholder needs being considered, rather than treating it as one universally agreed score.
+   Choose one principal framework to define the scope—for example, an appropriate edition of ISO/IEC 25010—and briefly note that McCall’s and Boehm’s models are earlier quality models, or use Kitchenham and Pfleeger to discuss the difficulty of defining quality.
+   Verify the edition, terminology, and bibliographic details of whichever source you cite; avoid listing several models without explaining which ideas matter to this study.
+   Then state that this section focuses narrowly on structural source-code indicators, not on all dimensions of software quality.
+
+2. **Introduce Sokrates and its role in the benchmark.**
+   Describe Sokrates as the source-code analysis tool used to obtain structural metrics, and cite the tool’s authoritative documentation or publication for its terminology and metric definitions.
+   Explain that the pipeline runs Sokrates on each generated Java file in isolation and extracts per-file data.
+   `pipeline/analysis/analyze.py` orchestrates the Sokrates step; the metric extraction is implemented in `pipeline/analysis/sokrates/analyzer.py`, and `pipeline/visualisation/extraction.py` carries the resulting fields into the analysis data.
+   Define what Sokrates means by a “unit” using the tool’s documentation rather than assuming it means only a method or class.
+
+3. **Describe exactly the eight metrics actually collected and why they are relevant.**
+   The pipeline records lines of code, unit count, and unit-size total, maximum, and mean in LOC.
+   It also records total, maximum, and mean conditional complexity, calculated from each unit’s Sokrates `mcCabeIndex`.
+   Explain that lines of code and unit count describe the amount and decomposition of source structure.
+   Unit-size maximum and mean can indicate whether code is concentrated in large units, while total unit size describes the aggregate size of the detected units.
+   Total, maximum, and mean conditional complexity describe the decision-structure burden across units and can help characterize code that may be harder to understand, test, or maintain.
+   Present these as plausible structural indicators, not as direct measurements of maintainability or overall quality.
+   Be precise that the pipeline sums and averages the per-unit LOC and `mcCabeIndex` values; the unit-size total is not simply another name for file-level LOC.
+   The per-unit complexity source field is named `mcCabeIndex`, so cite or verify Sokrates’ definition before equating it with a particular formal definition of cyclomatic complexity.
+   Maxima and means are absent when no units are detected, so do not imply those statistics always have values.
+
+4. **Add limitations and interpretation guidance.**
+   State that static metrics are indicators whose interpretation depends on context, language, unit definitions, and the task; they do not prove that code is correct, maintainable, or high quality.
+   Note that size and complexity tend to be related, so they should not be presented as wholly independent evidence or interpreted as causal effects.
+   Explain that totals can rise simply because a program contains more code or more units, while maxima and means answer different questions; compare them together and avoid unsupported universal “good” thresholds.
+   Clarify that these Sokrates measures characterize structure, not execution-time performance.
+
+## Suggested section flow
+
+Open with a concise, sourced definition of software quality and a sentence narrowing the discussion to structural source-code characteristics.
+Introduce Sokrates, its tool-defined units, and its per-file role in the pipeline.
+Use a compact table or grouped prose to define each collected measure and state what aspect of structure it can indicate.
+Close with the limitations above and a transition explaining that the thesis reports these as structural metrics, separately from correctness and concurrency-analysis outcomes.
+
+## Local language and draft issues
+
+- Correct “different things to to different individuals” by removing the duplicated “to” and tightening the phrasing.
+- Change “A organisation” to “An organisation” (or “An organization”, consistently with the thesis’s spelling convention).
+- “There have been several attempts made to formalize this concept” is wordy; state directly that researchers and standards bodies have proposed quality models.
+- Reconsider “metrics that can be directly computed and checked via static analysis tools”: it overstates what metrics establish, and the pipeline’s Sokrates measurements should be described as extracted structural indicators rather than quality checks.
+- Replace the nested placeholder bullets (“What does the metrics mean”, “What is useful about it”) and the empty list item with actual explanatory prose or remove them.

@@ -1,0 +1,483 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6.1-terra",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCollection.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentCounter.get()` indirectly reads without synchronization from `this.stripes.[_].value`, which races with the write in method `ConcurrentCounter.reset()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentCounter.get():long",
+          "file": "ConcurrentCounter.java",
+          "line": 50,
+          "column": -1,
+          "key": "ConcurrentCounter.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "590d09f875fe44779597f27477524e2e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentCounter.reset()` indirectly writes to field `this.stripes.[_].value` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentCounter.reset():void",
+          "file": "ConcurrentCounter.java",
+          "line": 54,
+          "column": -1,
+          "key": "ConcurrentCounter.java|reset|THREAD_SAFETY_VIOLATION",
+          "hash": "f2832307717e2f0710da4a6ccd060895"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDelayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 23,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.size()` reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.size():int",
+          "file": "ConcurrentList.java",
+          "line": 123,
+          "column": -1,
+          "key": "ConcurrentList.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "eb3f08149183a7ad6b95ac17e71e7222"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.isEmpty()` reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.isEmpty():boolean",
+          "file": "ConcurrentList.java",
+          "line": 132,
+          "column": -1,
+          "key": "ConcurrentList.java|isEmpty|THREAD_SAFETY_VIOLATION",
+          "hash": "5820e0c0fd947d0b3ee29f36b81b2645"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.get(...)` indirectly reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.get(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 142,
+          "column": -1,
+          "key": "ConcurrentList.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "13b26fbac0eeda7da2f5b798656083df"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.get(...)` reads with synchronization from `this.elements`, which races with the unsynchronized write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.get(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 144,
+          "column": -1,
+          "key": "ConcurrentList.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "531c553e027127819fdc6b19e91a056e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.set(...)` indirectly reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.set(int,java.lang.Object):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 155,
+          "column": -1,
+          "key": "ConcurrentList.java|set|THREAD_SAFETY_VIOLATION",
+          "hash": "69a096a9153cff5c165faa2e4f18408e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.set(...)` reads with synchronization from `this.elements`, which races with the unsynchronized write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.set(int,java.lang.Object):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 157,
+          "column": -1,
+          "key": "ConcurrentList.java|set|THREAD_SAFETY_VIOLATION",
+          "hash": "31bc9527f74aaf70996d763610b2aa7d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` indirectly writes to field `this.elements` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(java.lang.Object):boolean",
+          "file": "ConcurrentList.java",
+          "line": 169,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "961509fd80e40090f4926a62a5115617"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` writes to field `this.elements.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(java.lang.Object):boolean",
+          "file": "ConcurrentList.java",
+          "line": 170,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "9086e053049c8591ca443dd0ba2632bb"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` writes to field `this.size` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(java.lang.Object):boolean",
+          "file": "ConcurrentList.java",
+          "line": 171,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "2e5e3009d2f27e9a4e47abd35ce88484"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.add(...)` indirectly reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(int,java.lang.Object):void",
+          "file": "ConcurrentList.java",
+          "line": 181,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "be7b09c64c7f6c0fdc2cd54c916565be"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` indirectly writes to field `this.elements` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(int,java.lang.Object):void",
+          "file": "ConcurrentList.java",
+          "line": 182,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "961509fd80e40090f4926a62a5115617"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` writes to field `this.elements.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(int,java.lang.Object):void",
+          "file": "ConcurrentList.java",
+          "line": 184,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "9086e053049c8591ca443dd0ba2632bb"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.add(...)` writes to field `this.size` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.add(int,java.lang.Object):void",
+          "file": "ConcurrentList.java",
+          "line": 187,
+          "column": -1,
+          "key": "ConcurrentList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "2e5e3009d2f27e9a4e47abd35ce88484"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.remove(...)` indirectly reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.remove(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 197,
+          "column": -1,
+          "key": "ConcurrentList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "866408f73b44fb6e26ae52e6a364b8df"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.remove(...)` reads without synchronization from `this.elements`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.remove(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 198,
+          "column": -1,
+          "key": "ConcurrentList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "ae020c89c575891540f9ef6f35d897fe"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.remove(...)` writes to field `this.elements.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.remove(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 200,
+          "column": -1,
+          "key": "ConcurrentList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "b1246525108aa231379ff34686e8b46b"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.remove(...)` writes to field `this.size` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.remove(int):java.lang.Object",
+          "file": "ConcurrentList.java",
+          "line": 202,
+          "column": -1,
+          "key": "ConcurrentList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "36c1d109d82da410ddadd9543d2f294b"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.clear()` reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.clear():void",
+          "file": "ConcurrentList.java",
+          "line": 212,
+          "column": -1,
+          "key": "ConcurrentList.java|clear|THREAD_SAFETY_VIOLATION",
+          "hash": "2ccaacb294d25877263ead4715e46f10"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.clear()` reads without synchronization from `this.elements`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.clear():void",
+          "file": "ConcurrentList.java",
+          "line": 213,
+          "column": -1,
+          "key": "ConcurrentList.java|clear|THREAD_SAFETY_VIOLATION",
+          "hash": "21efabf97d18d3bc7cfd5282ea746905"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentList.clear()` writes to field `this.size` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.clear():void",
+          "file": "ConcurrentList.java",
+          "line": 215,
+          "column": -1,
+          "key": "ConcurrentList.java|clear|THREAD_SAFETY_VIOLATION",
+          "hash": "b4f67680af748eb38cba249332c12b78"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.snapshot()` reads without synchronization from `this.size`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.snapshot():java.lang.Object[]",
+          "file": "ConcurrentList.java",
+          "line": 227,
+          "column": -1,
+          "key": "ConcurrentList.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "6033fb1b4f438e8a9d3a3926b2a39e5f"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.snapshot()` reads without synchronization from `this.elements`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.snapshot():java.lang.Object[]",
+          "file": "ConcurrentList.java",
+          "line": 229,
+          "column": -1,
+          "key": "ConcurrentList.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "e4a7967eac8de6639c003272ed8433a6"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentList.toArray()` indirectly reads without synchronization from `this.elements`, which races with the write in method `ConcurrentList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentList.toArray():java.lang.Object[]",
+          "file": "ConcurrentList.java",
+          "line": 238,
+          "column": -1,
+          "key": "ConcurrentList.java|toArray|THREAD_SAFETY_VIOLATION",
+          "hash": "679b51baca074ffaa5f9f0f547544c18"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSkipListMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

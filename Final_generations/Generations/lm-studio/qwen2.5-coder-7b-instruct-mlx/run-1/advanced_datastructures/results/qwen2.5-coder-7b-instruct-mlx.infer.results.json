@@ -1,0 +1,92 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "BTree.java:241: error: non-static method maximumKeyCount(int) cannot be referenced from a static context\n            keys = (T[]) new Object[maximumKeyCount(minimumDegree)];\n                                    ^\nBTree.java:242: error: non-static variable minimumDegree cannot be referenced from a static context\n            children = (Node<T>[]) new Node[maximumKeyCount(minimumDegree) + 1];\n                                                            ^\nBTree.java:242: error: non-static method maximumKeyCount(int) cannot be referenced from a static context\n            children = (Node<T>[]) new Node[maximumKeyCount(minimumDegree) + 1];\n                                            ^\nBTree.java:247: error: non-static variable minimumDegree cannot be referenced from a static context\n            return count == maximumKeyCount(minimumDegree);\n                                            ^\nBTree.java:247: error: non-static method maximumKeyCount(int) cannot be referenced from a static context\n            return count == maximumKeyCount(minimumDegree);\n                            ^\n[loading /modules/java.base/java/lang/Number.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[total 115ms]\n20 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/java.smartcardio/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/util/concurrent/atomic/AtomicReference.class]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/SuppressWarnings.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking BinarySearchTree]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\nBinarySearchTree.java:19: error: missing method body, or declare abstract\n        int compare(T left, T right);\n            ^\n[loading /modules/java.base/java/lang/NullPointerException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[total 287ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.jdeps/module-info.class]\n[loading /modules/java.datatransfer/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/jdk.net/module-info.class]\n[loading /modules/java.sql.rowset/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\nHashedLinkedList.java:18: error: non-static type variable T cannot be referenced from a static context\n        T item;\n        ^\nHashedLinkedList.java:22: error: non-static type variable T cannot be referenced from a static context\n        Node(T item, Node next, Node prev) {\n             ^\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking HashedLinkedList]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Math.class]\n[loading /modules/java.base/java/lang/NullPointerException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/IndexOutOfBoundsException.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/String.class]\n[total 110ms]\n2 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "        if (handle == null || handle.heap != this || handle.index >= size) {\n                                                           ^\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\nIntervalHeap.java:144: error: index has private access in Handle\n        T item = items[handle.index];\n                             ^\nIntervalHeap.java:145: error: index has private access in Handle\n        items[handle.index] = items[--size];\n                    ^\nIntervalHeap.java:146: error: index has private access in Handle\n        swim(handle.index);\n                   ^\nIntervalHeap.java:147: error: index has private access in Handle\n        sink(handle.index);\n                   ^\nIntervalHeap.java:155: error: heap has private access in Handle\n        if (handle == null || handle.heap != this || handle.index >= size) {\n                                    ^\nIntervalHeap.java:155: error: index has private access in Handle\n        if (handle == null || handle.heap != this || handle.index >= size) {\n                                                           ^\nIntervalHeap.java:158: error: index has private access in Handle\n        T oldItem = items[handle.index];\n                                ^\nIntervalHeap.java:159: error: index has private access in Handle\n        items[handle.index] = item;\n                    ^\nIntervalHeap.java:160: error: index has private access in Handle\n        swim(handle.index);\n                   ^\nIntervalHeap.java:161: error: index has private access in Handle\n        sink(handle.index);\n                   ^\n[loading /modules/java.base/java/lang/IndexOutOfBoundsException.class]\n[total 85ms]\n13 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "MysteriousHashMap.java:126: error: cannot find symbol\n        public void forEach(BiConsumer<? super K, ? super V> consumer) {\n                            ^\n  symbol:   class BiConsumer\n  location: class Stripe\nMysteriousHashMap.java:126: error: non-static type variable K cannot be referenced from a static context\n        public void forEach(BiConsumer<? super K, ? super V> consumer) {\n                                               ^\nMysteriousHashMap.java:126: error: non-static type variable V cannot be referenced from a static context\n        public void forEach(BiConsumer<? super K, ? super V> consumer) {\n                                                          ^\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking MysteriousHashMap]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Math.class]\n[loading /modules/java.base/java/lang/Number.class]\nMysteriousHashMap.java:91: error: non-static type variable V cannot be referenced from a static context\n                V oldValue = get(key);\n                ^\nMysteriousHashMap.java:106: error: non-static type variable V cannot be referenced from a static context\n                        V oldValue = current.value;\n                        ^\nMysteriousHashMap.java:129: error: non-static type variable K cannot be referenced from a static context\n                consumer.accept((K) current.key, (V) current.value);\n                                 ^\nMysteriousHashMap.java:129: error: non-static type variable V cannot be referenced from a static context\n                consumer.accept((K) current.key, (V) current.value);\n                                                  ^\n[total 113ms]\n13 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "RedBlackTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:45: error: find(K) has private access in TreeDictionary\n        return tree.find(key);\n                   ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\n[loading /modules/java.base/java/lang/IndexOutOfBoundsException.class]\nTreeDictionary.java:50: error: entryAt(int) has private access in TreeDictionary\n        return tree.entryAt(index);\n                   ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\n[checking TreeDictionary]\nTreeDictionary.java:141: error: incompatible types: Object cannot be converted to K\n        int cmp = order.compare(key, node.key);\n                                         ^\n  where K is a type-variable:\n    K extends Object declared in class TreeDictionary\nTreeDictionary.java:151: error: incompatible types: Object cannot be converted to V\n            V oldValue = node.value;\n                             ^\n  where V is a type-variable:\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:205: error: incompatible types: Object cannot be converted to K\n        int cmp = order.compare(key, node.key);\n                                         ^\n  where K is a type-variable:\n    K extends Object declared in class TreeDictionary\n[total 108ms]\nNote: TreeDictionary.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n9 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "            int dir = dir(old.parent, old), parentColor = old.color;\n                                                             ^\nTreeSet.java:174: error: incompatible types: int cannot be converted to boolean\n            if (newChild != null) newChild.color = parentColor;\n                                                   ^\nTreeSet.java:189: error: cannot find symbol\n        Node<T> parent = x.parent, y = x.children[othDir];\n                                        ^\n  symbol:   variable children\n  location: variable x of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class TreeSet\nTreeSet.java:191: error: cannot find symbol\n        Node<T> tmp1 = y.children[othDir], tmp2 = parent.children[dir];\n                        ^\n  symbol:   variable children\n  location: variable y of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class TreeSet\nTreeSet.java:191: error: cannot find symbol\n        Node<T> tmp1 = y.children[othDir], tmp2 = parent.children[dir];\n                                                        ^\n  symbol:   variable children\n  location: variable parent of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class TreeSet\nTreeSet.java:202: error: cannot find symbol\n        if (parent != null) parent.children[dir] = newChild;\n                                  ^\n  symbol:   variable children\n  location: variable parent of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class TreeSet\n[loading /modules/java.base/java/lang/IndexOutOfBoundsException.class]\n[total 407ms]\n11 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    }
+  ]
+}

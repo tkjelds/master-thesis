@@ -1,0 +1,33 @@
+% Source: Final_generations/visualisation/errors.csv.
+% Sokrates structural metrics for Novel Problem, run 1.
+\begin{table}[!htbp]
+    \centering
+    \caption{Sokrates structural metrics for Novel Problem (run 1).}
+    \label{tab:sokrates-novel_problem-run-1}
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrrrrr@{}}
+        \toprule
+        Client & Model & \shortstack{Programs\\($n$)} & \shortstack{Lines of\\code} & Units & \shortstack{Unit LOC\\total} & \shortstack{Unit LOC\\max} & \shortstack{Unit LOC\\mean} & \shortstack{Conditional\\complexity\\total} & \shortstack{Conditional\\complexity\\max} & \shortstack{Conditional\\complexity\\mean} \\
+        \midrule
+        Anthropic API & Claude Haiku 5.5 & 20 & 243.30 & 16.85 & 168.40 & 32.40 & 10.27 & 44.35 & 8.20 & 2.69 \\
+        Anthropic API & Claude Sonnet 5.5 & 20 & 200.55 & 11.85 & 134.40 & 37.17 & 11.82 & 38.55 & 10.06 & 3.40 \\
+        \midrule
+        OpenAI API & GPT-6 Luna & 20 & 277.85 & 17.85 & 207.40 & 42.60 & 11.79 & 51.20 & 10.05 & 2.91 \\
+        OpenAI API & GPT-6.1 Terra & 20 & 260.70 & 16.40 & 195.90 & 43.65 & 13.01 & 50.85 & 11.30 & 3.35 \\
+        \midrule
+        Harness & Claude Haiku 5.5 & 20 & 245.70 & 18.55 & 179.85 & 33.30 & 9.97 & 47.55 & 8.05 & 2.64 \\
+        Harness & Claude Sonnet 5.5 & 20 & 181.80 & 9.35 & 121.80 & 44.45 & 18.05 & 37.45 & 12.20 & 5.09 \\
+        Harness & GPT-6 Luna & 20 & 267.95 & 18.65 & 203.80 & 38.95 & 11.30 & 51.40 & 10.30 & 2.85 \\
+        Harness & GPT-6.1 Terra & 20 & 241.85 & 12.65 & 173.85 & 43.50 & 13.87 & 45.85 & 11.65 & 3.66 \\
+        \midrule
+        Local & Gemma 4 E4B & 20 & 180.15 & 10.75 & 127.90 & 36.00 & 12.76 & 39.90 & 11.45 & 3.96 \\
+        Local & Qwen2.5-Coder 7B Instruct (MLX) & 20 & 117.45 & 9.20 & 80.75 & 22.45 & 9.72 & 24.80 & 6.95 & 3.07 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Metrics are averaged across programs with successful Sokrates analyses in run 1; $n$ is the number of measured programs. These structural measures are descriptive, not quality scores.
+    \end{minipage}
+\end{table}

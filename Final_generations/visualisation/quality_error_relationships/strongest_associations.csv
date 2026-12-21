@@ -1,0 +1,43 @@
+period,category,error_outcome,strongest_metric_by_abs_rho,spearman_rho,valid_program_configurations
+run_1,advanced_datastructures,Combined CodeQL + Infer findings,Mean unit size (LOC),0.384050,77
+run_1,advanced_datastructures,Compilation errors,Total unit size (LOC),-0.313430,100
+run_1,advanced_datastructures,CodeQL: escaping,Mean unit size (LOC),-0.155621,98
+run_1,advanced_datastructures,CodeQL: not thread-safe,Total unit size (LOC),0.399302,100
+run_1,advanced_datastructures,CodeQL: safe publication,Maximum conditional complexity,-0.231737,98
+run_1,advanced_datastructures,Infer: read/write race,Total unit size (LOC),0.480903,79
+run_1,advanced_datastructures,Infer: unprotected write,Total unit size (LOC),0.469541,79
+run_1,datastructures,Combined CodeQL + Infer findings,Maximum conditional complexity,-0.304763,169
+run_1,datastructures,Compilation errors,Mean conditional complexity,0.109294,178
+run_1,datastructures,CodeQL: escaping,Maximum unit size (LOC),0.051977,178
+run_1,datastructures,CodeQL: not thread-safe,Maximum conditional complexity,-0.131122,178
+run_1,datastructures,CodeQL: safe publication,Total conditional complexity,-0.302816,178
+run_1,datastructures,Infer: read/write race,Mean conditional complexity,-0.099864,169
+run_1,datastructures,Infer: unprotected write,Unit count,0.165958,169
+run_1,novel_problems,Combined CodeQL + Infer findings,Maximum conditional complexity,-0.312758,155
+run_1,novel_problems,Compilation errors,Lines of code (LOC),-0.387368,200
+run_1,novel_problems,CodeQL: escaping,,,200
+run_1,novel_problems,CodeQL: not thread-safe,Lines of code (LOC),0.318165,200
+run_1,novel_problems,CodeQL: safe publication,Mean conditional complexity,-0.340705,198
+run_1,novel_problems,Infer: read/write race,Total unit size (LOC),0.270955,157
+run_1,novel_problems,Infer: unprotected write,Total unit size (LOC),0.366769,157
+avg_runs_1_3,advanced_datastructures,Combined CodeQL + Infer findings,Mean unit size (LOC),0.504368,84
+avg_runs_1_3,advanced_datastructures,Compilation errors,Total unit size (LOC),-0.416430,100
+avg_runs_1_3,advanced_datastructures,CodeQL: escaping,Total unit size (LOC),-0.271001,100
+avg_runs_1_3,advanced_datastructures,CodeQL: not thread-safe,Mean unit size (LOC),0.422110,100
+avg_runs_1_3,advanced_datastructures,CodeQL: safe publication,Maximum conditional complexity,-0.464585,100
+avg_runs_1_3,advanced_datastructures,Infer: read/write race,Mean unit size (LOC),0.494759,84
+avg_runs_1_3,advanced_datastructures,Infer: unprotected write,Mean unit size (LOC),0.429365,84
+avg_runs_1_3,datastructures,Combined CodeQL + Infer findings,Maximum conditional complexity,-0.225934,178
+avg_runs_1_3,datastructures,Compilation errors,Mean conditional complexity,0.158659,180
+avg_runs_1_3,datastructures,CodeQL: escaping,Unit count,-0.200410,180
+avg_runs_1_3,datastructures,CodeQL: not thread-safe,Unit count,0.166689,180
+avg_runs_1_3,datastructures,CodeQL: safe publication,Unit count,-0.343899,180
+avg_runs_1_3,datastructures,Infer: read/write race,Unit count,0.086409,178
+avg_runs_1_3,datastructures,Infer: unprotected write,Unit count,0.270261,178
+avg_runs_1_3,novel_problems,Combined CodeQL + Infer findings,Unit count,0.290928,174
+avg_runs_1_3,novel_problems,Compilation errors,Lines of code (LOC),-0.525972,200
+avg_runs_1_3,novel_problems,CodeQL: escaping,Lines of code (LOC),-0.197694,200
+avg_runs_1_3,novel_problems,CodeQL: not thread-safe,Lines of code (LOC),0.353037,200
+avg_runs_1_3,novel_problems,CodeQL: safe publication,Mean conditional complexity,-0.344764,200
+avg_runs_1_3,novel_problems,Infer: read/write race,Total unit size (LOC),0.300641,174
+avg_runs_1_3,novel_problems,Infer: unprotected write,Total unit size (LOC),0.393085,174

@@ -1,0 +1,592 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6.1-terra",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "AdaptiveTrustVault.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "GomokuVersionState.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HarmonicBufferedStream.readChunk()` indirectly reads without synchronization from `this.listener`, which races with the write in method `HarmonicBufferedStream.close()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HarmonicBufferedStream.readChunk():byte[]",
+          "file": "HarmonicBufferedStream.java",
+          "line": 68,
+          "column": -1,
+          "key": "HarmonicBufferedStream.java|readChunk|THREAD_SAFETY_VIOLATION",
+          "hash": "aa8556df8751f490dbd04a7cf3024043"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HarmonicBufferedStream.close()` indirectly reads without synchronization from `this.listener`, which races with the write in method `HarmonicBufferedStream.close()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HarmonicBufferedStream.close():void",
+          "file": "HarmonicBufferedStream.java",
+          "line": 85,
+          "column": -1,
+          "key": "HarmonicBufferedStream.java|close|THREAD_SAFETY_VIOLATION",
+          "hash": "b933ce8d2b8ec64a60797513060b2239"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 12,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.child(...)` reads without synchronization from `this.childCount`, which races with the write in method `HierarchicalScheduler.child(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.child(java.lang.String):HierarchicalScheduler",
+          "file": "HierarchicalScheduler.java",
+          "line": 210,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|child|THREAD_SAFETY_VIOLATION",
+          "hash": "bebb99af4ddded3276f47cf4df95a7a8"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.child(...)` reads without synchronization from `this.children`, which races with the write in method `HierarchicalScheduler.child(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.child(java.lang.String):HierarchicalScheduler",
+          "file": "HierarchicalScheduler.java",
+          "line": 211,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|child|THREAD_SAFETY_VIOLATION",
+          "hash": "b8ab5d1b3f02ee54a9afe25e2104b1fb"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.child(...)` writes to field `this.children` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.child(java.lang.String):HierarchicalScheduler",
+          "file": "HierarchicalScheduler.java",
+          "line": 225,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|child|THREAD_SAFETY_VIOLATION",
+          "hash": "5f08cf9c4beb51dda3a88a7124da94dc"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.child(...)` writes to field `this.childCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.child(java.lang.String):HierarchicalScheduler",
+          "file": "HierarchicalScheduler.java",
+          "line": 227,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|child|THREAD_SAFETY_VIOLATION",
+          "hash": "5939fa6e151564321c92e7deba7e7075"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.reserve(...)` reads without synchronization from `this.reservationCount`, which races with the write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.reserve(long,long):long",
+          "file": "HierarchicalScheduler.java",
+          "line": 256,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|reserve|THREAD_SAFETY_VIOLATION",
+          "hash": "512f8c7b1ee8d974a13fcb28feb44dc9"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.reserve(...)` reads without synchronization from `this.reservations.[_]`, which races with the write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.reserve(long,long):long",
+          "file": "HierarchicalScheduler.java",
+          "line": 259,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|reserve|THREAD_SAFETY_VIOLATION",
+          "hash": "69451fcec8b641c83e12e81b02418491"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.reserve(...)` writes to field `this.reservations` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.reserve(long,long):long",
+          "file": "HierarchicalScheduler.java",
+          "line": 261,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|reserve|THREAD_SAFETY_VIOLATION",
+          "hash": "3de078d05f8f8a3454b4337832c19d97"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.reserve(...)` writes to field `this.reservationCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.reserve(long,long):long",
+          "file": "HierarchicalScheduler.java",
+          "line": 265,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|reserve|THREAD_SAFETY_VIOLATION",
+          "hash": "d8b6f320ca3244a22a5f434cc00ef5d2"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.cancel(...)` reads without synchronization from `this.reservationCount`, which races with the write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 275,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "80365ea7f42efc7b01d4d4b34350a03a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.cancel(...)` reads without synchronization from `this.reservations`, which races with the write in method `HierarchicalScheduler.reserve(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 276,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "063c555953b2d22e4bb3c58c07ec603f"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.cancel(...)` writes to field `this.reservationCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 277,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "5d83a7402cb101c30163bf87fb581333"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.cancel(...)` writes to field `this.reservations.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 281,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "3be437adbe9f20bea1c97c450d424f4d"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LexicalGraphProvider.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ResolvingVendingMachine.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 16,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.restock(...)` reads without synchronization from `this.reservedStock.[_]`, which races with the write in method `ResolvingVendingMachine.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.restock(int,int):void",
+          "file": "ResolvingVendingMachine.java",
+          "line": 114,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|restock|THREAD_SAFETY_VIOLATION",
+          "hash": "ab5a17ff43622e11dac8c7f1cb41be5f"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.restock(...)` writes to field `this.stock.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.restock(int,int):void",
+          "file": "ResolvingVendingMachine.java",
+          "line": 117,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|restock|THREAD_SAFETY_VIOLATION",
+          "hash": "37d65ac47cdc007d4f25f505ad06242b"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.insertFunds(...)` reads without synchronization from `this.funds`, which races with the write in method `ResolvingVendingMachine.insertFunds(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.insertFunds(long):void",
+          "file": "ResolvingVendingMachine.java",
+          "line": 129,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|insertFunds|THREAD_SAFETY_VIOLATION",
+          "hash": "c421c26431e372b744a0bacda1a27268"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.insertFunds(...)` writes to field `this.funds` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.insertFunds(long):void",
+          "file": "ResolvingVendingMachine.java",
+          "line": 132,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|insertFunds|THREAD_SAFETY_VIOLATION",
+          "hash": "f0717a46acb1a854a05c331984cf117d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` indirectly reads without synchronization from `this.buckets.[_]`, which races with the write in method `ResolvingVendingMachine.purchaseBundle(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 172,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "f287dcb33fa78453fa18e3168870664a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` reads without synchronization from `this.funds`, which races with the write in method `ResolvingVendingMachine.insertFunds(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 181,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "ec721c70766e1cf2cb4a0b0478fbb198"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` reads without synchronization from `this.stock.[_]`, which races with the write in method `ResolvingVendingMachine.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 183,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "e9125d10c3ba5e2b6770b067a805cf25"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` writes to field `this.buckets.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 188,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "dfdddbcca57a948c538319334f2da00c"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` writes to field `this.stock.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 194,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "9fd551ff3728cfc205212ab1d753f3d2"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` writes to field `this.reservedStock.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 195,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "b82f8a4ff68319cac701c8ab587890d5"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` writes to field `this.funds` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 198,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "210b3f053fbf0a2518293a4841621593"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.purchaseBundle(...)` writes to field `this.reservedFunds` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.purchaseBundle(long,int[]):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 199,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|purchaseBundle|THREAD_SAFETY_VIOLATION",
+          "hash": "ddc1f9b9afb576a6b0c06658e4b37700"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.cancel(...)` indirectly reads without synchronization from `this.buckets.[_]`, which races with the write in method `ResolvingVendingMachine.purchaseBundle(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.cancel(long):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 233,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "e27012318b64737407c706467db61259"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ResolvingVendingMachine.cancel(...)` indirectly writes to field `this.funds` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.cancel(long):boolean",
+          "file": "ResolvingVendingMachine.java",
+          "line": 237,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "defcbc6abdd3b2d07902d17103f8e14a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.snapshot()` reads without synchronization from `this.buckets.[_]`, which races with the write in method `ResolvingVendingMachine.purchaseBundle(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.snapshot():ResolvingVendingMachine$Snapshot",
+          "file": "ResolvingVendingMachine.java",
+          "line": 258,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "a3918143970da1bee07cae81bc087494"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ResolvingVendingMachine.snapshot()` reads without synchronization from `this.funds`, which races with the write in method `ResolvingVendingMachine.insertFunds(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ResolvingVendingMachine.snapshot():ResolvingVendingMachine$Snapshot",
+          "file": "ResolvingVendingMachine.java",
+          "line": 275,
+          "column": -1,
+          "key": "ResolvingVendingMachine.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "e530a9900196f062835c305dce4e0975"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `SecureMetricAggregator.removeExpired()` indirectly writes to field `this.stripes.[_].head` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SecureMetricAggregator.removeExpired():long",
+          "file": "SecureMetricAggregator.java",
+          "line": 95,
+          "column": -1,
+          "key": "SecureMetricAggregator.java|removeExpired|THREAD_SAFETY_VIOLATION",
+          "hash": "061339260ce24428ffcaea93e30c0363"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `SecureMetricAggregator.statistics()` indirectly writes to field `this.stripes.[_].head` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SecureMetricAggregator.statistics():SecureMetricAggregator$Statistics",
+          "file": "SecureMetricAggregator.java",
+          "line": 131,
+          "column": -1,
+          "key": "SecureMetricAggregator.java|statistics|THREAD_SAFETY_VIOLATION",
+          "hash": "1c22041f740a5304d3adabe92d408017"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "TaggedCapacityBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TemporalForexCache.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticBuildOrchestrator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "UserSpaceProvisioner.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "VersionedSlotManager.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Warehouse.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

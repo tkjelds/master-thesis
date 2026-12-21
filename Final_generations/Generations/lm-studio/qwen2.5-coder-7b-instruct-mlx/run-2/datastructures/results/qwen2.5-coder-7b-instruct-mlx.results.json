@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "Bag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BoundedConcurrentDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCollection.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentHashMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentHashMap.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java:83: error: cannot find symbol\n    public synchronized Iterator<E> iterator() {\n                        ^\n  symbol:   class Iterator\n  location: class ConcurrentList<E>\n  where E is a type-variable:\n    E extends Object declared in class ConcurrentList\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java:84: error: cannot find symbol\n        return new Iterator<E>() {\n                   ^\n  symbol:   class Iterator\n  location: class ConcurrentList<E>\n  where E is a type-variable:\n    E extends Object declared in class ConcurrentList\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java:87: error: method does not override or implement a method from a supertype\n            @Override\n            ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java:92: error: method does not override or implement a method from a supertype\n            @Override\n            ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java:100: error: method does not override or implement a method from a supertype\n            @Override\n            ^\nNote: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentList.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n5 errors\n"
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentSet.java:5: error: cannot find symbol\n    private final HashSet<E> set = new HashSet<>();\n                  ^\n  symbol:   class HashSet\n  location: class ConcurrentSet<E>\n  where E is a type-variable:\n    E extends Object declared in class ConcurrentSet\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentSet.java:5: error: cannot find symbol\n    private final HashSet<E> set = new HashSet<>();\n                                       ^\n  symbol:   class HashSet\n  location: class ConcurrentSet<E>\n  where E is a type-variable:\n    E extends Object declared in class ConcurrentSet\n2 errors\n"
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/ConcurrentStack.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "DelayQueue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:33: error: cannot find symbol\n                while (current.next != null && current.next.expireTime < node.expireTime) {\n                              ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:33: error: cannot find symbol\n                while (current.next != null && current.next.expireTime < node.expireTime) {\n                                                      ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:34: error: cannot find symbol\n                    current = current.next;\n                                     ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:36: error: cannot find symbol\n                Node<T> next = current.next;\n                                      ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:37: error: cannot find symbol\n                current.next = node;\n                       ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:38: error: cannot find symbol\n                node.next = next;\n                    ^\n  symbol:   variable next\n  location: variable node of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:51: error: cannot find symbol\n            head = head.next;\n                       ^\n  symbol:   variable next\n  location: variable head of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:68: error: cannot find symbol\n                while (current.next != null && current.next.expireTime < node.expireTime) {\n                              ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:68: error: cannot find symbol\n                while (current.next != null && current.next.expireTime < node.expireTime) {\n                                                      ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:69: error: cannot find symbol\n                    current = current.next;\n                                     ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:71: error: cannot find symbol\n                Node<T> next = current.next;\n                                      ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:72: error: cannot find symbol\n                current.next = node;\n                       ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:73: error: cannot find symbol\n                node.next = next;\n                    ^\n  symbol:   variable next\n  location: variable node of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:84: error: cannot find symbol\n            head = head.next;\n                       ^\n  symbol:   variable next\n  location: variable head of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/DelayQueue.java:99: error: cannot find symbol\n                current = current.next;\n                                 ^\n  symbol:   variable next\n  location: variable current of type Node<T>\n  where T is a type-variable:\n    T extends Object declared in class DelayQueue\n15 errors\n"
+    },
+    {
+      "file": "LinkedDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "PriorityQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "SkipListSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeCounter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "queue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "skip_list_map.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:22: error: generic array creation\n            this.next = new Node[level];\n                        ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:28: error: generic array creation\n            Node[] update = new Node[MAX_LEVEL];\n                            ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:45: error: cannot find symbol\n            for (int i = 0; i < newNode.level; i++) {\n                                       ^\n  symbol:   variable level\n  location: variable newNode of type SkipListMap<K,V>.Node\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:50: error: cannot find symbol\n            if (newNode.level > level) {\n                       ^\n  symbol:   variable level\n  location: variable newNode of type SkipListMap<K,V>.Node\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:51: error: cannot find symbol\n                for (int i = level; i < newNode.level; i++) {\n                                               ^\n  symbol:   variable level\n  location: variable newNode of type SkipListMap<K,V>.Node\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:54: error: cannot find symbol\n                level = newNode.level;\n                               ^\n  symbol:   variable level\n  location: variable newNode of type SkipListMap<K,V>.Node\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:81: error: generic array creation\n            Node[] update = new Node[MAX_LEVEL];\n                            ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/datastructures/skip_list_map.java:93: error: cannot find symbol\n                for (int i = 0; i < current.next[0].level; i++) {\n                                                   ^\n  symbol:   variable level\n  location: class SkipListMap<K,V>.Node\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\n8 errors\n"
+    }
+  ]
+}

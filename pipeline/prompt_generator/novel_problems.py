@@ -21,7 +21,7 @@ novel_problems = [
   by this node and returns whether it existed.
 - snapshot returns this subtree's node paths and reservations from one
   coherent observation. Returned arrays and records must not expose live
-  tree state. A single tree-wide coordinator monitor is permitted.
+  tree state.
 - Invalid names or intervals throw IllegalArgumentException without mutation.
   Concurrent parent/child reservations for overlapping intervals must never
   both succeed; do not hold node locks in inconsistent ancestor/child order.""",

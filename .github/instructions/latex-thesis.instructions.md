@@ -30,11 +30,31 @@ applyTo: "**/*.tex,**/*.bib,.github/workflows/latex.yml"
   inside list items. Preserve paragraph breaks with blank lines; do not insert
   `\\` merely to separate sentences. Do not split at abbreviations, citation
   keys, or decimal points.
+- Put a non-breaking space before every citation command, for example
+  `ConCur~\cite{huang2026concur}`, so a line never breaks between a word and
+  its citation. Write `et al.~\cite{...}`, not `et al. \cite{...}`.
+- When writing or editing thesis prose, first read
+  `thesis/chapters/background.tex` and `thesis/chapters/related_works.tex` and
+  match their writing style: plain academic prose, short factual sentences,
+  terms explained when first introduced, and a chapter intro that previews the
+  structure.
 - Add shared thesis packages and bibliography configuration to
   `thesis/preamble.tex`; keep document structure and chapter inclusion in
   `thesis/main.tex`.
 - LaTeX build products are generated artifacts covered by `.gitignore`. Edit
   `.tex` and `.bib` sources rather than generated PDFs or auxiliary files.
+- For results-related writing or review, consult
+  the fine-grained results in `Final_generations/visualisation/` and
+  validate claims against its CSVs and tables. These are the results presented
+  in the thesis; do not use coarse-grained data or the archived
+  coarse-versus-fine report as evidence. Keep Sokrates structural-quality
+  metrics separate from CodeQL/Infer findings, distinguish run 1 from the
+  runs 1–3 mean, and state analyzed-program denominators when interpreting
+  findings-per-analyzed-program rates.
+- For numerical result comparisons, follow
+  `.github/skills/results-analysis/SKILL.md` and use the
+  `.github/agents/results-analysis.agent.md`; use the `writing` agent for
+  thesis prose and section-level feedback.
 
 ## Writing feedback
 

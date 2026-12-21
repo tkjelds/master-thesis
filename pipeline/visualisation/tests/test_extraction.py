@@ -124,8 +124,8 @@ class ExtractionTests(unittest.TestCase):
             "codeql_issues": "2", "codeql_status": "success",
             "codeql_safe_publication": "1", "codeql_escaping": "1",
             "codeql_not_threadsafe": "0",
-            "infer_issues": "3", "infer_status": "success",
-            "infer_thread_safety_violation": "2", "infer_interface_not_thread_safe": "1",
+            "infer_issues": "2", "infer_status": "success",
+            "infer_thread_safety_violation": "2",
             "correctness_probability": "0.75", "correctness_status": "success",
             "sokrates_lines_of_code": "30", "sokrates_unit_count": "2",
             "sokrates_unit_size_total_loc": "20", "sokrates_unit_size_max_loc": "12",
@@ -243,14 +243,25 @@ class ExtractionTests(unittest.TestCase):
         self.add_program(filename="Missing.java", problem="missing", records={})
         rows, _ = self.extract()
         by_problem = {row["problem"]: row for row in rows}
-        for column, count in (
-            ("infer_thread_safety_violation", "2"),
-            ("infer_interface_not_thread_safe", "1"),
-        ):
-            self.assertEqual(by_problem["counter"][column], count)
-            self.assertEqual(by_problem["zero"][column], "0")
-            self.assertEqual(by_problem["failed"][column], "")
-            self.assertEqual(by_problem["missing"][column], "")
+        column = "infer_thread_safety_violation"
+        self.assertEqual(by_problem["counter"][column], "2")
+        self.assertEqual(by_problem["zero"][column], "0")
+        self.assertEqual(by_problem["failed"][column], "")
+        self.assertEqual(by_problem["missing"][column], "")
+        self.assertNotIn("infer_interface_not_thread_safe", by_problem["counter"])
+        self.assertEqual(by_problem["counter"]["infer_issues"], "2")
+
+    def test_interface_only_infer_report_counts_as_success_with_zero_findings(self):
+        reports = self.add_program(records={"infer": {
+            "analyzed": True, "issue_count": 1,
+            "issues": [{"bug_type": "INTERFACE_NOT_THREAD_SAFE"}],
+        }})
+        rows, _ = self.extract()
+        self.assertEqual(rows[0]["infer_issues"], "0")
+        self.assertEqual(rows[0]["infer_status"], "success")
+        self.assertNotIn("infer_interface_not_thread_safe", rows[0])
+        report = json.loads(reports["infer"].read_text(encoding="utf-8"))
+        self.assertEqual(report["files"][0]["issue_count"], 1)
 
     def test_splits_thread_safety_violations_by_qualifier_prefix_dynamically(self):
         issues = [
@@ -276,6 +287,9 @@ class ExtractionTests(unittest.TestCase):
             {"analyzed": True, "issue_count": 1, "issues": []},
             {"analyzed": True, "issue_count": 1, "issues": [{}]},
             {"analyzed": True, "issue_count": 1, "issues": [{"bug_type": ""}]},
+            {"analyzed": True, "issue_count": 0, "issues": [
+                {"bug_type": "INTERFACE_NOT_THREAD_SAFE"},
+            ]},
             {"analyzed": True, "issue_count": 2, "issues": [
                 {"bug_type": "FOO-BAR"}, {"bug_type": "FOO_BAR"},
             ]},

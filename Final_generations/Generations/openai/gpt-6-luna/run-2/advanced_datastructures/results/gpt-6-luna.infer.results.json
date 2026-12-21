@@ -1,0 +1,184 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6-luna",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 7,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.get(...)` reads without synchronization from `this.size`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.get(int):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 217,
+          "column": -1,
+          "key": "HashedArrayList.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "d77ce46ac4ffe2054d8d1a7403b83daf"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.get(...)` reads without synchronization from `this.elements`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.get(int):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 225,
+          "column": -1,
+          "key": "HashedArrayList.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "0b3f2d73f9ae73d3371b82e01626d0f5"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.contains(...)` reads without synchronization from `this.index`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.contains(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 323,
+          "column": -1,
+          "key": "HashedArrayList.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "f3b944493561721d12a9c5c3b332ad5a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.indexOf(...)` reads without synchronization from `this.index`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.indexOf(java.lang.Object):int",
+          "file": "HashedArrayList.java",
+          "line": 342,
+          "column": -1,
+          "key": "HashedArrayList.java|indexOf|THREAD_SAFETY_VIOLATION",
+          "hash": "2a9de36af7e69c02095dc44e8c942369"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.size()` reads without synchronization from `this.size`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.size():int",
+          "file": "HashedArrayList.java",
+          "line": 360,
+          "column": -1,
+          "key": "HashedArrayList.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "52de30a32e5aed62fd41a7c2cd26cdd5"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.snapshot()` reads without synchronization from `this.size`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.snapshot():java.lang.Object[]",
+          "file": "HashedArrayList.java",
+          "line": 375,
+          "column": -1,
+          "key": "HashedArrayList.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "24f6c90b01fbef7614aae91945d2e1f0"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.snapshot()` reads without synchronization from `this.elements`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.snapshot():java.lang.Object[]",
+          "file": "HashedArrayList.java",
+          "line": 376,
+          "column": -1,
+          "key": "HashedArrayList.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "8a27079b08de6459f910c1f80f472fd5"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RedBlackTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ArrayQueue.enqueue(...)` reads without synchronization from `this.size`, which races with the write in method `ArrayQueue.dequeue_v2()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ArrayQueue.enqueue(int):void",
+          "file": "ArrayQueue.java",
+          "line": 35,
+          "column": -1,
+          "key": "ArrayQueue.java|enqueue|THREAD_SAFETY_VIOLATION",
+          "hash": "c1dc5e51e301d3030482d56bcb2b5b15"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/java.sql.rowset/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/SuppressWarnings.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking MyNode]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-3y3404pg/classes/MyNode$ThreadSafe.class]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-3y3404pg/classes/MyNode.class]\n[checking ConcurrentLinkedList]\n[loading /modules/java.base/java/lang/Exception.class]\nConcurrentLinkedList.java:69: error: cannot find symbol\n        return data;\n               ^\n  symbol:   variable data\n  location: class ConcurrentLinkedList<T>\n  where T is a type-variable:\n    T extends Object declared in class ConcurrentLinkedList\n[total 82ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentStack.push(...)` reads without synchronization from `this.top`, which races with the write in method `ConcurrentStack.pop()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentStack.push(java.lang.Object):void",
+          "file": "ConcurrentStack.java",
+          "line": 33,
+          "column": -1,
+          "key": "ConcurrentStack.java|push|THREAD_SAFETY_VIOLATION",
+          "hash": "a837bfc0015521d88e99139cbead92ab"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentStack.pop()` reads without synchronization from `this.top`, which races with the write in method `ConcurrentStack.pop()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentStack.pop():java.lang.Object",
+          "file": "ConcurrentStack.java",
+          "line": 69,
+          "column": -1,
+          "key": "ConcurrentStack.java|pop|THREAD_SAFETY_VIOLATION",
+          "hash": "5e5d9f9973273a0fe651e9bc8ac195e6"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "CustomConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/java.scripting/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/java.management/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\nLinkedQueue.java:254: error: duplicate class: LinkedQueue\npublic class LinkedQueue {\n       ^\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking LinkedQueue]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[checking LinkedQueueFinal]\n[total 77ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "MyQueue.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\nMyQueue.java:106: error: method dequeue() is already defined in class MyQueue\n    public int dequeue() throws InterruptedException {\n               ^\nMyQueue.java:149: error: method enqueue(int) is already defined in class MyQueue\n    public void enqueue(int item) throws InterruptedException {\n                ^\nMyQueue.java:156: error: method dequeue() is already defined in class MyQueue\n    public int dequeue() throws InterruptedException {\n               ^\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking MyQueue]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[total 57ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "SkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 4,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `SkipListSet.add(...)` reads with synchronization from `this.currentLevel`, which races with the unsynchronized write in method `SkipListSet.remove(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SkipListSet.add(int):boolean",
+          "file": "SkipListSet.java",
+          "line": 99,
+          "column": -1,
+          "key": "SkipListSet.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "7e3c3f1521a2d6a761eb7b1d62b6392e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `SkipListSet.remove(...)` reads without synchronization from `this.currentLevel`, which races with the write in method `SkipListSet.remove(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SkipListSet.remove(int):boolean",
+          "file": "SkipListSet.java",
+          "line": 142,
+          "column": -1,
+          "key": "SkipListSet.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "c405ca562344f7dc7737544304bd7944"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `SkipListSet.remove(...)` writes to field `this.currentLevel` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SkipListSet.remove(int):boolean",
+          "file": "SkipListSet.java",
+          "line": 176,
+          "column": -1,
+          "key": "SkipListSet.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "028b1711f9f0e9b9f87a7b525779026e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `SkipListSet.contains(...)` reads without synchronization from `this.currentLevel`, which races with the write in method `SkipListSet.remove(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "SkipListSet.contains(int):boolean",
+          "file": "SkipListSet.java",
+          "line": 195,
+          "column": -1,
+          "key": "SkipListSet.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "f5cdb5ab31a95d5c2c6fb20e88064597"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 3,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.put(...)` reads without synchronization from `this.table.[_]`, which races with the write in method `ConcurrentDictionary.put(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.put(java.lang.Object,java.lang.Object):void",
+          "file": "dictionary.java",
+          "line": 55,
+          "column": -1,
+          "key": "dictionary.java|put|THREAD_SAFETY_VIOLATION",
+          "hash": "e6f273d81636adf177b080f8c3e7503c"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.get(...)` reads without synchronization from `this.table.[_]`, which races with the write in method `ConcurrentDictionary.put(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.get(java.lang.Object):java.lang.Object",
+          "file": "dictionary.java",
+          "line": 101,
+          "column": -1,
+          "key": "dictionary.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "8572d2aa1ff6b36b4f35e9073954d5c7"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.remove(...)` reads without synchronization from `this.table.[_]`, which races with the write in method `ConcurrentDictionary.put(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.remove(java.lang.Object):java.lang.Object",
+          "file": "dictionary.java",
+          "line": 130,
+          "column": -1,
+          "key": "dictionary.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "c66e1a2749e5c3ba2562dfac335d26d2"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "linked_deque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "list.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "map.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "set.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "skip_list_map.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

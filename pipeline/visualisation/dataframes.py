@@ -58,12 +58,13 @@ def _model_index(outcomes: pd.DataFrame) -> pd.MultiIndex:
 
 def _client_order(client: str) -> tuple[int, str]:
     priorities = {
-        "copilot-tools": 0,
-        "harness": 0,
+        "anthropic": 0,
         "openai": 1,
-        "anthropic": 2,
+        "copilot-tools": 2,
+        "harness": 2,
+        "lm-studio": 3,
     }
-    return priorities.get(client, 3), client
+    return priorities.get(client, 4), client
 
 
 def ordered_model_index(index: pd.MultiIndex) -> pd.MultiIndex:
@@ -462,13 +463,17 @@ def category_error_rates(
     *,
     average_runs: bool = False,
 ) -> pd.DataFrame:
-    """Summarise findings and analyzed-program rates by model and problem category."""
+    """Summarise findings and rates for compilable analyzed programs."""
     if tool not in ("codeql", "infer"):
         raise ValueError("tool must be 'codeql' or 'infer'")
     selected = outcomes.loc[
         outcomes["run"].le(3) if average_runs else outcomes["run"].eq(1)
     ].copy()
-    analyzed = selected[f"{tool}_status"].eq("success")
+    compilable = (
+        selected["compilation_status"].eq("success")
+        & selected["compilation_errors"].eq(0).fillna(False)
+    )
+    analyzed = selected[f"{tool}_status"].eq("success") & compilable
     selected["findings"] = pd.to_numeric(
         selected[f"{tool}_issues"], errors="coerce",
     ).where(analyzed)

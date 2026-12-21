@@ -1,0 +1,562 @@
+{
+  "anthropic": {
+    "claude-haiku-5-5": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/advanced_datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/advanced_datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/advanced_datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/advanced_datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/advanced_datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/advanced_datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/advanced_datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/advanced_datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/datastructures/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/datastructures/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/datastructures/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/datastructures/results/claude-haiku-5-5.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/novel_problems/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/novel_problems/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/novel_problems/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-1/novel_problems/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/novel_problems/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/novel_problems/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/novel_problems/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/novel_problems/results/claude-haiku-5-5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/novel_problems/results/claude-haiku-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/novel_problems/results/claude-haiku-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/novel_problems/results/claude-haiku-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-3/novel_problems/results/claude-haiku-5-5.sokrates.result.json"
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/advanced_datastructures/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/advanced_datastructures/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/advanced_datastructures/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/advanced_datastructures/results/claude-sonnet-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/advanced_datastructures/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/advanced_datastructures/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/advanced_datastructures/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/advanced_datastructures/results/claude-sonnet-5-5.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/datastructures/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/datastructures/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/datastructures/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/datastructures/results/claude-sonnet-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/datastructures/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/datastructures/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/datastructures/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/datastructures/results/claude-sonnet-5-5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/datastructures/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/datastructures/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/datastructures/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/datastructures/results/claude-sonnet-5-5.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/novel_problems/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/novel_problems/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/novel_problems/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/novel_problems/results/claude-sonnet-5-5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/novel_problems/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/novel_problems/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/novel_problems/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-2/novel_problems/results/claude-sonnet-5-5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/novel_problems/results/claude-sonnet-5-5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/novel_problems/results/claude-sonnet-5-5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/novel_problems/results/claude-sonnet-5-5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-3/novel_problems/results/claude-sonnet-5-5.sokrates.result.json"
+        }
+      }
+    }
+  },
+  "copilot-tools": {
+    "claude-haiku-5.5": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/advanced_datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/advanced_datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/advanced_datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/advanced_datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/advanced_datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/advanced_datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/advanced_datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/advanced_datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/advanced_datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/advanced_datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/advanced_datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/advanced_datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/datastructures/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/datastructures/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/datastructures/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/datastructures/results/claude-haiku-5.5.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/novel_problems/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/novel_problems/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/novel_problems/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-1/novel_problems/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/novel_problems/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/novel_problems/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/novel_problems/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-2/novel_problems/results/claude-haiku-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/novel_problems/results/claude-haiku-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/novel_problems/results/claude-haiku-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/novel_problems/results/claude-haiku-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-haiku-5.5/run-3/novel_problems/results/claude-haiku-5.5.sokrates.result.json"
+        }
+      }
+    },
+    "claude-sonnet-5.5": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/advanced_datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/advanced_datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/advanced_datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/advanced_datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/advanced_datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/advanced_datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/advanced_datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/advanced_datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/advanced_datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/advanced_datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/advanced_datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/advanced_datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/datastructures/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/datastructures/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/datastructures/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/datastructures/results/claude-sonnet-5.5.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/novel_problems/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/novel_problems/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/novel_problems/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-1/novel_problems/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/novel_problems/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/novel_problems/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/novel_problems/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-2/novel_problems/results/claude-sonnet-5.5.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/novel_problems/results/claude-sonnet-5.5.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/novel_problems/results/claude-sonnet-5.5.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/novel_problems/results/claude-sonnet-5.5.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/claude-sonnet-5.5/run-3/novel_problems/results/claude-sonnet-5.5.sokrates.result.json"
+        }
+      }
+    },
+    "gpt-6-luna": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/copilot-tools/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      }
+    }
+  },
+  "lm-studio": {
+    "google%2Fgemma-4-e4b@reasoning-off": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/advanced_datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/novel_problems/results/google%2Fgemma-4-e4b@reasoning-off.sokrates.result.json"
+        }
+      }
+    }
+  },
+  "openai": {
+    "gpt-6-luna": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/datastructures/results/gpt-6-luna.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-1/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-2/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6-luna/run-3/novel_problems/results/gpt-6-luna.sokrates.result.json"
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/advanced_datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      },
+      "datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/datastructures/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      },
+      "novel_problems": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-1/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-2/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/openai/gpt-6.1-terra/run-3/novel_problems/results/gpt-6.1-terra.sokrates.result.json"
+        }
+      }
+    }
+  }
+}

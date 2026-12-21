@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "files": [
+    {
+      "file": "ConcurrentBag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "CustomBlockingQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeSkipListSet.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/ThreadSafeSkipListSet.java:157: error: cannot find symbol\n            return nodeValue.compareTo(targetElement) < 0; // Assuming Comparable interface presence\n                            ^\n  symbol:   method compareTo(Object)\n  location: variable nodeValue of type Object\n1 error\n"
+    },
+    {
+      "file": "array_queue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "collection.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/collection.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "delay_queue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "deque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/dictionary.java:44: error: bad operand types for binary operator '*'\n        int h = 31 * (Object)key.hashCode();\n                   ^\n  first type:  int\n  second type: Object\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/dictionary.java:76: error: method equals in class Object cannot be applied to given types;\n                if (entry.key == key && Object.equals(entry.value, null)) { // Simplified comparison check\n                                              ^\n  required: Object\n  found:    Object,<null>\n  reason: actual and formal argument lists differ in length\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/dictionary.java:101: error: method equals in class Object cannot be applied to given types;\n                    if (Object.equals(entry.key, key)) {\n                              ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/dictionary.java:140: error: method equals in class Object cannot be applied to given types;\n                if (Object.equals(entry.key, key)) {\n                          ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\n4 errors\n"
+    },
+    {
+      "file": "linked_deque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "linked_list.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_list.java:55: error: incompatible types: ConcurrentLinkedList.SentinelNode cannot be converted to ConcurrentLinkedList.Node\n        Node current = head;\n                       ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_list.java:78: error: incompatible types: ConcurrentLinkedList.SentinelNode cannot be converted to ConcurrentLinkedList.Node\n        Node current = head; // Start traversal from the sentinel conceptually pointing to the first actual element\n                       ^\n2 errors\n"
+    },
+    {
+      "file": "linked_queue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:104: error: incompatible types: MyLinkedListQueue<T>.Node<CAP#1> cannot be converted to MyLinkedListQueue<T>.Node<T>\n            head = head.next;\n                       ^\n  where T is a type-variable:\n    T extends Object declared in class MyLinkedListQueue\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:143: error: incompatible types: MyLinkedListQueue<T>.Node<CAP#1> cannot be converted to MyLinkedListQueue<T>.Node<T>\n            head = head.next;\n                       ^\n  where T is a type-variable:\n    T extends Object declared in class MyLinkedListQueue\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:249: error: cannot infer type arguments for ThreadSafeQueue.Node<>\n        Node<Object> newNode = new Node<>();\n                               ^\n  reason: cannot infer type-variable(s) T\n    (actual and formal argument lists differ in length)\n  where T is a type-variable:\n    T extends Object declared in class ThreadSafeQueue.Node\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:284: error: incompatible types: ThreadSafeQueue.Node<CAP#1> cannot be converted to ThreadSafeQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:309: error: incompatible types: ThreadSafeQueue.Node<CAP#1> cannot be converted to ThreadSafeQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:349: error: cannot infer type arguments for ConcurrentLinkedListQueue.Node<>\n        Node<Object> newNode = new Node<>();\n                               ^\n  reason: cannot infer type-variable(s) T\n    (actual and formal argument lists differ in length)\n  where T is a type-variable:\n    T extends Object declared in class ConcurrentLinkedListQueue.Node\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:382: error: incompatible types: ConcurrentLinkedListQueue.Node<CAP#1> cannot be converted to ConcurrentLinkedListQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/linked_queue.java:406: error: incompatible types: ConcurrentLinkedListQueue.Node<CAP#1> cannot be converted to ConcurrentLinkedListQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\n8 errors\n"
+    },
+    {
+      "file": "list.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "map.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/map.java:63: error: method equals in class Object cannot be applied to given types;\n                if (keys[index] == null || Object.equals(keys[index], key)) {\n                                                 ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/map.java:91: error: method equals in class Object cannot be applied to given types;\n                if (keys[currentIndex] != null && Object.equals(keys[currentIndex], key)) {\n                                                        ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/map.java:122: error: method equals in class Object cannot be applied to given types;\n                if (Object.equals(keys[currentIndex], key)) {\n                          ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\n3 errors\n"
+    },
+    {
+      "file": "priority_queue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/priority_queue.java:57: error: cannot find symbol\n        while (k > 0 && compare((Object) this.heap[k], (Object) this.heap((k - 1) / 2)) >= 0) {\n                                                                    ^\n  symbol: method heap(int)\n1 error\n"
+    },
+    {
+      "file": "stack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

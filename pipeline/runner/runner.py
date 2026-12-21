@@ -297,22 +297,30 @@ def run(
 
 def default_clients() -> list[Client]:
     return [
-        # LMStudioClient(model="qwen/qwen3.5-9b", runs=TOTAL_RUNS, reasoning='off'),
-        # LMStudioClient(model="google/gemma-4-12b", runs=TOTAL_RUNS, reasoning='off'),
-        # LMStudioClient(model="qwen2.5-coder-7b-instruct-mlx", runs=TOTAL_RUNS, reasoning='off'),
+        OpenAIClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
+        OpenAIClient(model="gpt-6-luna", runs=TOTAL_RUNS),
+        AnthropicClient(model="claude-haiku-5-5", runs=TOTAL_RUNS),
+        AnthropicClient(model="claude-sonnet-5-5", runs=TOTAL_RUNS),
+        # LMStudioClient(model="qwen/qwen3.5-9b", runs=TOTAL_RUNS, reasoning="off"),
+        # LMStudioClient(model="google/gemma-4-12b", runs=TOTAL_RUNS, reasoning="off"),
+        # LMStudioClient(model="qwen2.5-coder-7b-instruct-mlx", runs=TOTAL_RUNS),
+        HarnessClient(model="gpt-6-luna", runs=TOTAL_RUNS),
+        HarnessClient(model="claude-haiku-5.5", runs=TOTAL_RUNS),
+        HarnessClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
+        HarnessClient(model="claude-sonnet-5.5", runs=TOTAL_RUNS),
         # HarnessClient(model="gpt-6.1-sol", runs=TOTAL_RUNS),
         # HarnessClient(model="claude-opus-5.5", runs=TOTAL_RUNS),
-        # LMStudioClient(model="qwen2.5-coder-7b-instruct-mlx", runs=TOTAL_RUNS),
-        # LMStudioClient(model="google/gemma-4-e4b", runs=TOTAL_RUNS, reasoning='off'),
-        AnthropicClient(model="claude-haiku-5-5", runs=TOTAL_RUNS, skip_runs=1),
-        AnthropicClient(model="claude-sonnet-5-5", runs=TOTAL_RUNS),
-        OpenAIClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
-        # CopilotClientNoTools(model="gpt-6-luna", runs=TOTAL_RUNS),
-        # HarnessClient(model="gpt-6-luna", runs=TOTAL_RUNS),
         # HarnessClient(model="gpt-5-mini", runs=TOTAL_RUNS),
-        # HarnessClient(model="claude-haiku-5.5", runs=TOTAL_RUNS),
-        # HarnessClient(model="claude-sonnet-5.5", runs=TOTAL_RUNS),
-        # HarnessClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
+        # CopilotClientNoTools(model="gpt-6-luna", runs=TOTAL_RUNS),
+        LMStudioClient(
+            model="qwen2.5-coder-7b-instruct-mlx",
+            runs=TOTAL_RUNS,
+        ),
+        LMStudioClient(
+            model="google/gemma-4-e4b",
+            runs=TOTAL_RUNS,
+            reasoning="off",
+        ),
     ]
 
 

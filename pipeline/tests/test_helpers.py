@@ -136,6 +136,14 @@ class HelperTests(unittest.TestCase):
             with self.assertRaises(NotADirectoryError):
                 discover_model_directories(Path(directory) / "missing")
 
+    def test_explicit_category_selects_only_that_instance_not_siblings_or_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory) / "client" / "model" / "run-1"
+            selected = model / "datastructures"
+            (selected / "results" / "model.codeql-db").mkdir(parents=True)
+            (model / "novel_problems").mkdir()
+            self.assertEqual(discover_model_directories(selected), [selected])
+
     def test_discovers_numbered_runs_and_legacy_sources_without_nested_results(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "files": [
+    {
+      "file": "ConcurrentMap.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/ConcurrentMap.java:35: error: incompatible types: possible lossy conversion from float to int\n        threshold = INITIAL_CAPACITY * (1 - 1 / LOAD_FACTOR); // Rough initial capacity info\n                                     ^\n1 error\n"
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "CustomBlockingQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "CustomConcurrentQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/LinkedDeque.java:308: error: method addFirst(Object) is already defined in class LinkedDeque\n    public void addFirst(Object item) { // Reusing the original signature\n                ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/LinkedDeque.java:312: error: method addLast(Object) is already defined in class LinkedDeque\n    public void addLast(Object item) { // Reusing the original signature\n                ^\n2 errors\n"
+    },
+    {
+      "file": "SkipListMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "SkipListSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "Solution.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "array_queue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "bag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "counter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "deque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "linked_list.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "linked_queue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "priority_queue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/priority_queue.java:100: error: ']' expected\n        while (k > 1 && heap[k].compareTo(heap[k / 2) ) < 0) {\n                                                    ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/priority_queue.java:100: error: illegal start of type\n        while (k > 1 && heap[k].compareTo(heap[k / 2) ) < 0) {\n                                                          ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-1/datastructures/priority_queue.java:151: error: invalid method declaration; return type required\n    public CustomPriorityQueue_Final(int capacity) {\n           ^\n3 errors\n"
+    },
+    {
+      "file": "stack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

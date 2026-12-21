@@ -1,0 +1,278 @@
+{
+  "timestamp": "date:2026-12-20T04-45",
+  "model": "gpt-6-luna",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 94,
+        "unit_count": 6,
+        "unit_size_total_loc": 82,
+        "unit_size_max_loc": 18,
+        "unit_size_mean_loc": 13.666666666666666,
+        "conditional_complexity_total": 14,
+        "conditional_complexity_max": 3,
+        "conditional_complexity_mean": 2.3333333333333335
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 185,
+        "unit_count": 13,
+        "unit_size_total_loc": 149,
+        "unit_size_max_loc": 19,
+        "unit_size_mean_loc": 11.461538461538462,
+        "conditional_complexity_total": 36,
+        "conditional_complexity_max": 5,
+        "conditional_complexity_mean": 2.769230769230769
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentCollection.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 125,
+        "unit_count": 11,
+        "unit_size_total_loc": 84,
+        "unit_size_max_loc": 21,
+        "unit_size_mean_loc": 7.636363636363637,
+        "conditional_complexity_total": 22,
+        "conditional_complexity_max": 4,
+        "conditional_complexity_mean": 2.0
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 189,
+        "unit_count": 15,
+        "unit_size_total_loc": 171,
+        "unit_size_max_loc": 19,
+        "unit_size_mean_loc": 11.4,
+        "conditional_complexity_total": 31,
+        "conditional_complexity_max": 3,
+        "conditional_complexity_mean": 2.066666666666667
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 137,
+        "unit_count": 13,
+        "unit_size_total_loc": 117,
+        "unit_size_max_loc": 21,
+        "unit_size_mean_loc": 9.0,
+        "conditional_complexity_total": 29,
+        "conditional_complexity_max": 4,
+        "conditional_complexity_mean": 2.230769230769231
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 287,
+        "unit_count": 16,
+        "unit_size_total_loc": 236,
+        "unit_size_max_loc": 43,
+        "unit_size_mean_loc": 14.75,
+        "conditional_complexity_total": 51,
+        "conditional_complexity_max": 8,
+        "conditional_complexity_mean": 3.1875
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 200,
+        "unit_count": 9,
+        "unit_size_total_loc": 187,
+        "unit_size_max_loc": 47,
+        "unit_size_mean_loc": 20.77777777777778,
+        "conditional_complexity_total": 43,
+        "conditional_complexity_max": 11,
+        "conditional_complexity_mean": 4.777777777777778
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 297,
+        "unit_count": 16,
+        "unit_size_total_loc": 252,
+        "unit_size_max_loc": 32,
+        "unit_size_mean_loc": 15.75,
+        "conditional_complexity_total": 45,
+        "conditional_complexity_max": 6,
+        "conditional_complexity_mean": 2.8125
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 136,
+        "unit_count": 13,
+        "unit_size_total_loc": 117,
+        "unit_size_max_loc": 21,
+        "unit_size_mean_loc": 9.0,
+        "conditional_complexity_total": 30,
+        "conditional_complexity_max": 4,
+        "conditional_complexity_mean": 2.3076923076923075
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 194,
+        "unit_count": 19,
+        "unit_size_total_loc": 181,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 9.526315789473685,
+        "conditional_complexity_total": 50,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 2.6315789473684212
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 74,
+        "unit_count": 8,
+        "unit_size_total_loc": 59,
+        "unit_size_max_loc": 13,
+        "unit_size_mean_loc": 7.375,
+        "conditional_complexity_total": 12,
+        "conditional_complexity_max": 2,
+        "conditional_complexity_mean": 1.5
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 109,
+        "unit_count": 12,
+        "unit_size_total_loc": 95,
+        "unit_size_max_loc": 20,
+        "unit_size_mean_loc": 7.916666666666667,
+        "conditional_complexity_total": 28,
+        "conditional_complexity_max": 4,
+        "conditional_complexity_mean": 2.3333333333333335
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 285,
+        "unit_count": 13,
+        "unit_size_total_loc": 197,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 15.153846153846153,
+        "conditional_complexity_total": 54,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 4.153846153846154
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 246,
+        "unit_count": 15,
+        "unit_size_total_loc": 168,
+        "unit_size_max_loc": 43,
+        "unit_size_mean_loc": 11.2,
+        "conditional_complexity_total": 52,
+        "conditional_complexity_max": 13,
+        "conditional_complexity_mean": 3.466666666666667
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 80,
+        "unit_count": 4,
+        "unit_size_total_loc": 66,
+        "unit_size_max_loc": 24,
+        "unit_size_mean_loc": 16.5,
+        "conditional_complexity_total": 17,
+        "conditional_complexity_max": 6,
+        "conditional_complexity_mean": 4.25
+      },
+      "error": ""
+    },
+    {
+      "file": "Counter.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 43,
+        "unit_count": 6,
+        "unit_size_total_loc": 36,
+        "unit_size_max_loc": 16,
+        "unit_size_mean_loc": 6.0,
+        "conditional_complexity_total": 10,
+        "conditional_complexity_max": 4,
+        "conditional_complexity_mean": 1.6666666666666667
+      },
+      "error": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 107,
+        "unit_count": 8,
+        "unit_size_total_loc": 90,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 11.25,
+        "conditional_complexity_total": 24,
+        "conditional_complexity_max": 8,
+        "conditional_complexity_mean": 3.0
+      },
+      "error": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 62,
+        "unit_count": 6,
+        "unit_size_total_loc": 47,
+        "unit_size_max_loc": 11,
+        "unit_size_mean_loc": 7.833333333333333,
+        "conditional_complexity_total": 10,
+        "conditional_complexity_max": 2,
+        "conditional_complexity_mean": 1.6666666666666667
+      },
+      "error": ""
+    }
+  ]
+}

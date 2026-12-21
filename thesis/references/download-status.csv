@@ -1,0 +1,43 @@
+key,kind,title,url,doi,arxiv,status,source_url,filename,pages,notes
+key,article,,,,,invalid_entry,,,,Placeholder entry: no title or identifiable publication.
+huang2026concur,article,CONCUR: Benchmarking LLMs for Concurrent Code Generation,,,2603.03683,downloaded,https://arxiv.org/pdf/2603.03683,huang2026concur.pdf,18,
+du2023classeval,article,ClassEval: A Manually-Crafted Benchmark for Evaluating LLMs on Class-level Code Generation,,,2308.01861,downloaded,https://arxiv.org/pdf/2308.01861,du2023classeval.pdf,12,
+chen2026classevalpro,article,ClassEval-Pro: A Cross-Domain Benchmark for Class-Level Code Generation,,,2604.26923,downloaded,https://arxiv.org/pdf/2604.26923,chen2026classevalpro.pdf,11,
+jåtten2025scalablethreadsafetyanalysisjava,misc,Scalable Thread-Safety Analysis of Java Classes with CodeQL,https://arxiv.org/abs/2509.02022,,2509.02022,downloaded,https://arxiv.org/pdf/2509.02022,jåtten2025scalablethreadsafetyanalysisjava.pdf,11,
+tihanyi2025secure,article,How secure is AI-generated code: a large-scale comparison of large language models,,,,downloaded,https://arxiv.org/pdf/2404.18353,tihanyi2025secure.pdf,47,
+jetbrains2025developer,techreport,The State of Developer Ecosystem 2025,https://devecosystem-2025.jetbrains.com/,,,web_only,https://devecosystem-2025.jetbrains.com/,,,Website/documentation entry; no original publication PDF identified.
+bianchi2017survey,article,A survey of recent trends in testing concurrent software systems,,,,downloaded,https://margara.faculty.polimi.it/papers/2017_tse_testing_concurrent_software.pdf,bianchi2017survey.pdf,40,
+al2010comparing,inproceedings,Comparing four static analysis tools for java concurrency bugs,,,,unavailable,,,,http://129.151.205.120/publications/grahn_2010_mcc.pdf: curl: (22) The requested URL returned error: 404
+zhang2026survey,article,A survey on large language models for software engineering,,,,downloaded,https://link.springer.com/content/pdf/10.1007/s11432-025-4670-0.pdf,zhang2026survey.pdf,52,
+bouzenia2024resource,inproceedings,Resource usage and optimization opportunities in workflows of GitHub actions,,,,downloaded,https://software-lab.org/publications/icse2024_workflows.pdf,bouzenia2024resource.pdf,12,
+goetz2006jcip,book,Java Concurrency in Practice,,,,unavailable,,,,Commercial book/standard; no authorized freely downloadable full PDF identified.
+lu2008learning,inproceedings,Learning from Mistakes: A Comprehensive Study on Real World Concurrency Bug Characteristics,,10.1145/1346281.1346323,,downloaded,https://pages.cs.wisc.edu/~shanlu/paper/asplos122-lu.pdf,lu2008learning.pdf,11,
+pylint,online,Pylint,https://pylint.readthedocs.io/,,,web_only,https://pylint.readthedocs.io/,,,Website/documentation entry; no original publication PDF identified.
+sonarqube,online,SonarQube,https://www.sonarsource.com/products/sonarqube/,,,web_only,https://www.sonarsource.com/products/sonarqube/,,,Website/documentation entry; no original publication PDF identified.
+infer,online,Infer,https://fbinfer.com/,,,web_only,https://fbinfer.com/,,,Website/documentation entry; no original publication PDF identified.
+codeql-about,online,About {CodeQL},https://codeql.github.com/docs/codeql-overview/about-codeql/,,,web_only,https://codeql.github.com/docs/codeql-overview/about-codeql/,,,Website/documentation entry; no original publication PDF identified.
+codeql-queries,online,About {CodeQL} Queries,https://codeql.github.com/docs/writing-codeql-queries/about-codeql-queries/,,,web_only,https://codeql.github.com/docs/writing-codeql-queries/about-codeql-queries/,,,Website/documentation entry; no original publication PDF identified.
+codeql-dataflow,online,About Data Flow Analysis,https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/,,,web_only,https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/,,,Website/documentation entry; no original publication PDF identified.
+codeql-suites,online,Creating {CodeQL} Query Suites,https://codeql.github.com/docs/codeql-cli/creating-codeql-query-suites/,,,web_only,https://codeql.github.com/docs/codeql-cli/creating-codeql-query-suites/,,,Website/documentation entry; no original publication PDF identified.
+avgustinov2016ql,inproceedings,{QL}: Object-oriented Queries on Relational Data,,10.4230/LIPIcs.ECOOP.2016.2,,downloaded,https://drops.dagstuhl.de/storage/00lipics/lipics-vol056-ecoop2016/LIPIcs.ECOOP.2016.2/LIPIcs.ECOOP.2016.2.pdf,avgustinov2016ql.pdf,26,
+infer-starvation,online,Infer: Starvation,https://fbinfer.com/docs/checker-starvation,,,web_only,https://fbinfer.com/docs/checker-starvation,,,Website/documentation entry; no original publication PDF identified.
+infer-racerd,online,Infer: {RacerD},https://fbinfer.com/docs/checker-racerd,,,web_only,https://fbinfer.com/docs/checker-racerd,,,Website/documentation entry; no original publication PDF identified.
+infer-issue-types,online,Infer: All Issue Types,https://fbinfer.com/docs/all-issue-types,,,web_only,https://fbinfer.com/docs/all-issue-types,,,Website/documentation entry; no original publication PDF identified.
+blackshear2018racerd,article,{RacerD}: Compositional Static Race Detection,https://dl.acm.org/doi/pdf/10.1145/3276514,10.1145/3276514,,downloaded,https://ilyasergey.net/papers/racerd-oopsla18.pdf,blackshear2018racerd.pdf,28,
+iso25010,techreport,{ISO/IEC 25010:2023} Systems and software engineering -- Systems and software Quality Requirements and Evaluation ({SQuaRE}) -- Product quality model,,,,unavailable,,,,Commercial book/standard; no authorized freely downloadable full PDF identified.
+kitchenham1996,article,Software Quality: The Elusive Target,,10.1109/52.476281,,unavailable,https://doi.org/10.1109/52.476281,,,https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=476281: Response is not a PDF
+boehm1976quantitative,inproceedings,Quantitative Evaluation of Software Quality,,,,unavailable,,,,No authorized freely accessible PDF identified after bibliographic and repository searches.
+mccabe1976complexity,article,A Complexity Measure,,10.1109/TSE.1976.233837,,unavailable,https://doi.org/10.1109/TSE.1976.233837,,,https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1702388: Response is not a PDF
+fenton2014metrics,book,Software Metrics: A Rigorous and Practical Approach,,,,unavailable,,,,Commercial book/standard; no authorized freely downloadable full PDF identified.
+visser2016building,book,"Building Maintainable Software, Java Edition: Ten Guidelines for Future-Proof Code",,,,unavailable,,,,Commercial book/standard; no authorized freely downloadable full PDF identified.
+sokrates,misc,{Sokrates}: Software Analytics Tool,,,,web_only,,,,Website/documentation entry; no original publication PDF identified.
+chen2021humaneval,article,Evaluating Large Language Models Trained on Code,,,2107.03374,downloaded,https://arxiv.org/pdf/2107.03374,chen2021humaneval.pdf,35,
+jimenez2024swebench,inproceedings,{SWE-bench}: Can Language Models Resolve Real-World {GitHub} Issues?,,,2310.06770,downloaded,https://arxiv.org/pdf/2310.06770,jimenez2024swebench.pdf,52,
+white2025livebench,inproceedings,"{LiveBench}: A Challenging, Contamination-Limited {LLM} Benchmark",,,2406.19314,downloaded,https://arxiv.org/pdf/2406.19314,white2025livebench.pdf,37,
+chang2024survey,article,A Survey on Evaluation of Large Language Models,,10.1145/3641289,,downloaded,https://arxiv.org/pdf/2307.03109,chang2024survey.pdf,45,
+ni2025benchmarksurvey,article,A Survey on Large Language Model Benchmarks,,,2508.15361,downloaded,https://arxiv.org/pdf/2508.15361,ni2025benchmarksurvey.pdf,54,
+paul2024benchmarks,article,Benchmarks and Metrics for Evaluations of Code Generation: A Critical Review,,,2406.12655,downloaded,https://arxiv.org/pdf/2406.12655,paul2024benchmarks.pdf,8,
+dellacqua2023jagged,article,Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality,,10.2139/ssrn.4573321,,downloaded,https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf,dellacqua2023jagged.pdf,58,
+akhtar2026benchmarkplateau,article,When {AI} Benchmarks Plateau: A Systematic Study of Benchmark Saturation,,,2602.16763,downloaded,https://arxiv.org/pdf/2602.16763,akhtar2026benchmarkplateau.pdf,28,
+verga2024replacing,article,Replacing Judges with Juries: Evaluating {LLM} Generations with a Panel of Diverse Models,,,2404.18796,downloaded,https://arxiv.org/pdf/2404.18796,verga2024replacing.pdf,17,
+zheng2023judging,inproceedings,Judging {LLM}-as-a-Judge with {MT}-Bench and Chatbot Arena,,,2306.05685,downloaded,https://arxiv.org/pdf/2306.05685,zheng2023judging.pdf,29,

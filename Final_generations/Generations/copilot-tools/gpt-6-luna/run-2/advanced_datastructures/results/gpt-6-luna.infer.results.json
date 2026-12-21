@@ -1,0 +1,119 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6-luna",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.contains(...)` reads without synchronization from `this.buckets`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.contains(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 152,
+          "column": -1,
+          "key": "HashedArrayList.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "2957a03d43e6f88a2d56b7115e457886"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.indexOf(...)` reads without synchronization from `this.buckets`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.indexOf(java.lang.Object):int",
+          "file": "HashedArrayList.java",
+          "line": 160,
+          "column": -1,
+          "key": "HashedArrayList.java|indexOf|THREAD_SAFETY_VIOLATION",
+          "hash": "78d8ffcf1e33004a6e98c7db1b21ec35"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RedBlackTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:264: error: non-static method node(K,V,Node<K,V>,Node<K,V>,boolean) cannot be referenced from a static context\n        return TreeDictionary.node(right.key, right.value, left, right.right, node.red);\n                             ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:269: error: non-static method node(K,V,Node<K,V>,Node<K,V>,boolean) cannot be referenced from a static context\n        Node<K, V> right = TreeDictionary.node(node.key, node.value, left.right,\n                                         ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:271: error: non-static method node(K,V,Node<K,V>,Node<K,V>,boolean) cannot be referenced from a static context\n        return TreeDictionary.node(left.key, left.value, left.left, right, node.red);\n                             ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:275: error: non-static method node(K,V,Node<K,V>,Node<K,V>,boolean) cannot be referenced from a static context\n        return TreeDictionary.node(node.key, node.value, toggle(node.left),\n                             ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\nTreeDictionary.java:280: error: non-static method node(K,V,Node<K,V>,Node<K,V>,boolean) cannot be referenced from a static context\n        return TreeDictionary.node(node.key, node.value, node.left, node.right, red);\n                             ^\n  where K,V are type-variables:\n    K extends Object declared in class TreeDictionary\n    V extends Object declared in class TreeDictionary\n[total 109ms]\nNote: TreeDictionary.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n6 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

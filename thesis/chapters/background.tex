@@ -65,7 +65,13 @@ Between threads, however, there is no such guarantee, and operations a1, b1, and
 To control this, programs use synchronization primitives, such as locks, which allow only one thread at a time to execute a protected section of code, as well as condition variables, semaphores, and atomic variables~\cite{goetz2006jcip}.
 Used correctly, these restrict the possible interleavings to those the programmer intended, but used incorrectly they can introduce errors that are hard to reproduce, since they depend on the timing of a particular execution.
 Two further concerns are how an object is made visible to other threads, known as safe publication, and how the internal state of a class is kept private so that other threads cannot reach it without going through its synchronization~\cite{goetz2006jcip}.
-This section introduces the concurrency model of Java, what it means for a program to be thread-safe, and the concurrency errors investigated in this thesis.
+
+Concurrency implementation strategies can also differ in their granularity.
+Coarse-grained synchronization protects a large portion of a data structure or class with a single lock, which simplifies coordination but can prevent independent operations from executing concurrently, and when taken to extremes can make a program functionally sequential.
+Fine-grained synchronization uses separate locks for different parts of the shared state, allowing independent operations to proceed concurrently but making it more difficult to preserve consistency.
+Generally, the task of a developer is to balance complexity, while achieving the performance gains that concurrency and parallelism brings.
+
+The following section introduces the concurrency model of Java, what it means for a program to be thread-safe, and the concurrency errors investigated in this thesis.
 
 \subsection{Java memory model}
 The work done in this thesis is based on generation of concurrent Java class files, therefore it is prudent to get a base understanding of the Java memory model.
@@ -136,13 +142,13 @@ A data race occurs when two threads access the same variable, at least one of th
 Since the JMM then permits a read to observe a stale value, or a value written out of program order, the outcome of the program depends on the timing of the threads.
 A class that contains a data race cannot satisfy Goetz's definition, as its behavior then depends on the scheduling and interleaving of the threads that access it.
 
-Data race freedom is also the definition used for thread-safety that CodeQL static analysis tool was build on\cite{jåtten2025scalablethreadsafetyanalysisjava}.
+Data race freedom is also the definition used for thread-safety that CodeQL static analysis tool was build on~\cite{jåtten2025scalablethreadsafetyanalysisjava}.
 There are many ways in which a class can accidentally allow such an execution, for example by leaving a field unprotected, publishing an object unsafely, or exposing mutable state.
 
 \subsection{Concurrency errors}
 \label{subsec:concurrency-errors}
 Ensuring that a class is thread-safe is a difficult task for developers.
-There is a large variety of concurrency bugs, as has been investigated by Lu  et al. \cite{lu2008learning}.
+There is a large variety of concurrency bugs, as has been investigated by Lu  et al.~\cite{lu2008learning}.
 The concurrency errors that are investigated by static analysis tools are: Data races, inconsistent locking, Unsafe publication, Escaping state, deadlock and starvation. 
 What follows is a description of each error, with a code example where it aids understanding.
 
@@ -227,10 +233,6 @@ class Transfer {
 If one thread calls \texttt{left} and acquires \texttt{a} while another thread calls \texttt{right} and acquires \texttt{b}, each thread then waits forever for the lock held by the other.
 The usual remedy is to impose a global order in which all threads acquire locks.
 
-\subsubsection{Starvation}
-Starvation occurs when a thread is perpetually denied access to a shared resource it needs in order to make progress~\cite[sec.~10.3.1]{goetz2006jcip}.
-A common cause is a thread that holds a lock while performing a long-running or blocking operation, which keeps other threads that need the lock waiting for as long as the operation lasts.
-
 \section{Static-analysis tools}
 In the context of programming and software development, A static analysis tools examines source code without executing it.
 Different static analysis tools serve different purposes and aims, with some focusing on specific bug patters, while others focus on stylistic aspect of the code. 
@@ -239,13 +241,35 @@ They are designed to catch errors and bugs, before the file is ever executed.
 As a result of their speed, they are often included safety checks of a CI/CD pipeline, where they assist in automating code quality and safety checks.
 
 Static analysis tools work differently depending on their purpose and the language they are made for.
-Linters such as Pylint for Python and ESLint for JavaScript mainly check the code against a set of rules for style and common programming mistakes, while platforms such as SonarQube apply such rules across many languages and track code quality over time.
-Other tools perform a deeper semantic analysis, following how data and control flow through a program in order to find bugs that span several methods or classes.
-Infer and CodeQL, the two tools used in this thesis, belong to this latter category.
-Infer analyzes each method separately and combines summaries of the methods it calls, which allows it to scale to large code bases, while CodeQL extracts the code into a database that is queried with its own declarative query language.
+Linters such as Pylint for Python check the code for errors, violations of a coding standard, and code smells without running it~\cite{pylint}.
+On a technicla level, a linter first parses the source code into an abstract syntax tree (AST)
+An AST is a representation of the syntactic structure of the program, the linter then runs a set of checkers that visit the nodes of the tree and report those matching an identified problematic pattern.
+Some static analysis tools also allow developers to write their own checkers, which can help maintain a specific coding standard across teams.
 
-\subsubsection{Infer}
-Infer reports the concurrency errors described in Section~\ref{subsec:concurrency-errors} under the following issue types:
+Other tools perform a deeper semantic analysis that goes beyond matching patterns in individual syntax nodes.
+They build models of the program, such as control-flow graphs that describe the possible orders in which statements can execute, and track how data flows along these paths and across method calls
+This allows them to find bugs that span several methods or classes.
+Infer and CodeQL, the two tools used in this thesis, belong to this latter category.
+
+\subsection{Infer}
+Infer is a collection of static tool analysis tools for a multitude of languages, Java being one of them.
+It was developed at Facebook, now Meta, where it runs as part of the continuous integration pipeline to check every code modification~\cite{infer}.
+Infer is bundled as a single program, but it contains a collection of static analysis tools, that each target a specific class of bugs.
+Infer allows different static analysis tools to be enabled, partly, due to not every tool being able to analyze every language.
+Unlike the linters described above, these checkers can reason about bugs that involve multiple methods in different files.
+For this thesis, two checkers were chosen as they directly involve concurrency, namely RacerD and the starvation checker.
+
+RacerD is a compositional data race detector for Java, developed by Blackshear et al. and published in 2018~\cite{blackshear2018racerd}.
+The tool computes a summary for each method, detailing the fields the method accesses together with the locks held and the threads it may run on.
+The tool can then reuse these summaries at call sites instead of reanalyzing the called methods.
+This makes the analysis fast enough to analyze code changes in a continuous integration environment, and it has been deployed internally at Facebook since 2017.
+RacerD only analyzes code that it believes may run concurrently, meaning classes that are annotated as \texttt{@ThreadSafe} or that use locks through the \texttt{synchronized} keyword~\cite{infer-racerd}.
+
+The starvation checker instead detects situations where no progress is made because of concurrency errors, such as deadlocks or blocking operations performed while holding a lock~\cite{infer-starvation}.
+The issue types reported by these two tools are documented in the RacerD and starvation checker documentation~\cite{infer-racerd,infer-starvation}.
+
+\begin{comment}
+The issue types most relevant to this thesis, and how they connect to the concurrency errors from the earlier section\ref{subsec:concurrency-errors} that they report, are the following:
 \begin{itemize}
 	\item \texttt{THREAD\_SAFETY\_VIOLATION} reports data races.
 	\item \texttt{LOCK\_\allowbreak CONSISTENCY\_\allowbreak VIOLATION} reports inconsistent locking.
@@ -253,23 +277,73 @@ Infer reports the concurrency errors described in Section~\ref{subsec:concurrenc
 	\item \texttt{STARVATION} reports starvation.
 	It focuses on cases where a thread may be blocked for an unbounded time, for example by performing a blocking operation, such as I/O, \texttt{Thread.sleep}, or waiting on a future, while holding a lock that other threads need.
 \end{itemize}
+\end{comment}
 
-\subsubsection{CodeQL}
+\subsection{CodeQL}
+CodeQL is the second static analysis tool that is used.
+It is developed and maintained by GitHub~\cite{codeql-about}.
+CodeQL is a logic programming language, and its query language QL is declarative and object-oriented, compiling to Datalog~\cite{avgustinov2016ql,jåtten2025scalablethreadsafetyanalysisjava}.
+CodeQL works by constructing a database with a relational representation of the program, it contains the abstract syntax tree, name binding, and type information~\cite{codeql-about,avgustinov2016ql}.
+For compiled languages such as Java, the database is created by an extractor that observes the build of the project~\cite{codeql-about}.
+
+After the creation of the database developers are able to write queries that check certain conditions.
+The queries build on standard libraries that wrap the database and provide building blocks for static analysis, such as predicates for recognizing field accesses at the level of syntax, and predicates for control flow, for example whether one control-flow node dominates another~\cite{codeql-queries,jåtten2025scalablethreadsafetyanalysisjava}.
+These libraries were designed to detect security vulnerabilities, but they can be reused to express other properties~\cite{jåtten2025scalablethreadsafetyanalysisjava}.
+Data flow analysis lets a query track how values move from a source to an endpoint within a method or across method calls.
+This makes possible to express conditions that span several methods~\cite{codeql-dataflow}.
+
+The queries used for this benchmark originate from Jåtten et al., who encode a set of properties to ensure thread safety of Java classes~\cite{jåtten2025scalablethreadsafetyanalysisjava}.
+The queries identify classes that developers have marked as thread-safe with the \texttt{@ThreadSafe} annotation, but that are not thread-safe according to the Java memory model.
+
+\begin{comment}
 CodeQL reports the concurrency errors described in Section~\ref{subsec:concurrency-errors} with the following queries:
 \begin{itemize}
 	\item \texttt{java/\allowbreak not-threadsafe} reports inconsistent locking.
 	\item \texttt{java/safe-publication} reports unsafe publication.
 	\item \texttt{java/escaping} reports escaping mutable state.
 	It flags fields of thread-safe classes that are non-private and neither \texttt{final} nor \texttt{volatile}.
-\end{itemize} \subsection{Software quality}
-\begin{itemize}
-	\item{Sokrates}
-		\begin{itemize}
-			\item{What does the metrics mean}
-			\item{What is useful about it}
-		\end{itemize}
 \end{itemize}
-\begin{itemize}
-	\item{}
-	
-\end{itemize}
+\end{comment}
+
+\section{Software quality metrics}
+Software quality is a multidimensional concept that means different things to different individuals~\cite{kitchenham1996}.
+A user may care about reliability and up-time.
+A developer might care about maintainability.
+An organisation could care about costs.
+There have been several attempts to formalise this concept.
+Early quality models decomposed quality into a hierarchy of attributes that are refined into measurable criteria~\cite{boehm1976quantitative}.
+ISO/IEC25010 later standardised these as a set of product quality characteristics, including functional suitability, reliability, security, performance efficiency, and maintainability~\cite{iso25010}.
+Many of these characteristics cannot be observed directly.
+A common approach is therefore to define software metrics that can be computed automatically from the source code and used as indicators of quality~\cite{fenton2014metrics}.
+Such metrics can be indication of quality, not a guarantee.
+In this thesis, software quality refers to the internal quality of the generated Java code, in particular its size, structure, and complexity.
+
+\subsection{Sokrates}
+Sokrates is an open-source static analysis tool that computes software quality metrics from source code~\cite{sokrates}.
+It reports metrics on several levels, including files and units, unit being a method or function.
+It supports Java, is scriptable, and its results are exported in a machine-readable form.
+These properties make it suitable for automatically analysing a large number of generated solutions.
+In the pipeline, each generated solution is analysed in isolation, and the metrics below are extracted from the Sokrates output.
+
+Sokrates works by parsing the source files, splitting them into units, and computing the metrics for each file and unit.
+Table~\ref{tab:sokrates-metrics} lists the collected metrics.
+
+\begin{table}[ht]
+	\centering
+	\caption{Software quality metrics collected with Sokrates.}
+	\label{tab:sokrates-metrics}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		Metric & Relation to software quality \\
+		\midrule
+		Lines of code & A measure of size. More code is more to understand and maintain, but size is context and not good or bad in itself. \\
+		Unit count & The number of units, which shows how the code is decomposed into methods. \\
+		Unit size (total, max, mean) & The lines of code per unit. Long units are harder to understand and test, which reduces maintainability~\cite{visser2016building}. The maximum shows the worst case and the mean shows the typical case. \\
+		Conditional complexity (total, max, mean) & McCabe's cyclomatic complexity, which counts the independent paths through a unit~\cite{mccabe1976complexity}. Higher values mean more testing effort and a higher risk of defects. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+The metrics are not independent, since larger units tend to have higher complexity.
+The values should therefore be compared relative to size.
+A smaller or simpler solution may also be incomplete, so the metrics are interpreted together with the correctness results.

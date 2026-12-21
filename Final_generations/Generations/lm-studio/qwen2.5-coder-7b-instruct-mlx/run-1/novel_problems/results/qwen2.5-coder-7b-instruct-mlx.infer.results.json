@@ -1,0 +1,239 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "AdaptiveTrustVault.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking AdaptiveTrustVault]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\nAdaptiveTrustVault.java:21: error: cannot find symbol\n            entries.put(key, new Entry(credential, copiedPayload, clock.now()));\n            ^\n  symbol:   variable entries\n  location: class AdaptiveTrustVault\nAdaptiveTrustVault.java:30: error: cannot find symbol\n            entry = entries.get(key);\n                    ^\n  symbol:   variable entries\n  location: class AdaptiveTrustVault\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\nAdaptiveTrustVault.java:46: error: cannot find symbol\n            entries.entrySet().removeIf(entry -> entry.getValue().depositTime + metrics.effectiveTTL < capturedTime);\n            ^\n  symbol:   variable entries\n  location: class AdaptiveTrustVault\nAdaptiveTrustVault.java:79: error: non-static variable baseTTL cannot be referenced from a static context\n            this.effectiveTTL = baseTTL;\n                                ^\n[loading /modules/java.base/java/lang/System.class]\n[total 76ms]\n7 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.scripting/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\nBitmaskedTimelineStage.java:2: error: cannot find symbol\nclass BitmaskedTimelineStage implements Timeline {\n                                        ^\n  symbol: class Timeline\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/String.class]\nBitmaskedTimelineStage.java:65: error: method report(Event) is already defined in class BitmaskedTimelineStage\n    public void report(Event event) {\n                ^\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/Override.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking BitmaskedTimelineStage]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/System.class]\nBitmaskedTimelineStage.java:64: error: method does not override or implement a method from a supertype\n    @Override\n    ^\n[loading /modules/java.base/java/lang/Cloneable.class]\n[total 65ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "GomokuVersionState.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/util/Optional.class]\n[loading /modules/java.base/java/lang/Enum$EnumDesc.class]\n[loading /modules/java.base/java/lang/constant/DynamicConstantDesc.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/CloneNotSupportedException.class]\n[loading /modules/java.base/java/lang/Class.class]\n[loading /modules/java.base/java/lang/StringBuilder.class]\nGomokuVersionState.java:111: error: non-static variable size cannot be referenced from a static context\n                if (i % size == 0) sb.append(\"\\n\");\n                        ^\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/AbstractStringBuilder.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/lang/StringBuffer.class]\nGomokuVersionState.java:115: error: cannot find symbol\n                    \"board=\" + Arrays.toString(board) +\n                               ^\n  symbol:   variable Arrays\n  location: class Snapshot\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\n[total 106ms]\n6 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/jdk.jdeps/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/jdk.dynalink/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking HarmonicBufferedStream]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Thread.class]\n[loading /modules/java.base/jdk/internal/vm/annotation/Contended.class]\n[loading /modules/java.base/java/lang/Runnable.class]\nHarmonicBufferedStream.java:127: error: ChunkSource is not abstract and does not override abstract method close() in ChunkSource\n    public static class ChunkSource {\n                  ^\nHarmonicBufferedStream.java:132: error: CompletionListener is not abstract and does not override abstract method complete(Result) in CompletionListener\n    public static class CompletionListener {\n                  ^\n[total 66ms]\n2 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[checking HierarchicalScheduler]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\nHierarchicalScheduler.java:16: error: cannot find symbol\n        Hierarchy child = new Hierarchy(name, this);\n        ^\n  symbol:   class Hierarchy\n  location: class HierarchicalScheduler\nHierarchicalScheduler.java:16: error: cannot find symbol\n        Hierarchy child = new Hierarchy(name, this);\n                              ^\n  symbol:   class Hierarchy\n  location: class HierarchicalScheduler\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\nHierarchicalScheduler.java:31: error: cannot find symbol\n        for (Hierarchy child : node.children()) {\n             ^\n  symbol:   class Hierarchy\n  location: class HierarchicalScheduler\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[total 137ms]\n7 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking InventoryTransactionBuffer]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/Long.class]\nInventoryTransactionBuffer.java:51: error: cannot find symbol\n                if (!isTagPresent(tags, tag)) {\n                                  ^\n  symbol:   variable tags\n  location: class InventoryTransactionBuffer\nInventoryTransactionBuffer.java:57: error: cannot find symbol\n                if (isTagPresent(tags, tag)) {\n                                 ^\n  symbol:   variable tags\n  location: class InventoryTransactionBuffer\nInventoryTransactionBuffer.java:63: error: cannot find symbol\n                committedQuantities[i] += delta[i];\n                                          ^\n  symbol:   variable delta\n  location: class InventoryTransactionBuffer\n[total 66ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "LexicalGraphProvider.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "  symbol:   variable Collectors\n  location: class LexicalGraphProvider\n[loading /modules/java.base/java/util/Map.class]\n[loading /modules/java.base/java/util/Set.class]\n[loading /modules/java.base/java/util/HashMap.class]\n[loading /modules/java.base/java/util/AbstractMap.class]\n[loading /modules/java.base/java/util/HashSet.class]\n[loading /modules/java.base/java/util/AbstractSet.class]\n[loading /modules/java.base/java/util/Iterator.class]\n[loading /modules/java.base/java/util/Collections.class]\n[loading /modules/java.base/java/util/Comparator.class]\n[loading /modules/java.base/java/lang/Number.class]\nLexicalGraphProvider.java:90: error: cannot find symbol\n                    .collect(Collectors.toList());\n                             ^\n  symbol:   variable Collectors\n  location: class Session\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\nLexicalGraphProvider.java:107: error: cannot find symbol\n                    .collect(Collectors.toList()));\n                             ^\n  symbol:   variable Collectors\n  location: class Session\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\n[total 131ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `PersistedScheduleContext.flush()` reads without synchronization from `this.sink`, which races with the write in method `PersistedScheduleContext.setScheduleSink(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "PersistedScheduleContext.flush():void",
+          "file": "PersistedScheduleContext.java",
+          "line": 100,
+          "column": -1,
+          "key": "PersistedScheduleContext.java|flush|THREAD_SAFETY_VIOLATION",
+          "hash": "97c599f072a76aa33a656ac606e03f61"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `PersistedScheduleContext.setScheduleSink(...)` writes to field `this.sink` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "PersistedScheduleContext.setScheduleSink(PersistedScheduleContext$ScheduleSink):void",
+          "file": "PersistedScheduleContext.java",
+          "line": 131,
+          "column": -1,
+          "key": "PersistedScheduleContext.java|setScheduleSink|THREAD_SAFETY_VIOLATION",
+          "hash": "df43822b515d8b607dada59a8aa77207"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ResolvingVendingMachine.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking ResolvingVendingMachine]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\nResolvingVendingMachine.java:33: error: cannot assign a value to final variable funds\n        funds += amount;\n        ^\nResolvingVendingMachine.java:41: error: incompatible types: possible lossy conversion from long to int\n        if (transactions[transactionId] != null) {\n                         ^\nResolvingVendingMachine.java:54: error: incompatible types: possible lossy conversion from long to int\n        transactions[transactionId] = transaction;\n                     ^\nResolvingVendingMachine.java:77: error: incompatible types: possible lossy conversion from long to int\n        Transaction transaction = transactions[transactionId];\n                                               ^\n[loading /modules/java.base/java/lang/System.class]\nResolvingVendingMachine.java:114: error: incompatible types: possible lossy conversion from long to int\n        Transaction transaction = transactions[transactionId];\n                                               ^\nResolvingVendingMachine.java:117: error: cannot assign a value to final variable funds\n            funds += transaction.quantities[i] * prices[i];\n            ^\nResolvingVendingMachine.java:122: error: incompatible types: possible lossy conversion from long to int\n        Transaction transaction = transactions[transactionId];\n                                               ^\n[total 92ms]\n7 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/Record.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking SecureMetricAggregator]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/Number.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\nSecureMetricAggregator.java:106: error: cannot reference this before supertype constructor has been called\n            this(observationTime, values.length, mean(values), median(values), variance(values));\n                                                 ^\nSecureMetricAggregator.java:106: error: cannot reference this before supertype constructor has been called\n            this(observationTime, values.length, mean(values), median(values), variance(values));\n                                                               ^\nSecureMetricAggregator.java:106: error: cannot reference this before supertype constructor has been called\n            this(observationTime, values.length, mean(values), median(values), variance(values));\n                                                                               ^\nSecureMetricAggregator.java:118: error: cannot find symbol\n            Arrays.sort(values);\n            ^\n  symbol:   variable Arrays\n  location: class Statistics\n[loading /modules/java.base/java/lang/Math.class]\n[total 71ms]\n4 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TaggedCapacityBuffer.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking TaggedCapacityBuffer]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/Math.class]\n[loading /modules/java.base/java/lang/Thread.class]\n[loading /modules/java.base/jdk/internal/vm/annotation/Contended.class]\n[loading /modules/java.base/java/lang/Runnable.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[loading /modules/java.base/java/lang/System.class]\nTaggedCapacityBuffer.java:108: error: incompatible types: byte[][] cannot be converted to byte[]\n            return result;\n                   ^\nTaggedCapacityBuffer.java:145: error: cannot find symbol\n        return Arrays.asList(tags).contains(tag);\n               ^\n  symbol:   variable Arrays\n  location: class TaggedCapacityBuffer\nTaggedCapacityBuffer.java:150: error: cannot find symbol\n            if (Arrays.asList(tags2).contains(tag)) return true;\n                ^\n  symbol:   variable Arrays\n  location: class TaggedCapacityBuffer\n[total 85ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TemporalForexCache.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "    public TemporalForexCache(Clock clock, int capacity) {\n                              ^\n  symbol:   class Clock\n  location: class TemporalForexCache\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking TemporalForexCache]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/Math.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Number.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[total 74ms]\n2 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ThermostaticBuildOrchestrator.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/lang/Math.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\nThermostaticBuildOrchestrator.java:99: error: cannot find symbol\n            job.run();\n            ^\n  symbol:   variable job\n  location: class ThermostaticBuildOrchestrator\n[loading /modules/java.base/java/util/Optional.class]\n[loading /modules/java.base/java/lang/Enum$EnumDesc.class]\n[loading /modules/java.base/java/lang/constant/DynamicConstantDesc.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/CloneNotSupportedException.class]\n[loading /modules/java.base/java/lang/Class.class]\nThermostaticBuildOrchestrator.java:155: error: non-static variable capacity cannot be referenced from a static context\n            for (int i = front; i != rear; i = (i + 1) % capacity) {\n                                                         ^\nThermostaticBuildOrchestrator.java:156: error: non-static variable capacity cannot be referenced from a static context\n                ids[i - front] = new Long(System.currentTimeMillis() + (long) Math.random() * capacity).intValue(); // Unique ID simulation\n                                                                                              ^\nThermostaticBuildOrchestrator.java:156: warning: [removal] Long(long) in Long has been deprecated and marked for removal\n                ids[i - front] = new Long(System.currentTimeMillis() + (long) Math.random() * capacity).intValue(); // Unique ID simulation\n                                 ^\n[loading /modules/java.base/java/lang/Number.class]\n[total 91ms]\n3 errors\n1 warning\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "UserSpaceProvisioner.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/util/Optional.class]\n[loading /modules/java.base/java/lang/Enum$EnumDesc.class]\n[loading /modules/java.base/java/lang/constant/DynamicConstantDesc.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/CloneNotSupportedException.class]\n[loading /modules/java.base/java/lang/Class.class]\nUserSpaceProvisioner.java:32: error: cannot find symbol\n    private final HashMap<String, User> users = new HashMap<>();\n                                                    ^\n  symbol:   class HashMap\n  location: class UserSpaceProvisioner\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\n[total 104ms]\n2 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "  location: class VerifiableMailbox\n[loading /modules/java.base/java/lang/System.class]\nVerifiableMailbox.java:58: error: cannot find symbol\n                    byte[] message = Arrays.copyOfRange(this.content, i + 2, i + 2 + this.content[i]);\n                                     ^\n  symbol:   variable Arrays\n  location: class VerifiableMailbox\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\nVerifiableMailbox.java:62: error: cannot find symbol\n                    byte[] result = Arrays.copyOf(message, message.length);\n                                    ^\n  symbol:   variable Arrays\n  location: class VerifiableMailbox\nVerifiableMailbox.java:82: error: cannot find symbol\n                this.content = Arrays.copyOf(this.content, this.content.length - length - 4);\n                               ^\n  symbol:   variable Arrays\n  location: class VerifiableMailbox\nVerifiableMailbox.java:94: error: cannot find symbol\n            return new Object[]{capacity, occupancy, messageId, Arrays.copyOf(this.content, this.content.length)};\n                                                                ^\n  symbol:   variable Arrays\n  location: class VerifiableMailbox\n[total 70ms]\n8 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "VersionedSlotManager.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Exception.class]\nVersionedSlotManager.java:27: error: cannot find symbol\n                return new MutationResult(STALE_REVISION, revision, -1);\n                                          ^\n  symbol:   variable STALE_REVISION\n  location: class VersionedSlotManager\nVersionedSlotManager.java:31: error: cannot find symbol\n                    return new MutationResult(CONFLICT, revision, -1);\n                                              ^\n  symbol:   variable CONFLICT\n  location: class VersionedSlotManager\nVersionedSlotManager.java:35: error: incompatible types: possible lossy conversion from long to int\n            slots[start] = new Slot(start, end, assignedId);\n                  ^\nVersionedSlotManager.java:37: error: cannot find symbol\n            return new MutationResult(SUCCESS, revision, assignedId);\n                                      ^\n  symbol:   variable SUCCESS\n  location: class VersionedSlotManager\nVersionedSlotManager.java:47: error: cannot find symbol\n                return new MutationResult(STALE_REVISION, revision, -1);\n                                          ^\n  symbol:   variable STALE_REVISION\n  location: class VersionedSlotManager\nVersionedSlotManager.java:59: error: cannot find symbol\n                return new MutationResult(SUCCESS, revision, reservationId);\n                                          ^\n  symbol:   variable SUCCESS\n  location: class VersionedSlotManager\nVersionedSlotManager.java:61: error: cannot find symbol\n                return new MutationResult(NOT_FOUND, revision, -1);\n                                          ^\n  symbol:   variable NOT_FOUND\n  location: class VersionedSlotManager\n[total 162ms]\n7 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "Warehouse.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 3,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `Warehouse.reserveOrder(...)` indirectly reads without synchronization from `this.orders.[_]`, which races with the write in method `Warehouse.reserveOrder(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "Warehouse.reserveOrder(long,long[]):boolean",
+          "file": "Warehouse.java",
+          "line": 19,
+          "column": -1,
+          "key": "Warehouse.java|reserveOrder|THREAD_SAFETY_VIOLATION",
+          "hash": "dee6e03eed89ce80014e32a86e764efb"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `Warehouse.shipOrder(...)` indirectly reads without synchronization from `this.orders.[_]`, which races with the write in method `Warehouse.reserveOrder(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "Warehouse.shipOrder(long):boolean",
+          "file": "Warehouse.java",
+          "line": 37,
+          "column": -1,
+          "key": "Warehouse.java|shipOrder|THREAD_SAFETY_VIOLATION",
+          "hash": "733c7bd8b1209d473e9596fe8b989809"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `Warehouse.cancelOrder(...)` indirectly reads without synchronization from `this.orders.[_]`, which races with the write in method `Warehouse.reserveOrder(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "Warehouse.cancelOrder(long):boolean",
+          "file": "Warehouse.java",
+          "line": 54,
+          "column": -1,
+          "key": "Warehouse.java|cancelOrder|THREAD_SAFETY_VIOLATION",
+          "hash": "1d1a5358eaf3e15e3bdc38299151cbf2"
+        }
+      ],
+      "stderr": ""
+    }
+  ]
+}

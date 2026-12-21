@@ -1,0 +1,236 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ArrayQueue.isFull()` reads without synchronization from `this.head`, which races with the write in method `ArrayQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ArrayQueue.isFull():boolean",
+          "file": "ArrayQueue.java",
+          "line": 40,
+          "column": -1,
+          "key": "ArrayQueue.java|isFull|THREAD_SAFETY_VIOLATION",
+          "hash": "f6f12f85b8692a50ad0d77ab7b8fa4a7"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ArrayQueue.isEmpty()` reads without synchronization from `this.head`, which races with the write in method `ArrayQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ArrayQueue.isEmpty():boolean",
+          "file": "ArrayQueue.java",
+          "line": 44,
+          "column": -1,
+          "key": "ArrayQueue.java|isEmpty|THREAD_SAFETY_VIOLATION",
+          "hash": "208c41044c6ad8c0ac96338c2a7614b7"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "Bag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BoundedQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/SuppressWarnings.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking ConcurrentDeque]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\nConcurrentDeque.java:65: error: cannot assign a value to final variable elements\n        elements = newElements;\n        ^\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\n[loading /modules/java.base/java/lang/Number.class]\n[total 80ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/jdk.dynalink/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking ConcurrentSet]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/io/PrintStream.class]\n[loading /modules/java.base/java/lang/Appendable.class]\n[loading /modules/java.base/java/io/Closeable.class]\n[loading /modules/java.base/java/io/FilterOutputStream.class]\n[loading /modules/java.base/java/io/OutputStream.class]\n[loading /modules/java.base/java/io/Flushable.class]\nConcurrentSet.java:51: error: missing return statement\n    }\n    ^\n[total 115ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 4,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `LinkedQueue.enqueue(...)` reads without synchronization from `this.head`, which races with the write in method `LinkedQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "LinkedQueue.enqueue(java.lang.Object):void",
+          "file": "LinkedQueue.java",
+          "line": 24,
+          "column": -1,
+          "key": "LinkedQueue.java|enqueue|THREAD_SAFETY_VIOLATION",
+          "hash": "dedbda9aea80181e6184ca331561d3b1"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `LinkedQueue.dequeue()` reads without synchronization from `this.head`, which races with the write in method `LinkedQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "LinkedQueue.dequeue():java.lang.Object",
+          "file": "LinkedQueue.java",
+          "line": 32,
+          "column": -1,
+          "key": "LinkedQueue.java|dequeue|THREAD_SAFETY_VIOLATION",
+          "hash": "b8ba52d41cb6bfa69a1ae8a159e0517b"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `LinkedQueue.isEmpty()` reads without synchronization from `this.head`, which races with the write in method `LinkedQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "LinkedQueue.isEmpty():boolean",
+          "file": "LinkedQueue.java",
+          "line": 50,
+          "column": -1,
+          "key": "LinkedQueue.java|isEmpty|THREAD_SAFETY_VIOLATION",
+          "hash": "b6a01edabb1f287e79382759e0758316"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `LinkedQueue.size()` reads without synchronization from `this.head`, which races with the write in method `LinkedQueue.dequeue()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "LinkedQueue.size():int",
+          "file": "LinkedQueue.java",
+          "line": 56,
+          "column": -1,
+          "key": "LinkedQueue.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "bfdea4d83031e875a9ce2e7cbf3b539b"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "LockFreeQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MyPriorityQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SynchronizedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "skip_list_map.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nskip_list_map.java:197: error: cannot find symbol\n            Collection<V> collection = new ArrayList<>();\n                                           ^\n  symbol:   class ArrayList\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nskip_list_map.java:210: error: cannot find symbol\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n            ^\n  symbol:   class Set\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nskip_list_map.java:210: error: package Map does not exist\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n                   ^\nskip_list_map.java:210: error: cannot find symbol\n            Set<Map.Entry<K, V>> set = new HashSet<>();\n                                           ^\n  symbol:   class HashSet\n  location: class SkipListMap<K,V>\n  where K,V are type-variables:\n    K extends Comparable<K> declared in class SkipListMap\n    V extends Object declared in class SkipListMap\nskip_list_map.java:213: error: package AbstractMap does not exist\n                set.add(new AbstractMap.SimpleEntry<>(current.key, current.value));\n                                       ^\n[total 98ms]\n14 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    }
+  ]
+}

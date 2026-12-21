@@ -36,6 +36,15 @@ STARVATION_ISSUE = {
     "hash": "def",
 }
 
+INTERFACE_ISSUE = {
+    **RACE_ISSUE,
+    "bug_type": "INTERFACE_NOT_THREAD_SAFE",
+    "bug_type_hum": "Interface Not Thread Safe",
+    "qualifier": "Call to a method of an interface that is not annotated thread-safe.",
+    "key": "Racy.java|get|INTERFACE_NOT_THREAD_SAFE",
+    "hash": "ghi",
+}
+
 
 def fake_infer(issues_by_file, failing=()):
 
@@ -204,6 +213,31 @@ class RacerdTests(unittest.TestCase):
             (model_dir / "Racy.java").write_text("class X {}\n", encoding="utf-8")
 
             self.assertTrue(run(root))
+
+    @patch("pipeline.analysis.infer.racerd.subprocess.run")
+    def test_excludes_interface_warnings_but_preserves_raw_reports(self, mocked_run):
+        for issues, expected_types in (
+            ([INTERFACE_ISSUE], []),
+            (
+                [RACE_ISSUE, INTERFACE_ISSUE, STARVATION_ISSUE],
+                ["THREAD_SAFETY_VIOLATION", "DEADLOCK"],
+            ),
+        ):
+            with self.subTest(issues=issues), tempfile.TemporaryDirectory() as directory:
+                mocked_run.side_effect = fake_infer({"Racy.java": issues})
+                model_dir = Path(directory)
+                source = model_dir / "Racy.java"
+                source.write_text("class Racy {}\n", encoding="utf-8")
+
+                record = analyze_file(model_dir, source)
+
+                self.assertTrue(record["analyzed"])
+                self.assertEqual(record["issue_count"], len(expected_types))
+                self.assertEqual(
+                    [issue["bug_type"] for issue in record["issues"]], expected_types,
+                )
+                raw_report = infer_out_path(model_dir, source) / "report.json"
+                self.assertEqual(json.loads(raw_report.read_text(encoding="utf-8")), issues)
 
     def test_missing_input_directory_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

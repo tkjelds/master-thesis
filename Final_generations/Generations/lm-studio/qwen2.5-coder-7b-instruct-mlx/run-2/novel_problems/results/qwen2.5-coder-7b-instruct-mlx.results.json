@@ -1,0 +1,146 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "files": [
+    {
+      "file": "AdaptiveTrustVault.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:32: error: cannot find symbol\n        entries[index][2] = clock.now();\n                                 ^\n  symbol:   method now()\n  location: variable clock of type Clock\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:42: error: cannot find symbol\n        long captureTime = clock.now();\n                                ^\n  symbol:   method now()\n  location: variable clock of type Clock\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:48: error: incompatible types: possible lossy conversion from double to long\n        long newTTL = computeNewTTL(entry[2]);\n                                   ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:56: error: cannot find symbol\n        byte[] payloadCopy = new byte[payload.length];\n                                      ^\n  symbol:   variable payload\n  location: class AdaptiveTrustVault\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:57: error: cannot find symbol\n        System.arraycopy(payload, 0, payloadCopy, 0, payload.length);\n                         ^\n  symbol:   variable payload\n  location: class AdaptiveTrustVault\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:57: error: cannot find symbol\n        System.arraycopy(payload, 0, payloadCopy, 0, payload.length);\n                                                     ^\n  symbol:   variable payload\n  location: class AdaptiveTrustVault\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:62: error: cannot find symbol\n        long now = clock.now();\n                        ^\n  symbol:   method now()\n  location: variable clock of type Clock\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:112: error: incompatible types: long cannot be converted to String\n        return hash(entry[1]) == hash(credential);\n                         ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:112: error: cannot find symbol\n        return hash(entry[1]) == hash(credential);\n                                      ^\n  symbol:   variable credential\n  location: class AdaptiveTrustVault\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:116: error: cannot find symbol\n        long now = clock.now();\n                        ^\n  symbol:   method now()\n  location: variable clock of type Clock\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/AdaptiveTrustVault.java:134: error: cannot find symbol\n        long now = clock.now();\n                        ^\n  symbol:   method now()\n  location: variable clock of type Clock\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n11 errors\n"
+    },
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/BitmaskedTimelineStage.java:32: error: cannot find symbol\n            System.arraycopy(oldPendingEvents, 0, newPendingEvents, 0, oldPendingCount);\n                                                                       ^\n  symbol:   variable oldPendingCount\n  location: class BitmaskedTimelineStage\n1 error\n"
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "GomokuVersionState.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/GomokuVersionState.java:32: error: cannot find symbol\n            if (revision != expectedRevision) return MoveResult.STALE_REVISION;\n                                                               ^\n  symbol:   variable STALE_REVISION\n  location: class MoveResult\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/GomokuVersionState.java:33: error: cannot find symbol\n            if (isFinished()) return MoveResult.FINISHED;\n                                               ^\n  symbol:   variable FINISHED\n  location: class MoveResult\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/GomokuVersionState.java:34: error: cannot find symbol\n            if (currentPlayer != player) return MoveResult.WRONG_TURN;\n                                                          ^\n  symbol:   variable WRONG_TURN\n  location: class MoveResult\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/GomokuVersionState.java:35: error: cannot find symbol\n            if (!isEmpty(row, column)) return MoveResult.OCCUPIED;\n                                                        ^\n  symbol:   variable OCCUPIED\n  location: class MoveResult\n4 errors\n"
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/HierarchicalScheduler.java:53: error: cannot find symbol\n    private final Map<Long, DetachedReservation> reservations = new HashMap<>();\n                  ^\n  symbol:   class Map\n  location: class HierarchicalScheduler\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/HierarchicalScheduler.java:53: error: cannot find symbol\n    private final Map<Long, DetachedReservation> reservations = new HashMap<>();\n                                                                    ^\n  symbol:   class HashMap\n  location: class HierarchicalScheduler\n2 errors\n"
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/InventoryTransactionBuffer.java:32: error: clone() has protected access in Object\n            this.ownerId = ownerId.clone();\n                                  ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/InventoryTransactionBuffer.java:32: error: incompatible types: Object cannot be converted to String\n            this.ownerId = ownerId.clone();\n                                        ^\n2 errors\n"
+    },
+    {
+      "file": "LexicalGraphProvider.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:95: error: cannot find symbol\n            List<String> matches = new ArrayList<>();\n            ^\n  symbol:   class List\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:95: error: cannot find symbol\n            List<String> matches = new ArrayList<>();\n                                       ^\n  symbol:   class ArrayList\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:104: error: cannot find symbol\n            Collections.sort(matches, new Comparator<String>() {\n                                          ^\n  symbol:   class Comparator\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:105: error: method does not override or implement a method from a supertype\n                @Override\n                ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:104: error: cannot find symbol\n            Collections.sort(matches, new Comparator<String>() {\n            ^\n  symbol:   variable Collections\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:122: error: cannot find symbol\n            List<Integer> dependencies = new ArrayList<>();\n            ^\n  symbol:   class List\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:122: error: cannot find symbol\n            List<Integer> dependencies = new ArrayList<>();\n                                             ^\n  symbol:   class ArrayList\n  location: class Session\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:137: error: cannot find symbol\n            List<String> tokenList = Arrays.asList(cleaned.split(\"(?!^)\"));\n            ^\n  symbol:   class List\n  location: class TokenIndex\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:137: error: cannot find symbol\n            List<String> tokenList = Arrays.asList(cleaned.split(\"(?!^)\"));\n                                     ^\n  symbol:   variable Arrays\n  location: class TokenIndex\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:138: error: cannot find symbol\n            List<Integer> indexList = new ArrayList<>();\n            ^\n  symbol:   class List\n  location: class TokenIndex\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:138: error: cannot find symbol\n            List<Integer> indexList = new ArrayList<>();\n                                          ^\n  symbol:   class ArrayList\n  location: class TokenIndex\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:143: error: cannot find symbol\n                    tokens = Arrays.copyOf(tokens, tokens.length + 1);\n                             ^\n  symbol:   variable Arrays\n  location: class TokenIndex\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:157: error: cannot find symbol\n            this.vocabulary = Arrays.copyOf(vocabulary, vocabulary.length);\n                              ^\n  symbol:   variable Arrays\n  location: class Snapshot\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/LexicalGraphProvider.java:158: error: cannot find symbol\n            this.context = Arrays.copyOf(context, context.length);\n                           ^\n  symbol:   variable Arrays\n  location: class Snapshot\n14 errors\n"
+    },
+    {
+      "file": "MutationStatus.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/MutationStatus.java:58: error: incompatible types: possible lossy conversion from long to int\n        if (reservationId <= 0 || reservationId >= nextId || slots[reservationId] == null) {\n                                                                   ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/MutationStatus.java:62: error: incompatible types: possible lossy conversion from long to int\n        slots[reservationId] = null;\n              ^\n2 errors\n"
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ResolvingVendingMachine.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:38: error: cannot assign a value to final variable funds\n            funds = Arrays.copyOf(funds, funds.length + 1);\n            ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:38: error: cannot find symbol\n            funds = Arrays.copyOf(funds, funds.length + 1);\n                    ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:44: error: cannot find symbol\n        if (transactionId <= 0 || Arrays.stream(quantities).anyMatch(q -> q < 0)) {\n                                  ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:48: error: incompatible types: possible lossy conversion from long to int\n            if (reserved[transactionId]) {\n                         ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:58: error: cannot find symbol\n            if (totalCost > Arrays.stream(funds).asLongStream().sum()) {\n                            ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:61: error: incompatible types: possible lossy conversion from long to int\n            reserved[transactionId] = true;\n                     ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:66: error: cannot find symbol\n        boolean result = dispenser.dispense(transactionId, Arrays.copyOf(quantities, quantities.length));\n                                                           ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:75: error: incompatible types: possible lossy conversion from long to int\n                System.arraycopy(funds, 0, newFunds, 0, transactionId);\n                                                        ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:76: error: incompatible types: possible lossy conversion from long to int\n                System.arraycopy(funds, transactionId + 1, newFunds, transactionId, funds.length - transactionId - 1);\n                                                      ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:77: error: cannot assign a value to final variable funds\n                funds = newFunds;\n                ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:88: error: incompatible types: possible lossy conversion from long to int\n            if (!reserved[transactionId]) {\n                          ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:91: error: cannot find symbol\n            for (int i = 0; i < quantities.length; i++) {\n                                ^\n  symbol:   variable quantities\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:92: error: cannot find symbol\n                stock[i] += quantities[i];\n                            ^\n  symbol:   variable quantities\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:94: error: incompatible types: possible lossy conversion from long to int\n            reserved[transactionId] = false;\n                     ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:103: error: cannot find symbol\n        return new long[] {Arrays.stream(snapshotFunds).sum(), Arrays.stream(snapshotStock).sum()};\n                           ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ResolvingVendingMachine.java:103: error: cannot find symbol\n        return new long[] {Arrays.stream(snapshotFunds).sum(), Arrays.stream(snapshotStock).sum()};\n                                                               ^\n  symbol:   variable Arrays\n  location: class ResolvingVendingMachine\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n16 errors\n"
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/SecureMetricAggregator.java:15: error: cannot find symbol\n    private final Clock clock;\n                  ^\n  symbol:   class Clock\n  location: class SecureMetricAggregator\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/SecureMetricAggregator.java:18: error: cannot find symbol\n    public SecureMetricAggregator(Clock clock, int capacity) {\n                                  ^\n  symbol:   class Clock\n  location: class SecureMetricAggregator\n2 errors\n"
+    },
+    {
+      "file": "TaggedCapacityBuffer.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/TaggedCapacityBuffer.java:57: error: unreachable statement\n            int id = nextId.getAndIncrement();\n                ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/TaggedCapacityBuffer.java:64: error: missing return statement\n    }\n    ^\n2 errors\n"
+    },
+    {
+      "file": "TemporalForexCache.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticBuildOrchestrator.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ThermostaticBuildOrchestrator.java:135: error: cannot find symbol\n                job.run();\n                ^\n  symbol:   variable job\n  location: class ThermostaticBuildOrchestrator\n1 error\n"
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ThermostaticCircuitStream.java:15: error: incompatible types: possible lossy conversion from long to int\n        this.storage = new long[heatThreshold];\n                                ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ThermostaticCircuitStream.java:20: error: cannot find symbol\n        if (maxBytes <= 0) throw new IllegalArgumentException(\"Max bytes must be positive\");\n            ^\n  symbol:   variable maxBytes\n  location: class ThermostaticCircuitStream\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/ThermostaticCircuitStream.java:100: error: cannot find symbol\n            return \"Storage: \" + Array.toString(storage) +\n                                 ^\n  symbol:   variable Array\n  location: class ThermostaticCircuitStream\n3 errors\n"
+    },
+    {
+      "file": "UserSpaceProvisioner.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/UserSpaceProvisioner.java:5: error: cannot find symbol\n    private final Map<String, User> users = new HashMap<>();\n                  ^\n  symbol:   class Map\n  location: class UserSpaceProvisioner\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/UserSpaceProvisioner.java:5: error: cannot find symbol\n    private final Map<String, User> users = new HashMap<>();\n                                                ^\n  symbol:   class HashMap\n  location: class UserSpaceProvisioner\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/UserSpaceProvisioner.java:45: error: variable u is already defined in method activate(String)\n            for (User u : users.values()) {\n                      ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/UserSpaceProvisioner.java:86: error: variable u is already defined in method reinstall(String,String[])\n            for (User u : users.values()) {\n                      ^\n4 errors\n"
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/VerifiableMailbox.java:57: error: cannot find symbol\n                    if ((draft && validator.equals(\"W-\" + messageId)) || (!draft && validator.equals(\"S-\" + messageId))) {\n                         ^\n  symbol:   variable draft\n  location: class VerifiableMailbox\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/VerifiableMailbox.java:57: error: cannot find symbol\n                    if ((draft && validator.equals(\"W-\" + messageId)) || (!draft && validator.equals(\"S-\" + messageId))) {\n                                                                           ^\n  symbol:   variable draft\n  location: class VerifiableMailbox\n2 errors\n"
+    },
+    {
+      "file": "Warehouse.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:16: error: incompatible types: possible lossy conversion from long to int\n        orders = new OrderRecord[Long.MAX_VALUE];\n                                     ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:24: error: incompatible types: possible lossy conversion from long to int\n        if (orders[orderId - 1] != null) {\n                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:42: error: incompatible types: possible lossy conversion from long to int\n            orders[orderId - 1] = new OrderRecord(orderId, quantities.clone(), Status.RESERVED);\n                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:51: error: incompatible types: possible lossy conversion from long to int\n        OrderRecord order = orders[orderId - 1];\n                                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:65: error: incompatible types: possible lossy conversion from long to int\n            orders[orderId - 1].status = Status.SHIPPED;\n                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:75: error: incompatible types: possible lossy conversion from long to int\n        OrderRecord order = orders[orderId - 1];\n                                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:89: error: incompatible types: possible lossy conversion from long to int\n            orders[orderId - 1].status = Status.CANCELLED;\n                           ^\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-2/novel_problems/Warehouse.java:111: error: incompatible types: possible lossy conversion from long to int\n            OrderRecord[] copy = new OrderRecord[nextOrderId - 1];\n                                                             ^\n8 errors\n"
+    }
+  ]
+}

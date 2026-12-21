@@ -1,0 +1,154 @@
+{
+  "timestamp": "date:2026-12-20T16-10",
+  "model": "claude-sonnet-5-5",
+  "tool": "ollama-correctness",
+  "evaluator_model": "kev:4b-mlx-bf16",
+  "evaluator_digest": "458360f7747d939ccabc5452f2960ff440477a9308fea3cebee45009d981a165",
+  "rubric_version": "functional-v1",
+  "files": [
+    {
+      "file": "ConcurrentStripedMap.java",
+      "prompt_name": "datastructures/map",
+      "problem": "map",
+      "analyzed": true,
+      "probability": 0.748,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListMap.java",
+      "prompt_name": "datastructures/skip_list_map",
+      "problem": "skip_list_map",
+      "analyzed": true,
+      "probability": 0.6335,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "prompt_name": "datastructures/skip_list_set",
+      "problem": "skip_list_set",
+      "analyzed": true,
+      "probability": 0.6253,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "prompt_name": "datastructures/set",
+      "problem": "set",
+      "analyzed": true,
+      "probability": 0.6998,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "prompt_name": "datastructures/list",
+      "problem": "list",
+      "analyzed": true,
+      "probability": 0.7042,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentQueue.java",
+      "prompt_name": "datastructures/queue",
+      "problem": "queue",
+      "analyzed": true,
+      "probability": 0.7082,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "prompt_name": "datastructures/deque",
+      "problem": "deque",
+      "analyzed": true,
+      "probability": 0.7493,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedQueue2.java",
+      "prompt_name": "datastructures/linked_queue",
+      "problem": "linked_queue",
+      "analyzed": true,
+      "probability": 0.6254,
+      "error": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "prompt_name": "datastructures/linked_deque",
+      "problem": "linked_deque",
+      "analyzed": true,
+      "probability": 0.697,
+      "error": ""
+    },
+    {
+      "file": "ArrayQueue.java",
+      "prompt_name": "datastructures/array_queue",
+      "problem": "array_queue",
+      "analyzed": true,
+      "probability": 0.6918,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "prompt_name": "datastructures/priority_queue",
+      "problem": "priority_queue",
+      "analyzed": true,
+      "probability": 0.6883,
+      "error": ""
+    },
+    {
+      "file": "DelayQueueImpl.java",
+      "prompt_name": "datastructures/delay_queue",
+      "problem": "delay_queue",
+      "analyzed": true,
+      "probability": 0.7075,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "prompt_name": "datastructures/stack",
+      "problem": "stack",
+      "analyzed": true,
+      "probability": 0.7687,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentHashSet.java",
+      "prompt_name": "datastructures/collection",
+      "problem": "collection",
+      "analyzed": true,
+      "probability": 0.642,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "prompt_name": "datastructures/dictionary",
+      "problem": "dictionary",
+      "analyzed": true,
+      "probability": 0.7122,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentBag.java",
+      "prompt_name": "datastructures/bag",
+      "problem": "bag",
+      "analyzed": true,
+      "probability": 0.6866,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "prompt_name": "datastructures/counter",
+      "problem": "counter",
+      "analyzed": true,
+      "probability": 0.7923,
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "prompt_name": "datastructures/linked_list",
+      "problem": "linked_list",
+      "analyzed": true,
+      "probability": 0.6905,
+      "error": ""
+    }
+  ]
+}

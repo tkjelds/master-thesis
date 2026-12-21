@@ -1,0 +1,191 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/jdk.jconsole/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/jdk.naming.dns/module-info.class]\n[loading /modules/jdk.security.auth/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[loading /modules/java.sql.rowset/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[total 195ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Clock.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.management/module-info.class]\n[loading /modules/java.management/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/java.net.http/module-info.class]\n[loading /modules/jdk.naming.dns/module-info.class]\n[loading /modules/jdk.dynalink/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/jdk.jconsole/module-info.class]\n[loading /modules/java.datatransfer/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/java.prefs/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[total 181ms]\n60 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "Dispenser.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.management.agent/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/java.sql/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/java.datatransfer/module-info.class]\n[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/java.desktop/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/java.smartcardio/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[total 36ms]\n78 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "GomokuVersionState.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/CloneNotSupportedException.class]\n[loading /modules/java.base/java/lang/Class.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\nGomokuVersionState.java:82: error: incompatible types: char[] cannot be converted to int[]\n        for (int[] row : currentBoard) {\n                         ^\n[loading /modules/java.base/java/util/Arrays.class]\n[loading /modules/java.base/java/lang/IllegalStateException.class]\n[loading /modules/java.base/java/lang/System.class]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\nGomokuVersionState.java:255: error: incompatible types: bad type in conditional expression\n        return new Snapshot(copyBoard, moveCount, String.valueOf(currentPlayerChar), status, winnerChar != '\\0' ? winnerChar : null);\n                                                                                                                ^\n    Character cannot be converted to String\nGomokuVersionState.java:300: error: method checkLine in class GomokuVersionState cannot be applied to given types;\n        boolean won = checkLine(findLastMoveCoords(), player); // Placeholder: Assume we know the move coordinates if this is called correctly\n                      ^\n  required: int,int,char\n  found:    int,char\n  reason: actual and formal argument lists differ in length\n[total 105ms]\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\nHarmonicBufferedStream.java:258: error: incompatible types: bad type in conditional expression\n        Throwable finalCloseFailure = closeFailure != null ? closeFailure : (currentState == State.READING && readFailure == null) ? null : readFailure;\n                                                                                                                                            ^\n    bad type in conditional expression\n      byte[] cannot be converted to Throwable\nHarmonicBufferedStream.java:259: error: incompatible types: bad type in conditional expression\n        Throwable finalReadFailure = readFailure != null ? readFailure : (currentState == State.READING && closeFailure == null) ? null : readFailure;\n                                                           ^\n    byte[] cannot be converted to Throwable\nHarmonicBufferedStream.java:259: error: incompatible types: bad type in conditional expression\n        Throwable finalReadFailure = readFailure != null ? readFailure : (currentState == State.READING && closeFailure == null) ? null : readFailure;\n                                                                                                                                          ^\n    bad type in conditional expression\n      byte[] cannot be converted to Throwable\nHarmonicBufferedStream.java:266: error: incompatible types: bad type in conditional expression\n            firstError = readFailure != null ? readFailure : closeFailure;\n                                               ^\n    byte[] cannot be converted to Throwable\nHarmonicBufferedStream.java:267: error: incompatible types: bad type in conditional expression\n            suppressedErrors = (readFailure != null && closeFailure != null) ? closeFailure : readFailure;\n                                                                                              ^\n    byte[] cannot be converted to Throwable\nHarmonicBufferedStream.java:335: error: incompatible types: RuntimeException cannot be converted to byte[]\n                 transitionToCompletion(e, null); // Use error as the driver for completion path\n                                        ^\n[loading /modules/java.base/java/util/Arrays.class]\n[total 377ms]\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\n6 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.internal.vm.compiler/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.jdeps/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.jconsole/module-info.class]\n[loading /modules/jdk.net/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/java.sql/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/jdk.management.agent/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[total 29ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Mode.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Enum$EnumDesc.class]\n[loading /modules/java.base/java/lang/constant/DynamicConstantDesc.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[loading /modules/java.base/java/lang/CloneNotSupportedException.class]\n[loading /modules/java.base/java/lang/Class.class]\n[loading /modules/java.base/java/util/Collection.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/util/List.class]\n[loading /modules/java.base/java/lang/Iterable.class]\n[loading /modules/java.base/java/util/Deque.class]\n[loading /modules/java.base/java/util/Queue.class]\n[loading /modules/java.base/java/lang/Cloneable.class]\n[loading /modules/java.base/java/util/AbstractSequentialList.class]\n[loading /modules/java.base/java/util/AbstractList.class]\n[loading /modules/java.base/java/util/AbstractCollection.class]\n[loading /modules/java.base/java/util/LinkedList$Node.class]\nMode.java:131: error: Node has private access in LinkedList\n            for (java.util.LinkedList.Node<PendingJob> node = pendingQueue.getFirst(); node != null; node = node.next) {\n                                     ^\nMode.java:170: error: Node has private access in LinkedList\n                        for (java.util.LinkedList.Node<PendingJob> node = queue.getFirst(); node != null; ) {\n                                                 ^\n[loading /modules/java.base/java/util/ArrayList.class]\n[loading /modules/java.base/java/lang/Long.class]\nMode.java:330: error: constructor OrchestratorSnapshot in class OrchestratorSnapshot cannot be applied to given types;\n            return new OrchestratorSnapshot(\n                   ^\n  required: boolean,int,int,int,Mode,Mode,boolean\n  found:    boolean,int,int,int,Mode,Mode,boolean,ArrayList<Long>\n  reason: actual and formal argument lists differ in length\n[checking OrchestratorSnapshot]\n[total 110ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `PersistedScheduleContext.flush(...)` reads without synchronization from `this.committedRevision`, which races with the write in method `PersistedScheduleContext.reserve(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "PersistedScheduleContext.flush(long):void",
+          "file": "PersistedScheduleContext.java",
+          "line": 138,
+          "column": -1,
+          "key": "PersistedScheduleContext.java|flush|THREAD_SAFETY_VIOLATION",
+          "hash": "2840bd31021022b4765a37fd13f5d7a8"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `PersistedScheduleContext.flush(...)` reads without synchronization from `this.isFlushing`, which races with the write in method `PersistedScheduleContext.flush(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "PersistedScheduleContext.flush(long):void",
+          "file": "PersistedScheduleContext.java",
+          "line": 144,
+          "column": -1,
+          "key": "PersistedScheduleContext.java|flush|THREAD_SAFETY_VIOLATION",
+          "hash": "4313e4726d0aa0469a191498ba2e15a4"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/jdk.management/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/java.smartcardio/module-info.class]\n[loading /modules/jdk.jdeps/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/java.sql/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.internal.vm.compiler/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/java.desktop/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[total 140ms]\n84 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[loading /modules/java.desktop/module-info.class]\n[loading /modules/java.scripting/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[total 31ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "Session.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/java.transaction.xa/module-info.class]\n[loading /modules/java.desktop/module-info.class]\n[loading /modules/java.scripting/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/java.compiler/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[total 174ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "Snapshot.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.smartcardio/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.naming.dns/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.management.agent/module-info.class]\n[loading /modules/jdk.jconsole/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[total 40ms]\n100 errors\nonly showing the first 100 errors, of 163 total; use -Xmaxerrs if you would like to see more\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/jdk.management/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/java.prefs/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/java.net.http/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/java.datatransfer/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[total 172ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "UserSpaceProvisioner.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/java.scripting/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.crypto.cryptoki/module-info.class]\n[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/jdk.management/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/jdk.management.agent/module-info.class]\n[loading /modules/jdk.jsobject/module-info.class]\n[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.jdwp.agent/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.dynalink/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[loading /modules/java.smartcardio/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.internal.vm.compiler/module-info.class]\n[loading /modules/jdk.naming.dns/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[total 67ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "VersionedSlotManager.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.attach/module-info.class]\n[loading /modules/jdk.internal.vm.compiler/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.naming.dns/module-info.class]\n[loading /modules/java.management/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/java.logging/module-info.class]\n[loading /modules/java.management.rmi/module-info.class]\n[loading /modules/jdk.sctp/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.jcmd/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.sql.rowset/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.internal.vm.compiler.management/module-info.class]\n[loading /modules/jdk.management.agent/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/jdk.naming.rmi/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/java.xml.crypto/module-info.class]\n[loading /modules/jdk.jdeps/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.jconsole/module-info.class]\n[loading /modules/java.scripting/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[total 30ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "Warehouse.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

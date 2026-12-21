@@ -1,0 +1,354 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6-luna",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 15,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.add(...)` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.add(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 126,
+          "column": -1,
+          "key": "BTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "3dae3227fc05e60ae0e17840472c3527"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.add(...)` writes to field `this.root` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.add(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 130,
+          "column": -1,
+          "key": "BTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "7b36df27004d080b045249a52c0f9ba4"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.add(...)` writes to field `this.elementCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.add(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 135,
+          "column": -1,
+          "key": "BTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "2d90505b0ffaca83e8ad4f8dd8905314"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.remove(...)` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.remove(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 211,
+          "column": -1,
+          "key": "BTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "7c9d8b80751b1985e4672b948ca535a6"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.remove(...)` indirectly writes to field `this.root.children.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.remove(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 215,
+          "column": -1,
+          "key": "BTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "ac1a96490d370f8548f97a66ccdc6709"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.remove(...)` writes to field `this.elementCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.remove(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 217,
+          "column": -1,
+          "key": "BTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "f010503322aa9d01e5ec56455d8ba000"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.remove(...)` writes to field `this.root` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.remove(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 219,
+          "column": -1,
+          "key": "BTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "7d93ad7244ac4d0c51a5d68d92033214"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.contains(...)` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.contains(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 378,
+          "column": -1,
+          "key": "BTree.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "26eb4e987f91c5e0392752be11621b6a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.first()` reads without synchronization from `this.elementCount`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.first():java.lang.Object",
+          "file": "BTree.java",
+          "line": 397,
+          "column": -1,
+          "key": "BTree.java|first|THREAD_SAFETY_VIOLATION",
+          "hash": "158e51ad8434147113b2d546d56416eb"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.first()` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.first():java.lang.Object",
+          "file": "BTree.java",
+          "line": 400,
+          "column": -1,
+          "key": "BTree.java|first|THREAD_SAFETY_VIOLATION",
+          "hash": "0acac0981cbbccc25651d063a955ee92"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.last()` reads without synchronization from `this.elementCount`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.last():java.lang.Object",
+          "file": "BTree.java",
+          "line": 415,
+          "column": -1,
+          "key": "BTree.java|last|THREAD_SAFETY_VIOLATION",
+          "hash": "6958e31e7b70d0e53cc9ea9c49e64d58"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.last()` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.last():java.lang.Object",
+          "file": "BTree.java",
+          "line": 418,
+          "column": -1,
+          "key": "BTree.java|last|THREAD_SAFETY_VIOLATION",
+          "hash": "c90e9b1a0353d9a2a054004171a60181"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.size()` reads without synchronization from `this.elementCount`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.size():int",
+          "file": "BTree.java",
+          "line": 433,
+          "column": -1,
+          "key": "BTree.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "2d2b1c9b17edec515f08ff0fac12baa3"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.snapshot()` reads without synchronization from `this.elementCount`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.snapshot():java.lang.Object[]",
+          "file": "BTree.java",
+          "line": 442,
+          "column": -1,
+          "key": "BTree.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "304de46c73eb17212d59e52598176219"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.snapshot()` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.snapshot():java.lang.Object[]",
+          "file": "BTree.java",
+          "line": 444,
+          "column": -1,
+          "key": "BTree.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "2f9a83d93697adadb75a8159833ac946"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 5,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BinarySearchTree.add(...)` indirectly writes to field `this.elementCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BinarySearchTree.add(java.lang.Object):boolean",
+          "file": "BinarySearchTree.java",
+          "line": 78,
+          "column": -1,
+          "key": "BinarySearchTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "2b49ab6fb02a33c11cb130b667f4c154"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BinarySearchTree.add(...)` indirectly reads without synchronization from `this.elementCount`, which races with the write in method `BinarySearchTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BinarySearchTree.add(java.lang.Object):boolean",
+          "file": "BinarySearchTree.java",
+          "line": 83,
+          "column": -1,
+          "key": "BinarySearchTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "aab022e589e42f091d0df8778ca57cf0"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BinarySearchTree.remove(...)` indirectly writes to field `this.elementCount` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BinarySearchTree.remove(java.lang.Object):boolean",
+          "file": "BinarySearchTree.java",
+          "line": 156,
+          "column": -1,
+          "key": "BinarySearchTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "08952bb95f21a01ef631f1aaf6b77e76"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BinarySearchTree.size()` reads without synchronization from `this.elementCount`, which races with the write in method `BinarySearchTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BinarySearchTree.size():int",
+          "file": "BinarySearchTree.java",
+          "line": 334,
+          "column": -1,
+          "key": "BinarySearchTree.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "e94518472c9e0320ef29119223a8c6dd"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BinarySearchTree.snapshot()` reads without synchronization from `this.elementCount`, which races with the write in method `BinarySearchTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BinarySearchTree.snapshot():java.lang.Object[]",
+          "file": "BinarySearchTree.java",
+          "line": 392,
+          "column": -1,
+          "key": "BinarySearchTree.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "1e926604c19365c7ab63f04decb17c56"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RedBlackTree.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "                        parent = parentOf(current);\n                                         ^\n  where T is a type-variable:\n    T extends Object declared in class RedBlackTree\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nRedBlackTree.java:236: error: incompatible types: RedBlackTree<CAP#1>.Node cannot be converted to RedBlackTree<T>.Node\n                        grandparent = parentOf(parent);\n                                              ^\n  where T is a type-variable:\n    T extends Object declared in class RedBlackTree\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nRedBlackTree.java:243: error: incompatible types: RedBlackTree<CAP#1>.Node cannot be converted to RedBlackTree<T>.Node\n                Node uncle = leftOf(grandparent);\n                                   ^\n  where T is a type-variable:\n    T extends Object declared in class RedBlackTree\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nRedBlackTree.java:253: error: incompatible types: RedBlackTree<CAP#1>.Node cannot be converted to RedBlackTree<T>.Node\n                        parent = parentOf(current);\n                                         ^\n  where T is a type-variable:\n    T extends Object declared in class RedBlackTree\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nRedBlackTree.java:254: error: incompatible types: RedBlackTree<CAP#1>.Node cannot be converted to RedBlackTree<T>.Node\n                        grandparent = parentOf(parent);\n                                              ^\n  where T is a type-variable:\n    T extends Object declared in class RedBlackTree\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\n[total 98ms]\n8 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

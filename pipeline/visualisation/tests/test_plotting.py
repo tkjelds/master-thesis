@@ -9,13 +9,17 @@ import pandas as pd
 from matplotlib.colors import PowerNorm
 
 from pipeline.visualisation.dataframes import (
+    average_error_counts,
     error_counts,
     heatmap_model_label,
     outcomes_dataframe,
 )
 from pipeline.visualisation.plotting import (
+    error_count_matrices,
     main,
     plot_error_table,
+    plot_error_distribution_bars,
+    plot_error_count_heatmap,
     plot_metric_bar_panels,
     plot_metric_heatmap,
     run,
@@ -84,6 +88,120 @@ class PlottingTests(unittest.TestCase):
         self.addCleanup(figure.clear)
         self.assertIn("X", [text.get_text() for text in figure.axes[0].texts])
 
+    def test_error_count_matrices_average_findings_and_track_incomplete_runs(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(model="api", problem="counter", run=1, codeql_issues=2),
+            result(model="api", problem="counter", run=2, codeql_issues=4),
+            result(model="api", problem="counter", run=3, codeql_issues=1),
+            result(model="api", problem="queue", run=1),
+            result(model="api", problem="queue", run=2),
+            result(
+                model="partial", problem="counter", run=1,
+                infer_status="failed", infer_issues=0,
+            ),
+            result(
+                model="reported", problem="counter", run=1,
+                infer_status="failed", infer_issues=1,
+            ),
+        ]))
+        run_one, _ = error_count_matrices(
+            outcomes, "codeql", "datastructures", average_runs=False,
+        )
+        self.assertEqual(run_one.loc[("client", "api"), "counter"], 2)
+        self.assertEqual(run_one.loc[("client", "api"), "queue"], 0)
+        averaged, partial = error_count_matrices(
+            outcomes, "codeql", "datastructures", average_runs=True,
+        )
+        self.assertAlmostEqual(
+            averaged.loc[("client", "api"), "counter"], 7 / 3,
+        )
+        self.assertEqual(averaged.loc[("client", "api"), "queue"], 0)
+        self.assertFalse(partial.loc[("client", "api"), "counter"])
+        self.assertTrue(partial.loc[("client", "api"), "queue"])
+        infer, _ = error_count_matrices(
+            outcomes, "infer", "datastructures", average_runs=True,
+        )
+        self.assertTrue(pd.isna(infer.loc[("client", "partial"), "counter"]))
+        self.assertTrue(pd.isna(infer.loc[("client", "reported"), "counter"]))
+
+    def test_error_count_heatmap_places_models_on_y_and_problems_on_x(self):
+        values = pd.DataFrame(
+            [[0, 3], [float("nan"), 2]],
+            index=pd.MultiIndex.from_tuples(
+                [("openai", "model-a"), ("anthropic", "model-b")],
+                names=("client", "model"),
+            ),
+            columns=pd.Index(["counter", "queue"], name="problem"),
+        )
+        partial = pd.DataFrame(
+            [[False, True], [True, False]],
+            index=values.index, columns=values.columns,
+        )
+        figure = plot_error_count_heatmap(
+            values, partial, tool="codeql", category="datastructures",
+            average_runs=True,
+        )
+        self.addCleanup(figure.clear)
+        axes = figure.axes[0]
+        self.assertEqual(axes.get_ylabel(), "Client / model")
+        self.assertEqual(axes.get_xlabel(), "Problem")
+        self.assertEqual(
+            [tick.get_text() for tick in axes.get_xticklabels()],
+            ["counter", "queue"],
+        )
+        self.assertEqual(
+            [tick.get_text() for tick in axes.get_yticklabels()],
+            ["OpenAI: model-a", "Anthropic: model-b"],
+        )
+        labels = [text.get_text() for text in axes.texts]
+        self.assertIn("N/A", labels)
+        self.assertIn("3*", labels)
+
+    def test_error_distribution_bars_show_each_finding_type_by_model_pair(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(
+                client="openai", model="model-a", codeql_issues=3,
+                codeql_escaping=1, codeql_safe_publication=2,
+            ),
+            result(
+                client="anthropic", model="model-b", codeql_escaping=0,
+                codeql_safe_publication=0,
+            ),
+        ]))
+        figure = plot_error_distribution_bars(
+            error_counts(outcomes), tool="codeql", average_runs=False,
+        )
+        self.addCleanup(figure.clear)
+        axes = figure.axes[0]
+        self.assertEqual(axes.get_ylabel(), "Number of findings")
+        self.assertEqual(
+            set(
+                text.get_text()
+                for text in figure.axes[1].get_legend().get_texts()
+            ),
+            {"Escaping", "Safe Publication"},
+        )
+        self.assertEqual(sum(patch.get_height() for patch in axes.patches), 3)
+        self.assertEqual(
+            set(tick.get_text() for tick in axes.get_xticklabels()),
+            {"OpenAI: model-a", "Anthropic: model-b"},
+        )
+
+    def test_error_distribution_bar_chart_averages_runs_one_through_three(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(run=1, codeql_issues=2, codeql_escaping=2),
+            result(run=2, codeql_issues=3, codeql_escaping=3),
+            result(run=3, codeql_issues=4, codeql_escaping=4),
+        ]))
+        figure = plot_error_distribution_bars(
+            average_error_counts(outcomes), tool="codeql", average_runs=True,
+        )
+        self.addCleanup(figure.clear)
+        axes = figure.axes[0]
+        self.assertEqual(axes.get_ylabel(), "Average findings per run")
+        self.assertIn("average across runs 1-3", figure.texts[0].get_text())
+        self.assertEqual([patch.get_height() for patch in axes.patches], [3])
+
     def test_metric_bar_panels_show_each_problem_and_client_model_value(self):
         index = pd.MultiIndex.from_tuples(
             [
@@ -129,9 +247,21 @@ class PlottingTests(unittest.TestCase):
                        sokrates_status="success", sokrates_lines_of_code=60),
             ]).to_csv(errors_file, index=False)
             (root / "passing_rates_table.png").write_bytes(b"legacy figure")
+            stale_outputs = [
+                root / "heatmaps/sokrates/sokrates_quality_heatmap_lines_of_code_run_1.png",
+                root / "heatmaps/codeql/codeql_errors_heatmap_counts_sum_runs_1_3_datastructures.png",
+                root / "bar_charts/codeql/codeql_errors_bars_by_error_type_sum_runs_1_3.png",
+                root / "error_counts_sum_runs_1_3.csv",
+            ]
+            for path in stale_outputs:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"obsolete")
             with redirect_stderr(io.StringIO()) as warnings:
                 self.assertEqual(run(errors_file), root)
             self.assertFalse((root / "passing_rates_table.png").exists())
+            self.assertTrue(all(not path.exists() for path in stale_outputs))
+            self.assertFalse(any((root / "heatmaps").rglob("*_run_1.*")))
+            self.assertFalse(any(root.rglob("*_sum_runs_1_3*")))
             self.assertTrue(
                 (root / "tables/passing_rates/passing_rates_table.png").is_file(),
             )
@@ -173,13 +303,30 @@ class PlottingTests(unittest.TestCase):
                 ("heatmaps/passing_rates", "passing_rates_heatmap"),
                 ("tables/error_counts", "error_counts_run_1_table"),
                 ("tables/error_counts", "error_counts_avg_runs_1_3_table"),
+                ("bar_charts/codeql", "codeql_errors_bars_by_error_type_run_1"),
+                (
+                    "bar_charts/codeql",
+                    "codeql_errors_bars_by_error_type_avg_runs_1_3",
+                ),
+                ("bar_charts/infer", "infer_errors_bars_by_error_type_run_1"),
+                (
+                    "bar_charts/infer",
+                    "infer_errors_bars_by_error_type_avg_runs_1_3",
+                ),
                 ("tables/sokrates", "sokrates_quality_table_run_1"),
                 ("tables/sokrates", "sokrates_quality_table_avg_runs_1_3"),
                 (
                     "heatmaps/sokrates",
-                    "sokrates_quality_heatmap_lines_of_code_run_1",
+                    "sokrates_quality_heatmap_lines_of_code_avg_runs_1_3",
                 ),
-                ("heatmaps/codeql", "codeql_errors_heatmap_escaping_run_1"),
+                (
+                    "heatmaps/codeql",
+                    "codeql_errors_heatmap_escaping_avg_runs_1_3",
+                ),
+                (
+                    "heatmaps/codeql",
+                    "codeql_errors_heatmap_counts_avg_runs_1_3_datastructures",
+                ),
                 (
                     "heatmaps/infer",
                     "infer_errors_heatmap_thread_safety_violation_avg_runs_1_3",

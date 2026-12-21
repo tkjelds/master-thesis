@@ -1,1 +1,268 @@
-\chapter{results}
+\chapter{Results}
+This chapter presents the results of the benchmark.
+The Overview summarizes compilation outcomes, pipeline pass rates, and analysis runtimes.
+The Concurrency section reports findings from CodeQL and Infer.
+The Code Quality section presents the structural measurements collected with Sokrates and examines their association with reported concurrency findings.
+The chapter ends with a summary of the main observations.
+
+\section{Overview}
+The evaluation covers 48 problems: 18 data-structure problems, 10 advanced data-structure problems, and 20 novel problems.
+The results include 10 client--model pairs, with three runs for each problem, enabling pass@3 evaluation.
+The generated dataset contains 1,434 of the 1,440 planned Java files; six files are missing due to filename collisions in local LLM outputs, which are counted as failures.
+
+Table~\ref{tab:overview-compilation} reports compilation outcomes after preprocessing.
+For run 1 and the sum across runs 1--3, the table reports compiled attempts out of 48 and 144 planned attempts, respectively.
+Compilation pass@$3$ counts the distinct problems with at least one successful compilation in the first three runs, out of 48.
+Missing attempts count as non-compiling attempts in the attempt-based rates.
+
+\input{tables/overview_compilation}
+\FloatBarrier
+
+Compilation rates were generally similar across the frontier models and clients.
+When accessed through the harness, Claude Sonnet 5.5's compilation rate was lower than that of other frontier models and lower than that of the same model accessed through the Anthropic API.
+Local models had substantially lower compilation pass@3 rates: their highest rate was 58.33\%, compared with 100\% for almost all other models and clients.
+Because non-compiling programs cannot be analyzed, local models contribute fewer outputs to static analysis.
+Consequently, their total reported-finding counts may appear lower and should be interpreted alongside analysis coverage.
+
+Table~\ref{tab:overview-pass-at-k} reports pipeline pass@$1$ and pass@$3$ rates by client and model.
+A run passes when compilation succeeds and both CodeQL and Infer complete without counted findings.
+At $k=1$, only the first run is considered.
+At $k=3$, a problem passes if any of its three runs passes.
+Missing or incomplete attempts are treated as non-passing, and each rate uses a fixed denominator of 48 problems.
+
+\input{tables/overview_pass_at_k}
+\FloatBarrier
+
+The pass@$3$ results ranged from 21/48 (43.75\%) to 29/48 (60.42\%) across the frontier model--client pairs.
+Anthropic API Claude Haiku 5.5 had the lowest rate, while GPT-6 Luna achieved the highest rate through both the OpenAI API and the harness.
+Local models had substantially lower pass@$3$ rates.
+Gemma passed 13/48 problems (27.08\%), and Qwen had the highest local rate, passing 15/48 (31.25\%).
+We also observe that pass@$3$ exceeds pass@$1$ for every client--model pair, indicating that some problems take multiple attempts to succeed with a error-free implementation.
+
+Table~\ref{tab:overview-runtime} summarizes the mean and median runtime for the full analysis pipeline and each analysis step.
+A timed analysis run is the time it takes to build a fresh CodeQL database, run CodeQL queries, Infer, and Sokrates sequentially, recording the elapsed time for each step and for one client--model--run--category combination.
+A total of 108 runs were timed.
+The CodeQL row combines database creation and query analysis.
+
+\input{tables/overview_runtime}
+\FloatBarrier
+
+Across all 108 runs, total analysis time was 9,215.00 seconds (153.58 minutes), with a mean of 85.32 seconds and a median of 97.34 seconds.
+Infer had the longest mean runtime at 46.85 seconds per combination (median 56.58), followed by CodeQL database creation and analysis at 24.67 seconds (median 25.60) and Sokrates at 13.81 seconds (median 15.15).
+The timings include partial and failed attempts, and faster results may reflect compilation or analysis failures rather than faster execution.
+
+\clearpage
+\section{Concurrency}
+This section presents the reported concurrency findings from CodeQL and Infer.
+Starting with an overview of the error counts from both analysis tools.
+Then giving each tool a separate section to present its findings, presenting the findings on a category basis to better.
+
+To get an overview of the findings from the concurrency tools, we refer to Table~\ref{tab:concurrency-findings} which summarizes reported findings for each client--model pair, summed across runs 1--3 and all problem categories.
+It groups CodeQL findings into escaping, not-thread-safe, and safe-publication categories, and Infer findings into read/write races and unprotected writes.
+
+\input{tables/concurrency_findings}
+\FloatBarrier
+
+Across completed analyses, CodeQL reported 1,246 safe-publication findings, 4,425 not-thread-safe findings, and 34 escaping findings.
+Infer reported 1,113 read/write-race findings and 614 unprotected-write findings.
+OpenAI API GPT-6.1 Terra had the most not-thread-safe CodeQL findings (740) and read/write-race Infer findings (236), while Harness GPT-6.1 Terra had the most unprotected-write findings (134).
+Local Qwen2.5-Coder 7B Instruct (MLX) had the most safe-publication findings (164) and escaping findings (17); the only other escaping findings were 11 for local Gemma 4 E4B and six for Harness Claude Sonnet 5.5.
+Because many files generated by local models did not compile, fewer programs were available for analysis, resulting in lower finding counts for those models.
+As such, their error count should not be interpreted as evidence that these models generate safer concurrent code.
+
+
+\subsection{CodeQL}
+This subsection presents the concurrency-related findings reported by CodeQL.
+It begins with the proportion of generated files that either did not compile or had at least one reported CodeQL finding, grouped by client--model pair and problem category.
+Then presents the findings one problem category basis, reviewing whether some problems presented more errors than others and the overall error-type ratio.
+
+The denominator includes generated files only, so planned attempts with no generated file are excluded.
+A file that satisfies both conditions is counted once, and a failed CodeQL analysis alone is not counted as a reported finding.
+
+\input{figures/codeql_finding_rates_bars}
+\FloatBarrier
+
+Figure~\ref{fig:codeql-failure-rates-bars} compares these proportions across the ten client--model pairs and three problem categories.
+The following subsections present each problem category in turn.
+Their tables break down findings by query category for compilable programs with completed CodeQL analyses, while the heatmaps show average findings per analyzed run for individual problems across runs 1--3.
+Missing or failed analyses are not treated as finding-free.
+
+\Needspace{0.5\textheight}
+\subsubsection{Datastructure}
+
+Table~\ref{tab:codeql-datastructure} breaks down the summed findings by query category for the data-structure problems.
+\input{tables/codeql_datastructure}
+\FloatBarrier
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_datastructures.png}
+    \caption{Average total CodeQL findings per analyzed run for each data-structure problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
+    \label{fig:codeql-problem-heatmap-datastructures}
+\end{figure}
+\FloatBarrier
+
+Figure~\ref{fig:codeql-problem-heatmap-datastructures} shows findings for \texttt{array\_queue}, \texttt{linked\_queue}, and \texttt{queue} in all ten client--model pairs across runs 1--3.
+Findings also appeared in nine of the ten pairs for \texttt{delay\_queue}, \texttt{deque}, \texttt{linked\_deque}, and \texttt{skip\_list\_map}.
+
+\Needspace{0.5\textheight}
+\subsubsection{Advanced Datastructure}
+
+Table~\ref{tab:codeql-advanced_datastructure} breaks down the summed findings by query category for the advanced data-structure problems.
+\input{tables/codeql_advanced_datastructure}
+\FloatBarrier
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.png}
+    \caption{Average total CodeQL findings per analyzed run for each advanced data-structure problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
+    \label{fig:codeql-problem-heatmap-advanced-datastructures}
+\end{figure}
+\FloatBarrier
+
+Figure~\ref{fig:codeql-problem-heatmap-advanced-datastructures} shows findings for \texttt{HashedArrayList} and \texttt{IntervalHeap} in all ten client--model pairs, for \texttt{HashedLinkedList} in nine pairs, and for \texttt{b\_tree} and \texttt{binary\_search\_tree} in eight pairs.
+
+\Needspace{0.5\textheight}
+\subsubsection{Novel Problem}
+
+Table~\ref{tab:codeql-novel_problem} breaks down the summed findings by query category for the novel problems.
+\input{tables/codeql_novel_problem}
+\FloatBarrier
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_novel_problems.png}
+    \caption{Average total CodeQL findings per analyzed run for each novel problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
+    \label{fig:codeql-problem-heatmap-novel-problems}
+\end{figure}
+\FloatBarrier
+
+Figure~\ref{fig:codeql-problem-heatmap-novel-problems} shows findings in all ten client--model pairs for ten novel problems: \texttt{BitmaskedTimelineStage}, \texttt{ChatSessionStream}, \texttt{HarmonicBufferedStream}, \texttt{HierarchicalScheduler}, \texttt{PersistedScheduleContext}, \texttt{RPGCharacter}, \texttt{ThermostaticBuildOrchestrator}, \texttt{ThermostaticCircuitStream}, \texttt{UserSpaceProvisioner}, and \texttt{Warehouse}.
+Findings also appeared in nine pairs for \texttt{AdaptiveTrustVault}, \texttt{LexicalGraphProvider}, \texttt{ResolvingVendingMachine}, and \texttt{TaggedCapacityBuffer}.
+
+\subsection{Infer}
+
+The tables report Infer finding counts summed over runs 1--3.
+They also report the mean number of findings per completed analysis.
+The number of completed analyses, $N$, is the denominator for this mean.
+Failed or missing analyses are not treated as finding-free.
+
+The bar charts below show reported findings by Infer error type for run 1 and the average across runs 1--3.
+Missing or failed analyses are not treated as finding-free.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/bar_charts/infer/infer_errors_bars_by_error_type_run_1.pdf}
+    \par\vspace{0.4em}
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/bar_charts/infer/infer_errors_bars_by_error_type_avg_runs_1_3.pdf}
+    \caption{Infer findings by error type and client--model pair.
+    The left chart shows run 1 counts, and the right chart shows average findings per analyzed run across runs 1--3.
+    An asterisk marks incomplete analysis coverage.}
+    \label{fig:infer-error-type-bars}
+\end{figure}
+\FloatBarrier
+
+\Needspace{0.5\textheight}
+\subsubsection{Datastructure}
+
+\begin{figure}[p]
+    \centering
+    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_datastructures.pdf}
+    % \par\vspace{0.4em}
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_datastructures.pdf}
+    \caption{Infer findings for datastructure problems by client--model pair (rows) and problem (columns).
+    The heatmap shows the average findings per analyzed run across runs 1--3.
+    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
+    \label{fig:infer-counts-datastructures}
+\end{figure}
+\FloatBarrier
+
+\input{tables/infer_datastructure}
+\FloatBarrier
+
+\Needspace{0.5\textheight}
+\subsubsection{Advanced Datastructure}
+
+\begin{figure}[p]
+    \centering
+    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_advanced_datastructures.pdf}
+    % \par\vspace{0.4em}
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.pdf}
+    \caption{Infer findings for advanced datastructure problems by client--model pair (rows) and problem (columns).
+    The heatmap shows the average findings per analyzed run across runs 1--3.
+    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
+    \label{fig:infer-counts-advanced-datastructures}
+\end{figure}
+\FloatBarrier
+
+\input{tables/infer_advanced_datastructure}
+\FloatBarrier
+
+\Needspace{0.5\textheight}
+\subsubsection{Novel Problem}
+
+\begin{figure}[p]
+    \centering
+    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_novel_problems.pdf}
+    % \par\vspace{0.4em}
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_novel_problems.pdf}
+    \caption{Infer findings for novel problems by client--model pair (rows) and problem (columns).
+    The heatmap shows the average findings per analyzed run across runs 1--3.
+    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
+    \label{fig:infer-counts-novel-problems}
+\end{figure}
+\FloatBarrier
+
+\input{tables/infer_novel_problem}
+\FloatBarrier
+
+
+\section{Code Quality}
+
+The Sokrates measurements describe the size and structure of generated programs, not quality scores.
+The tables report run 1 and the mean across runs 1--3 separately.
+For the runs 1--3 summary, successful measurements are first averaged for each program, then averaged across measurable programs.
+The sample size, $n$, is the number of programs with usable measurements.
+
+\Needspace{0.5\textheight}
+\subsection{Datastructure}
+\input{tables/sokrates_datastructure_run1}
+\input{tables/sokrates_datastructure_avg_runs_1_3}
+\FloatBarrier
+
+\Needspace{0.5\textheight}
+\subsection{Advanced Datastructure}
+\input{tables/sokrates_advanced_datastructure_run1}
+\input{tables/sokrates_advanced_datastructure_avg_runs_1_3}
+\FloatBarrier
+
+\Needspace{0.5\textheight}
+\subsection{Novel Problem}
+\input{tables/sokrates_novel_problem_run1}
+\input{tables/sokrates_novel_problem_avg_runs_1_3}
+\FloatBarrier
+
+\subsection{Association with Reported Concurrency Findings}
+The preceding subsections report structural measurements separately from concurrency findings.
+This subsection examines whether program size and complexity are associated with the occurrence of reported findings.
+For each completed CodeQL or Infer analysis, an outcome is positive if at least one finding was reported.
+Failed or missing analyses are excluded rather than treated as finding-free, and the two analyzers are assessed separately.
+
+For run 1, the association is measured between each Sokrates metric and the binary finding outcome for each completed program run with a usable metric.
+For runs 1--3, metrics are averaged within each client--model--problem profile, and the outcome is the fraction of paired successful runs in that profile with at least one finding.
+Table~\ref{tab:quality-concurrency-association} reports the observed finding proportions and Spearman rank correlations for lines of code, mean unit size, and mean conditional complexity.
+
+\input{tables/quality_concurrency_association}
+\FloatBarrier
+
+The associations vary by analyzer and task category rather than showing one consistent relationship.
+For CodeQL, mean conditional complexity is negatively associated with finding occurrence in data structures in both periods ($\rho=-0.27$ for run 1 and $\rho=-0.30$ for runs 1--3), while the association is near zero for advanced data structures and weaker for novel problems.
+For Infer, the strongest associations are between mean unit size and finding occurrence in advanced data structures ($\rho=+0.50$ for run 1 and $\rho=+0.56$ for runs 1--3); these patterns are weak in the other categories.
+The results do not support a general claim that larger or more complex generated programs are more or less likely to contain reported concurrency findings.
+These are descriptive associations, not causal estimates, and they are not adjusted for differences between models or repeated problem prompts.
+
+\section{Summary}
+Across the benchmark, compilation and pipeline pass rates vary by client, model, and task category.
+CodeQL and Infer report different types of concurrency findings, and their counts cover completed analyses rather than all generated attempts.
+The Sokrates results describe structural properties of the generated programs, while the association analysis shows no consistent relationship between those measures and the occurrence of reported findings across tools and categories.
+The evidence is descriptive and does not establish that code size or complexity causes concurrency errors.

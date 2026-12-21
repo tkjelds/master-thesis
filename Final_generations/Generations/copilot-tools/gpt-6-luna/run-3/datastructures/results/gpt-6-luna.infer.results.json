@@ -1,0 +1,275 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6-luna",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCollection.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 7,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.put(...)` reads with synchronization from `this.buckets.[_]`, which races with the unsynchronized write in method `ConcurrentDictionary.clear()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.put(java.lang.Object,java.lang.Object):java.lang.Object",
+          "file": "ConcurrentDictionary.java",
+          "line": 41,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|put|THREAD_SAFETY_VIOLATION",
+          "hash": "83491f1d0d179c25047127bc17bf6bbc"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.get(...)` reads with synchronization from `this.buckets.[_]`, which races with the unsynchronized write in method `ConcurrentDictionary.clear()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.get(java.lang.Object):java.lang.Object",
+          "file": "ConcurrentDictionary.java",
+          "line": 57,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "23c40a3f004216b442819eb3a88d5a5e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.containsKey(...)` reads with synchronization from `this.buckets.[_]`, which races with the unsynchronized write in method `ConcurrentDictionary.clear()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.containsKey(java.lang.Object):boolean",
+          "file": "ConcurrentDictionary.java",
+          "line": 69,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|containsKey|THREAD_SAFETY_VIOLATION",
+          "hash": "20cceb9c54117ff504a35e10bff2aeba"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.remove(...)` reads with synchronization from `this.buckets.[_]`, which races with the unsynchronized write in method `ConcurrentDictionary.clear()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.remove(java.lang.Object):java.lang.Object",
+          "file": "ConcurrentDictionary.java",
+          "line": 82,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "8783c09e6bf8026fee6e98b7a4857879"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.size()` indirectly reads without synchronization from `this.buckets.[_]`, which races with the write in method `ConcurrentDictionary.put(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.size():int",
+          "file": "ConcurrentDictionary.java",
+          "line": 101,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|size|THREAD_SAFETY_VIOLATION",
+          "hash": "6c32190d0c8bb86f88c5d5ab561779d1"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentDictionary.isEmpty()` indirectly reads without synchronization from `this.buckets.[_]`, which races with the write in method `ConcurrentDictionary.put(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.isEmpty():boolean",
+          "file": "ConcurrentDictionary.java",
+          "line": 105,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|isEmpty|THREAD_SAFETY_VIOLATION",
+          "hash": "ebcb67fe81febb88c0fbc38bc83ccd0e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentDictionary.clear()` indirectly writes to field `this.buckets.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentDictionary.clear():void",
+          "file": "ConcurrentDictionary.java",
+          "line": 109,
+          "column": -1,
+          "key": "ConcurrentDictionary.java|clear|THREAD_SAFETY_VIOLATION",
+          "hash": "bbddf66750e3ab5f31d648cef37aeb5a"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentMap.put(...)` indirectly reads without synchronization from `this.stripeSizes.[_]`, which races with the write in method `ConcurrentMap.putIfAbsent(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentMap.put(java.lang.Object,java.lang.Object):java.lang.Object",
+          "file": "ConcurrentMap.java",
+          "line": 71,
+          "column": -1,
+          "key": "ConcurrentMap.java|put|THREAD_SAFETY_VIOLATION",
+          "hash": "f3e4ffb16f4be34d1da4129466336e70"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentMap.putIfAbsent(...)` indirectly reads without synchronization from `this.stripeSizes.[_]`, which races with the write in method `ConcurrentMap.putIfAbsent(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentMap.putIfAbsent(java.lang.Object,java.lang.Object):java.lang.Object",
+          "file": "ConcurrentMap.java",
+          "line": 94,
+          "column": -1,
+          "key": "ConcurrentMap.java|putIfAbsent|THREAD_SAFETY_VIOLATION",
+          "hash": "f99085827d4da062ce3f61a14e246bcf"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

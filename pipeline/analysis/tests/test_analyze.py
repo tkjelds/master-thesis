@@ -89,6 +89,21 @@ class AnalysisTests(unittest.TestCase):
         )
         self.correctness.assert_not_called()
 
+    @patch("pipeline.analysis.analyze.perf_counter", side_effect=range(8))
+    def test_records_each_static_stage_duration_and_failure(self, clock):
+        self.stages["infer"].return_value = False
+        timings = []
+        self.assertFalse(run(self.root, correctness=False, timings=timings))
+        self.assertEqual(
+            [timing.step for timing in timings],
+            ["CodeQL database", "CodeQL analysis", "Infer", "Sokrates"],
+        )
+        self.assertEqual([timing.seconds for timing in timings], [1, 1, 1, 1])
+        self.assertEqual(
+            [timing.successful for timing in timings], [True, True, False, True],
+        )
+        self.correctness.assert_not_called()
+
     def test_failed_stages_are_reported_without_blocking_remaining_tools(self):
         for stage in self.stages:
             for outcome in (

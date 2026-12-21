@@ -13,6 +13,7 @@ from matplotlib.figure import Figure
 
 from pipeline.visualisation.dataframes import (
     CATEGORY_ORDER,
+    MODEL_COLUMNS,
     average_error_counts,
     category_error_rates,
     error_count_table,
@@ -242,6 +243,22 @@ def _move_legacy_figures(output_dir: Path) -> None:
         path.replace(destination_dir / path.name)
 
 
+def _remove_obsolete_aggregate_figures(output_dir: Path) -> None:
+    for directory in (output_dir / "heatmaps", output_dir / "bar_charts"):
+        if not directory.exists():
+            continue
+        for path in directory.rglob("*"):
+            if not path.is_file() or path.suffix not in (".png", ".pdf"):
+                continue
+            obsolete_run_one_heatmap = (
+                directory.name == "heatmaps" and "_run_1" in path.stem
+            )
+            obsolete_sum_figure = "_sum_runs_1_3" in path.stem
+            if obsolete_run_one_heatmap or obsolete_sum_figure:
+                path.unlink()
+    (output_dir / "error_counts_sum_runs_1_3.csv").unlink(missing_ok=True)
+
+
 def plot_metric_table(
     summary: pd.DataFrame, *, domain: str, average_runs: bool,
     category: str | None = None,
@@ -445,6 +462,227 @@ def plot_metric_heatmap(
     return figure
 
 
+def error_count_matrices(
+    outcomes: pd.DataFrame,
+    tool: str,
+    category: str,
+    *,
+    average_runs: bool,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return run-one or mean finding counts and coverage for a category."""
+    if tool not in ("codeql", "infer"):
+        raise ValueError("tool must be 'codeql' or 'infer'")
+    selected = outcomes.loc[
+        outcomes["category"].eq(category)
+        & (outcomes["run"].le(3) if average_runs else outcomes["run"].eq(1))
+    ].copy()
+    selected["findings"] = pd.to_numeric(
+        selected[f"{tool}_issues"], errors="coerce",
+    ).where(selected[f"{tool}_status"].eq("success"))
+    selected["analyzed"] = selected[f"{tool}_status"].eq("success")
+
+    def summarize_findings(values: pd.Series) -> float:
+        return (
+            values.mean()
+            if average_runs
+            else values.sum(min_count=1)
+        )
+
+    grouped = selected.groupby(
+        [*MODEL_COLUMNS, "problem"], dropna=False, sort=False,
+    ).agg(
+        findings=("findings", summarize_findings),
+        analyzed_runs=("analyzed", "sum"),
+    )
+    expected_runs = 3 if average_runs else 1
+    models = ordered_model_index(
+        pd.MultiIndex.from_frame(outcomes[MODEL_COLUMNS].drop_duplicates()),
+    )
+    problems = pd.Index(
+        sorted(outcomes.loc[outcomes["category"].eq(category), "problem"].unique()),
+        name="problem",
+    )
+    counts = grouped["findings"].unstack("problem").reindex(
+        index=models, columns=problems,
+    ).astype("float64")
+    analyzed = grouped["analyzed_runs"].unstack("problem").reindex(
+        index=models, columns=problems, fill_value=0,
+    ).fillna(0)
+    return counts, analyzed.lt(expected_runs)
+
+
+def plot_error_count_heatmap(
+    matrix: pd.DataFrame,
+    partial: pd.DataFrame,
+    *,
+    tool: str,
+    category: str,
+    average_runs: bool,
+) -> Figure:
+    """Plot mean findings by client/model and problem."""
+    category_title = category.replace("_", " ").title() or "Uncategorised"
+    scope_title = "average across runs 1-3" if average_runs else "run 1"
+    labels = pd.DataFrame("", index=matrix.index, columns=matrix.columns)
+    for row in matrix.index:
+        for column in matrix.columns:
+            value = matrix.loc[row, column]
+            if pd.isna(value):
+                labels.loc[row, column] = "N/A"
+            else:
+                labels.loc[row, column] = (
+                    f"{_format_metric(value)}"
+                    f"{'*' if partial.loc[row, column] else ''}"
+                )
+    maximum = matrix.max().max()
+    if pd.isna(maximum) or maximum < 1:
+        maximum = 1
+    with sns.axes_style("white"), sns.plotting_context("paper", font_scale=1.1):
+        figure = Figure(
+            figsize=(max(8, 0.65 * len(matrix.columns) + 3),
+                     max(3.5, 0.3 * len(matrix.index) + 1.5)),
+            layout="constrained",
+        )
+        axes = figure.subplots()
+        axes.set_facecolor("#eeeeee")
+        if matrix.empty:
+            axes.text(
+                0.5, 0.5, "No results available",
+                ha="center", va="center", transform=axes.transAxes,
+            )
+            axes.set_axis_off()
+        else:
+            sns.heatmap(
+                matrix, annot=labels, fmt="", cmap="Blues",
+                norm=PowerNorm(gamma=0.5, vmin=0, vmax=maximum),
+                mask=matrix.isna(), linewidths=0.35, linecolor="white",
+                cbar_kws={
+                    "label": (
+                        "Average findings per analyzed run"
+                        if average_runs else "Number of findings"
+                    ),
+                    "fraction": 0.05,
+                    "pad": 0.03,
+                },
+                xticklabels=matrix.columns.tolist(),
+                yticklabels=[
+                    heatmap_model_label(client, model)
+                    for client, model in matrix.index
+                ],
+                ax=axes,
+            )
+            for row_index, values in enumerate(matrix.to_numpy()):
+                for column_index, value in enumerate(values):
+                    if pd.isna(value):
+                        axes.text(
+                            column_index + 0.5, row_index + 0.5, "N/A",
+                            ha="center", va="center", fontsize=7,
+                        )
+            axes.tick_params(axis="x", rotation=45, labelsize=7)
+            axes.tick_params(axis="y", rotation=0, labelsize=8, length=0)
+        axes.set(
+            title=f"{tool.title()} findings — {scope_title} — {category_title}",
+            xlabel="Problem",
+            ylabel="Client / model",
+        )
+    return figure
+
+
+def plot_error_distribution_bars(
+    summary: pd.DataFrame,
+    *,
+    tool: str,
+    average_runs: bool,
+) -> Figure:
+    """Compare each finding type across ordered client/model pairs."""
+    if tool not in ("codeql", "infer"):
+        raise ValueError("tool must be 'codeql' or 'infer'")
+    findings = summary.loc[
+        summary["tool"].eq(tool) & summary["error_type"].ne("issues")
+    ]
+    error_types = findings["error_type"].drop_duplicates().tolist()
+    models = ordered_model_index(
+        pd.MultiIndex.from_frame(summary[MODEL_COLUMNS].drop_duplicates()),
+    )
+    values = findings.pivot(
+        index=MODEL_COLUMNS, columns="error_type", values="count",
+    ).reindex(index=models, columns=error_types).apply(
+        pd.to_numeric, errors="coerce",
+    )
+    coverage = findings.groupby(
+        MODEL_COLUMNS, dropna=False, sort=False,
+    ).agg(
+        observed=("observed_attempts", "first"),
+        expected=("expected_attempts", "first"),
+    ).reindex(models)
+    model_labels = []
+    for model in models:
+        model_coverage = coverage.loc[model]
+        marker = (
+            "*" if model_coverage["observed"] < model_coverage["expected"] else ""
+        )
+        model_labels.append(f"{heatmap_model_label(*model)}{marker}")
+    type_labels = [
+        error_type_label(tool, error_type).title() for error_type in error_types
+    ]
+    bar_width = 0.8 / max(1, len(error_types))
+    positions = list(range(len(models)))
+    colors = sns.color_palette("colorblind", n_colors=max(1, len(error_types)))
+    legend_columns = min(4, max(1, len(error_types)))
+    legend_rows = (len(error_types) + legend_columns - 1) // legend_columns
+    legend_height = 0.35 * max(1, legend_rows)
+    with sns.axes_style("white"), sns.plotting_context("paper", font_scale=1.1):
+        figure = Figure(
+            figsize=(max(10, 0.7 * len(models) + 3), 5.2 + legend_height),
+            layout="constrained",
+        )
+        grid = figure.add_gridspec(
+            2, 1, height_ratios=(legend_height, 5.2),
+        )
+        axes = figure.add_subplot(grid[1, 0])
+        legend_axes = figure.add_subplot(grid[0, 0])
+        legend_axes.set_axis_off()
+        for error_index, (error_type, label) in enumerate(
+            zip(error_types, type_labels, strict=True),
+        ):
+            offset = (
+                error_index - (len(error_types) - 1) / 2
+            ) * bar_width
+            axes.bar(
+                [position + offset for position in positions],
+                values[error_type].to_numpy(dtype="float64", na_value=float("nan")),
+                width=bar_width * 0.9,
+                color=colors[error_index],
+                label=label,
+            )
+        for index, row in enumerate(values.to_numpy(dtype="float64", na_value=float("nan"))):
+            if all(pd.isna(value) for value in row):
+                axes.text(index, 0, "N/A", ha="center", va="bottom", fontsize=7)
+        scope_title = "average across runs 1-3" if average_runs else "run 1"
+        title = f"{tool.title()} error distribution — {scope_title}"
+        if coverage["observed"].lt(coverage["expected"]).any():
+            title += "\n* marks partial analysis coverage"
+        figure.suptitle(title, fontsize=10)
+        axes.set(
+            xlabel="Client / model",
+            ylabel=(
+                "Average findings per run"
+                if average_runs else "Number of findings"
+            ),
+            xticks=positions,
+            xticklabels=model_labels,
+        )
+        axes.tick_params(axis="x", rotation=50, labelsize=7)
+        axes.grid(axis="y", alpha=0.25)
+        axes.set_axisbelow(True)
+        handles, labels = axes.get_legend_handles_labels()
+        legend_axes.legend(
+            handles, labels, loc="center", ncol=legend_columns,
+            fontsize=8, frameon=False,
+        )
+        sns.despine(ax=axes)
+    return figure
+
+
 def plot_metric_bar_panels(
     matrix: pd.DataFrame,
     *,
@@ -563,6 +801,17 @@ def run(errors_file: Path) -> Path:
     ):
         figure = plot(data)
         _save_figure(figure, output_dir, name)
+
+    for tool in ("codeql", "infer"):
+        for average_runs, data in ((False, errors), (True, average_errors)):
+            run_slug = _run_slug(average_runs)
+            _save_figure(
+                plot_error_distribution_bars(
+                    data, tool=tool, average_runs=average_runs,
+                ),
+                output_dir,
+                f"{tool}_errors_bars_by_error_type_{run_slug}",
+            )
 
     for average_runs in (False, True):
         run_slug = _run_slug(average_runs)
@@ -699,18 +948,40 @@ def run(errors_file: Path) -> Path:
                         r"[^a-z0-9]+", "_",
                         column.removeprefix(f"{domain}_").lower(),
                     ).strip("_")
-                    _save_figure(
-                        plot_metric_heatmap(
-                            matrix, domain=domain, metric=column,
-                            average_runs=average_runs, category=category,
-                            non_compilable=(
-                                None if domain == "compilation" else non_compilable
+                    if average_runs:
+                        _save_figure(
+                            plot_metric_heatmap(
+                                matrix, domain=domain, metric=column,
+                                average_runs=average_runs, category=category,
+                                non_compilable=(
+                                    None if domain == "compilation" else non_compilable
+                                ),
                             ),
-                        ),
-                        output_dir,
-                        f"{_metric_plot_name(domain)}_heatmap_{metric_slug}_"
-                        f"{run_slug}{suffix}",
-                    )
+                            output_dir,
+                            f"{_metric_plot_name(domain)}_heatmap_{metric_slug}_"
+                            f"{run_slug}{suffix}",
+                        )
+
+    for tool in ("codeql", "infer"):
+        if not any(column.startswith(f"{tool}_") for column in outcomes):
+            continue
+        for category in categories:
+            matrix, partial = error_count_matrices(
+                outcomes, tool, category, average_runs=True,
+            )
+            category_slug = re.sub(
+                r"[^a-z0-9]+", "_", category.lower(),
+            ).strip("_") or "uncategorised"
+            _save_figure(
+                plot_error_count_heatmap(
+                    matrix, partial, tool=tool, category=category,
+                    average_runs=True,
+                ),
+                output_dir,
+                f"{tool}_errors_heatmap_counts_avg_runs_1_3_"
+                f"{category_slug}",
+            )
+    _remove_obsolete_aggregate_figures(output_dir)
     return output_dir
 
 

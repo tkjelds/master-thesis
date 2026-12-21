@@ -1,6 +1,160 @@
 \chapter{Related works}
+This chapter gives an overview of current research on LLM benchmarking and on concurrency analysis using static analysis tools, with a focus on concurrency and class generation.
+The first section covers LLM benchmarking, surveying benchmarks outside the domain of software engineering to give the reader a general understanding of how LLMs are evaluated and which methods and metrics are commonly used.
+It then examines the benchmarks most closely aligned with the one developed in this thesis, namely ConCur~\cite{huang2026concur}, ClassEval~\cite{du2023classeval}, and ClassEval-Pro~\cite{chen2026classevalpro}.
+The final section covers the use of static analysis tools to find concurrency errors in software.
+
 \section{LLM Benchmarking}
-\section{Concurrency benchmarks}
-\section{Class-based}
-\section{Other benchmarks}
-\section{Concurrency analysis using static analysis tools}
+LLM benchmarking is the process of evaluating a specific model or model/harness combination on a fixed set of tasks using predefined metrics for evaluation.
+This serves to analyse models on specific tasks, to compare models from different providers, and to measure progress over time.
+Because LLMs are general-purpose systems whose behaviour is difficult to characterise by inspecting their underlying architecture or training data alone, benchmarks have become an important tool for tracking progress and identifying their strengths and weaknesses.
+This is further motivated by the so-called jagged frontier of AI capabilities, where models can perform well on some tasks while failing on others of seemingly similar difficulty.
+Dell'Acqua et al.~\cite{dellacqua2023jagged} coined the term jagged technological frontier in a field experiment with 758 consultants at Boston Consulting Group, who completed realistic tasks with and without access to LLMs.
+The authors found that consultants performed better on tasks within the frontier, whereas for a task deliberately chosen to lie outside the frontier, consultants using LLMs were less likely to produce correct solutions than those working without them.
+This suggests that the boundary of what a model can do is hard to predict, and that performance on one task is a poor guide to performance on another, which motivates task-specific benchmarks.
+Benchmarks span many domains and differ in the tasks they contain and the metrics they use.
+
+A survey by Ni et al.~\cite{ni2025benchmarksurvey} reviewed 283 representative LLM benchmarks and grouped them into three categories: general capabilities, domain-specific, and target-specific benchmarks.
+General capability benchmarks cover areas such as reasoning, domain-specific benchmarks cover fields such as software engineering, and target-specific benchmarks focus on concerns such as safety.
+The authors note that software engineering is a domain with a large number of LLM benchmarks.
+The survey lists common evaluation methods, among them pass@k, which measures the probability that at least one of $k$ sampled solutions for a task passes its evaluation.
+The survey also identifies recurring limitations in current benchmarks, including data contamination.
+Data contamination occurs when benchmark material overlaps with a model's training data, for example through web-scraped content, so that high scores may reflect memorization rather than genuine capability.
+
+The need for developing new benchmarks comes in part from score saturation, in which the top-performing models can no longer be reliably distinguished because their scores approach the ceiling of the benchmark.
+In that vein, Akhtar et al.~\cite{akhtar2026benchmarkplateau} investigated how benchmark scores develop over time by studying saturation across 60 language-model benchmarks.
+They found that nearly half of the benchmarks are saturated, and that a benchmark's age is the strongest predictor of saturation.
+The authors also found that resilience to saturation is associated with expert curation of the benchmark, and not with the test data being kept private.
+
+Most often, the output of an LLM can be evaluated quantitatively, for example through unit tests or AST analysis, but sometimes the output is not easily approachable through quantitative means.
+For such tasks, a common approach is to use an LLM as a judge, where a model scores or ranks the output of another model against a rubric or a reference answer.
+Here the model is prompted with the answers and asked to evaluate the output of another LLM.
+Zheng et al.~\cite{zheng2023judging} studied this approach and identified biases that a single judge can exhibit, namely position bias, verbosity bias, and self-enhancement bias, where a judge favours outputs from its own model family.
+To reduce such biases, Verga et al.~\cite{verga2024replacing} instead propose a panel of three smaller models from different families.
+In their experiments the panel consists of Command R, Claude 3 Haiku, and GPT-3.5, who score each output independently, and the scores are combined by voting or averaging.
+They evaluated the panel on question answering and chat prompts, and found that, in these settings, it agreed more strongly with human judgments than a single GPT-4 judge, showed less self-preference bias, and cost over seven times less.
+
+\subsection{Coding benchmarks}
+Coding benchmarks make up one of the largest groups of domain-specific LLM benchmarks, and this thesis adds to that group.
+To get an overview of this landscape, a survey by Guo et al.~\cite{guo2025agenticsesurvey} on software engineering benchmarks and solutions, was consulted.
+The survey reviews more than 150 papers published between 2023 and 2025 and connects over 50 benchmarks to the type of software engineering task they evaluate, such as code generation, translation (converting code from one programming language to another), and repair(fixing broken or buggy).
+It additionally groups the solutions evaluated on these benchmarks into prompt-based, fine-tuning-based, and agent-based approaches.
+The authors describe this as a progression in autonomy, from prompts that rely on human instruction, to models adapted to the software engineering domain, to agents that plan, act, and use tools.
+This also reflects the progression in production environments, where developers continue to migrate to harness and agent based tools.
+The benchmark developed in this thesis, would be placed in the category of code generation.
+
+Research on benchmarking code generation with a focus on concurrent code is limited.
+During the period of this thesis (August 2026 through December 2026), only a single code generation benchmark with a focus on concurrency was found.
+This benchmark is ConCur by Huang et al.~\cite{huang2026concur}, which is the benchmark most closely related to the one developed throughout this thesis.
+The authors motivate it by noting that existing code generation benchmarks focus almost solely on sequential code, which leaves a significant blindspot for concurrent code generation.
+The benchmarks consists of 43 base problems derived from the textbook Java Concurrency in Practice~\cite{goetz2006jcip}, extended with 72 mutants generated by LLMs, this was motivated by the need to vary the problem descriptions.
+This resulted in 115 problems in total.
+Each problem is presented to the model through a structured prompt consisting of the programming language, a description of the concurrency problem, and a specification.
+The authors reconstructed oracle solutions for every problem.
+
+The generated programs are evaluated by checking them with Java PathFinder (JPF), which explores the possible thread interleavings of a program.
+A program is considered correct only if it compiles and JPF reports no errors, such as deadlocks, race conditions, starvation, uncaught exceptions, or programs that only use a single thread.
+Model checking can only be applied to a bounded part of the state space, so the authors executed JPF on each oracle solution to find its maximum execution depth.
+The depth limit for the generated programs was then set to ten times that of the ground truth, together with a fixed timeout.
+The authors manually inspected a random sample of 115 of the 829 programs that passed at pass@1.
+Of these, 106 were confirmed correct, giving a precision of 92\%.
+Note that the framework does not systematically check for unsafe publication or escaping of objects, so programs containing such defects may still be classified as correct.
+They evaluated 23 LLMs, including frontier models such as GPT-5, Claude Opus 4.1, and Gemini 3 Pro, as well as open-source models, using pass@1 and pass@3.
+The authors concluded that while many models produce compilable code, they frequently fail to produce safe concurrent programs.
+GPT-5 performed best, with a pass rate of 77.39\% at pass@1 and 91.30\% at pass@3.
+
+Two other benchmarks that resemble the one developed in this thesis are ClassEval by Du et al.~\cite{du2023classeval} and the subsequent ClassEval-Pro by Chen et al.~\cite{chen2026classevalpro}.
+Both target class-level code generation rather than concurrency.
+ClassEval was motivated by the observation that benchmarks such as HumanEval~\cite{chen2021humaneval} only ask the model to generate a single function or statement, leaving it unclear how models perform on generating several interdependent methods.
+It consists of 100 Python class-level tasks that were manually constructed and cover topics such as management systems and game development.
+Each task provides a class skeleton as input, and the generated class is evaluated with manually written test suites, using pass@k.
+The authors compared three generation strategies: holistic generation, where the entire class is generated at once, and incremental and compositional generation, where the class is generated method by method.
+They evaluated 11 LLMs and concluded that all of them performed much worse on class-level generation than on HumanEval, and that method-level ability does not reflect class-level ability.
+GPT-4 and GPT-3.5 performed best, and holistic generation was only the best strategy for these two models, while method-by-method generation worked better for the others.
+
+ClassEval-Pro was motivated by the cost of manually curating tasks and by the risk that the older ClassEval tasks have been exposed to the training data of newer models.
+It consists of 300 class-level tasks across 11 domains, built through an automated pipeline that collects Python code from GitHub repositories created after January 2025, and merges classes within or across domains.
+Where ClassEval relies on manual curation, ClassEval-Pro uses LLMs for construction: a model generates a test suite for each class skeleton, three LLM judges check that the skeleton and tests are compatible, and a separate model writes the solution.
+Only tasks where at least two judges give full marks, and where the solution passes all tests with at least 90\% line coverage, are kept.
+The evaluation itself still uses pass@k on the test suites.
+The authors evaluated five LLMs, GPT-5.1, Gemini-2.5-Pro, Kimi-K2, Qwen3-480B, and Qwen3-30B, under five generation strategies, adding top-down and bottom-up generation to the three from ClassEval.
+They concluded that class-level generation is far from solved, as the best model reached only 45.6\% pass@1, and that the best strategy depends on the model.
+An analysis of 500 failed cases showed that logic errors (56.2\%) and dependency errors (38.0\%) dominate, which the authors identify as cross-method coordination being the core bottleneck.
+
+\begin{comment}
+	1 paragraph introducing coding benchmarks and the different types, briefly commenting on each type, ie class generation/code generation, bug fixing, and so on. Then introduce the 2 most popular ones as examples brefly
+
+	2 Paragraphs concerning concur which is the benchmarks that most closely resembles this one. We talk about prompt structure/generation. Evalution using jpf, Their manual checking. Also say how they used  java pathfinder, ie they had oracle soluation where they after used java pathfinder and found a certain depth of interleavings wherein they could make a cut off for the generated programs. Describe the models used. End with their finding, ie. the authors concluded ... 
+
+	2 paragraphs on class eval and class eval pro. Start with class eval and continue to pro afterwards. The same structure of as above, first prompt structure/method, then evaluation how they moved to llm judges with pro. then the models chosen. End with findings: Authors concluded ...
+\end{comment}
+
+\begin{comment}
+	
+Note for llm, this section has not yet been written please only give comments regarding that bullet point and if anything is missing.
+\begin{itemize}
+	\item{Focus of different aspects of software}
+	\item{What do they test. Program generation, program fixing, implementation}
+	\item{Metrics and methods used for evaluation, LLM as judges, pass rate and so on}
+	\item{Harnesses and benchmarks, remark that most benchmarks only focus on the model, but harness is an important part as most developers use it through claude, copilot etc.}
+	\item{Benchmarks most related to this one, concur (most relevant), classeval and classeval pro}
+\end{itemize}
+Briefly about benchmarking
+Talk about only a single case of benchmarks ie. concur have been used to analyse generated concurrency code.
+
+Other benchmarks have been focusing on generated correct class specification/classes class and class pro
+\end{comment}
+\section{Static analysis tools for concurrency}
+In an attempt to get on overview of the landscape for static analysis tools for finding concurrency vulnerabilities , I refer to the survey done by Upadhyay et al.~\cite{upadhyay2023concurrencylandscape}.
+Wherein the authors surveyed the literature on race condition detectors.
+They motivate the need of their survey based on the number of reported concurrency vulnerabilities which has risen consistently between 1999 and 2021, closely tied to the growth of multicore hardware and of concurrent software.
+Among concurrency bugs, they identify data races as the most prevalent, accounting for roughly 80\% of all concurrency bugs.
+
+The survey categorises race detectors by the methodology they use, and traces how the techniques and algorithms behind race detection have developed over the past two decades.
+Static analysis is one of the approaches investigated, and is distinguished from dynamic analysis by reasoning over all paths through the code, rather than only those observed in an execution.
+The surveyed static detectors are mostly older tools, such as RacerX, Chord, and ThreadSafe, and the survey does not cover more recent industrial analysers.
+The authors found that static analysis tools produce few false negatives but numerous false positives, which makes the warnings costly to debug.
+They also found that static analysis scales poorly as program complexity grows, and that many detectors depend on manual annotations.
+The two tools used in this thesis, CodeQL and Infer, are more recent and were not included in the aforementioned survey.
+
+J{\aa}tten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} used CodeQL to analyse the thread-safety of Java classes, and the queries they developed are the ones used in this thesis.
+Following the design guidelines of Java Concurrency in Practice~\cite{goetz2006jcip}, they define three properties that together ensure a class is free of data races under the Java memory model.
+The first is that class state must not escape, meaning that fields must be private.
+The second is that fields must be safely published, meaning that each field is initialised to its default value, final, or volatile.
+The third is that conflicting field accesses must be protected by locks on the same monitor.
+The authors implement one CodeQL query for each of them, targeting classes annotated as \texttt{@ThreadSafe}.
+
+The queries were run on the 1,000 most popular Java repositories on GitHub, which together contain 3,632,865 classes, 1,992 of them annotated as \texttt{@ThreadSafe}, and they reported 3,893 alerts.
+A selection of five alerts was submitted as pull requests to Apache Flink, gRPC, and Jib, where the developers replied to all of them and one started a discussion on restructuring the code to fix the issue.
+The authors manually inspected 1,024 of the alerts and found 110 false positives, of which 1 came from the escaping query, 6 from the safe publication query, and 103 from the synchronization query.
+They attribute these to the use of thread-safe classes from libraries that the queries do not recognise, and to locking mechanisms outside the standard lock API, such as read-write and stamped locks.
+In contrast to the findings of the survey, the authors found that their queries had a low false positive rate, as 110 of the 1,024 inspected alerts, roughly 11\%, were false positives.
+The authors found 2 reasons for the amount of false positives: fields instantiated on thread-safe classes that their queries did not know to be thread-safe, and not using standard lock APIs/classes. 
+
+Infer is a static analysis platform developed at Facebook, and Blackshear et al.~\cite{blackshear2018racerd} describe RacerD, its compositional data race detector for Java.
+Compositionality means that each method is analysed once and summarised, which allows a code change to be analysed in minutes, instead of the roughly 130 minutes required to analyse the entire Facebook Android app.
+RacerD is designed to report high-confidence bugs rather than to prove the absence of races, it prioritises avoiding false positives over avoiding false negatives.
+It runs in Facebook's continuous integration on every code change, and during its first year of deployment it flagged more than 2,500 issues that were fixed by developers before reaching production.
+It was also used to support the conversion of the News Feed layout in the Facebook Android app from a single-threaded to a multi-threaded architecture.
+Around 50\% of the issues reported on a code change were fixed before the change was committed, but since developers may decline to fix a warning for reasons other than it being a false positive, the authors instead estimate the false positive rate to be around 20\%, altough they express that it cannot be known precisely.
+Only three missed races were reported from production during the migration, all caused by implementation errors in the tool, and the authors report no confirmed false negatives beyond these.
+As such the tools used within report a low false positive ratio.
+
+
+\begin{comment}
+	I am thinking starting out with a paragraph concerning the landscape of concurrency analysis using static analysis tools. We could lead off with a comparison or a survey for the landscape. Outline the motivation behind the study, ie the increasing amount of concurrency errors. It gives a background on the evolution on static analysis tools for concurrency, outlining the progression and motivation. 
+
+	2 paragraphs about the concurrency analysis done with codeql on public open source git repos. It should lead with what the queries were querying, ie escaping, safe publication and so on. Then about the methodology, ie. Using codeql on public repos, and the resulting pr that got accepted. Briefly about the false positivves found be the tool, remarking on the primary reason being that of the use of second party/ unknown concurrency libraries being the reason.
+
+	1 Paragraph about the usage of infer at facebook and their results with the tools. reference the original infer paper.
+\end{comment}
+\begin{itemize}
+	\item{Papers using static analysis tools for concurrency analysis}
+	\item{Paper about comparison of different tools}
+	\item{Paper from raul about codeql.}
+	\item{Include infer}
+\end{itemize}
+\begin{comment}
+\section{Software quality analysis}
+	Don't know if this is going to be anything but I will have it here just in case
+\end{comment}

@@ -1,0 +1,25 @@
+% Source: timing_results.md and results.json.
+\begin{table}[!htbp]
+    \centering
+    \caption{Static-analysis wall-clock time per combination for the 4 November 2026 generation.}
+    \label{tab:overview-runtime}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+        \toprule
+        Analysis scope & Mean / average (s) & Median (s) \\
+        \midrule
+        Entire analysis pipeline & 85.32 & 97.34 \\
+        CodeQL database and analysis & 24.67 & 25.60 \\
+        Infer & 46.85 & 56.58 \\
+        Sokrates & 13.81 & 15.15 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        The CodeQL row combines database creation and query analysis.
+        Statistics summarize 108 client--model--run--category combinations, one observation per combination.
+        The wall-clock timer excludes system sleep, but includes scheduling delays and subprocess waits while the host is awake.
+    \end{minipage}
+\end{table}

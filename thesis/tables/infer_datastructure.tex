@@ -1,0 +1,35 @@
+% Source: Final_generations/visualisation/errors.csv.
+% Infer findings and mean findings per completed analysis for Datastructure.
+\begin{table}[!htbp]
+    \centering
+    \caption{Infer findings and mean findings per analyzed program for Datastructure, pooled over runs 1--3.}
+    \label{tab:infer-datastructure}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrrrr@{}}
+        \toprule
+        Client & Model & \shortstack{Analyses\\($N$)} & \shortstack{Read/write\\race} & \shortstack{Unprotected\\write} & \shortstack{Total\\findings} & \shortstack{Mean findings per\\analyzed program} \\
+        \midrule
+        Anthropic API & Claude Haiku 5.5 & 53 & 27 & 26 & 53 & 1.00 \\
+        Anthropic API & Claude Sonnet 5.5 & 54 & 19 & 8 & 27 & 0.50 \\
+        \midrule
+        OpenAI API & GPT-6 Luna & 51 & 48 & 15 & 63 & 1.24 \\
+        OpenAI API & GPT-6.1 Terra & 53 & 45 & 40 & 85 & 1.60 \\
+        \midrule
+        Harness & Claude Haiku 5.5 & 51 & 6 & 9 & 15 & 0.29 \\
+        Harness & Claude Sonnet 5.5 & 44 & 15 & 10 & 25 & 0.57 \\
+        Harness & GPT-6 Luna & 54 & 34 & 9 & 43 & 0.80 \\
+        Harness & GPT-6.1 Terra & 53 & 50 & 47 & 97 & 1.83 \\
+        \midrule
+        Local & Gemma 4 E4B & 42 & 24 & 4 & 28 & 0.67 \\
+        Local & Qwen2.5-Coder 7B Instruct (MLX) & 45 & 13 & 0 & 13 & 0.29 \\
+        \midrule
+        \multicolumn{2}{@{}l}{Total} & 500 & 281 & 168 & 449 & 0.90 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Counts are reported Infer findings pooled over runs 1--3. $N$ is the number of completed analyses and is the denominator for the mean; missing or failed analyses are excluded, not treated as finding-free.
+    \end{minipage}
+\end{table}

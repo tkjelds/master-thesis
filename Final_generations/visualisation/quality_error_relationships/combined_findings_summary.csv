@@ -1,0 +1,7 @@
+period,category,program_configurations,expected_configurations,paired_run_measurements,mean_codeql_findings_per_program,mean_infer_findings_per_program,mean_combined_findings_per_program
+run_1,advanced_datastructures,79,100,79,5.9367,2.7089,8.6456
+run_1,datastructures,169,180,169,2.0414,0.8876,2.9290
+run_1,novel_problems,157,200,157,5.1401,0.8089,5.9490
+avg_runs_1_3,advanced_datastructures,84,100,237,8.4325,3.8234,12.2560
+avg_runs_1_3,datastructures,178,180,500,1.8427,0.8727,2.7154
+avg_runs_1_3,novel_problems,174,200,477,4.7174,0.7941,5.5115

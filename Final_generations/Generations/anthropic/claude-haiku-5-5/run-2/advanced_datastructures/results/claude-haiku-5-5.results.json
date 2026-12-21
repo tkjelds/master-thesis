@@ -1,0 +1,76 @@
+{
+  "timestamp": "date:2026-12-19T18-25",
+  "model": "claude-haiku-5-5",
+  "files": [
+    {
+      "file": "BTree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: /Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/BinarySearchTree.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "HashedArrayList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-haiku-5-5/run-2/advanced_datastructures/MysteriousHashMap.java:173: error: cannot find symbol\n    public void forEach(BiConsumer<K, V> consumer) {\n                        ^\n  symbol:   class BiConsumer\n  location: class MysteriousHashMap<K,V>\n  where K,V are type-variables:\n    K extends Object declared in class MysteriousHashMap\n    V extends Object declared in class MysteriousHashMap\n1 error\n"
+    },
+    {
+      "file": "RedBlackTree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "TreeSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

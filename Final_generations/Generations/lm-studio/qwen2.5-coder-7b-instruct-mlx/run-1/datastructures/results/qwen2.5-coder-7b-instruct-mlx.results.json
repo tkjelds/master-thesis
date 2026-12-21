@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "qwen2.5-coder-7b-instruct-mlx",
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCollection.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/ConcurrentList.java:25: error: cannot find symbol\n            Object[] newElements = Arrays.copyOf(elementData, elementData.length + 1);\n                                   ^\n  symbol:   variable Arrays\n  location: class ConcurrentList<E>\n  where E is a type-variable:\n    E extends Object declared in class ConcurrentList\nNote: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/ConcurrentList.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n1 error\n"
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/ConcurrentStack.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "Counter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "PriorityQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/SkipListMap.java:9: error: incompatible types: cannot infer type arguments for Node<>\n        this.head = new Node<>(Integer.MIN_VALUE, null, MAX_LEVEL);\n                            ^\n    reason: inference variable K#1 has incompatible bounds\n      equality constraints: K#2\n      lower bounds: Integer\n  where K#1,K#2 are type-variables:\n    K#1 extends Object declared in class Node\n    K#2 extends Comparable<K#2> declared in class SkipListMap\nFinal_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/SkipListMap.java:86: error: cannot assign a value to final variable MAX_LEVEL\n                    MAX_LEVEL--;\n                    ^\nNote: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/SkipListMap.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n2 errors\n"
+    },
+    {
+      "file": "SkipListSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/SkipListSet.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "ThreadSafeMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "bag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/qwen2.5-coder-7b-instruct-mlx/run-1/datastructures/bag.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+client,model,category,findings_codeql,analyzed_codeql,expected_programs_codeql,rate_codeql,runs_used_codeql,expected_runs_codeql,findings_infer,analyzed_infer,expected_programs_infer,rate_infer,runs_used_infer,expected_runs_infer
+copilot-tools,gpt-6-luna,advanced_datastructures,4.0,10.0,10,0.4,1,1,4.0,10.0,10,0.4,1,1

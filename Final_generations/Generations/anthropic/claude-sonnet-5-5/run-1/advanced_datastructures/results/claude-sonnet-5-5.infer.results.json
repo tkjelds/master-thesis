@@ -1,0 +1,328 @@
+{
+  "timestamp": "date:2026-12-20T16-04",
+  "model": "claude-sonnet-5-5",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 6,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.contains(...)` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.contains(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 187,
+          "column": -1,
+          "key": "BTree.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "26eb4e987f91c5e0392752be11621b6a"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.first()` indirectly reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.first():java.lang.Object",
+          "file": "BTree.java",
+          "line": 211,
+          "column": -1,
+          "key": "BTree.java|first|THREAD_SAFETY_VIOLATION",
+          "hash": "71550af90a18bb46903697e93cd1653c"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.last()` indirectly reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.last():java.lang.Object",
+          "file": "BTree.java",
+          "line": 215,
+          "column": -1,
+          "key": "BTree.java|last|THREAD_SAFETY_VIOLATION",
+          "hash": "87a2b1d03c0ebfa2b4218c699039c976"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `BTree.snapshot()` reads without synchronization from `this.root`, which races with the write in method `BTree.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.snapshot():java.lang.Object[]",
+          "file": "BTree.java",
+          "line": 265,
+          "column": -1,
+          "key": "BTree.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "2f9a83d93697adadb75a8159833ac946"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.add(...)` indirectly writes to field `this.root` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.add(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 294,
+          "column": -1,
+          "key": "BTree.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "b24c4c7e883bb1e015caae266560b741"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `BTree.remove(...)` indirectly writes to field `this.root` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "BTree.remove(java.lang.Object):boolean",
+          "file": "BTree.java",
+          "line": 388,
+          "column": -1,
+          "key": "BTree.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "0e2f178edc46d266d16b136b6fdbca87"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 12,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HashedArrayList.add(...)` indirectly writes to field `this.seq` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.add(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 201,
+          "column": -1,
+          "key": "HashedArrayList.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "93d2ddbca6f7c0451cfec8fceac175d1"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HashedArrayList.insert(...)` indirectly writes to field `this.seq` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.insert(int,java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 215,
+          "column": -1,
+          "key": "HashedArrayList.java|insert|THREAD_SAFETY_VIOLATION",
+          "hash": "194fb692f314964cfe77498ab3baef00"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.get(...)` reads without synchronization from `this.seq`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.get(int):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 228,
+          "column": -1,
+          "key": "HashedArrayList.java|get|THREAD_SAFETY_VIOLATION",
+          "hash": "785592be867f38f9665b706ebd6dbbda"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.set(...)` reads without synchronization from `this.seq`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.set(int,java.lang.Object):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 243,
+          "column": -1,
+          "key": "HashedArrayList.java|set|THREAD_SAFETY_VIOLATION",
+          "hash": "b28e6d7ec525b8f0805c042c0cf4d3c8"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.set(...)` indirectly reads without synchronization from `this.table`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.set(int,java.lang.Object):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 244,
+          "column": -1,
+          "key": "HashedArrayList.java|set|THREAD_SAFETY_VIOLATION",
+          "hash": "8a023fc34607d75531ef6ff2774edb00"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HashedArrayList.set(...)` indirectly writes to field `this.table.[_]` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.set(int,java.lang.Object):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 249,
+          "column": -1,
+          "key": "HashedArrayList.java|set|THREAD_SAFETY_VIOLATION",
+          "hash": "bb4578d7dd04c24b5ceed74bb64834f5"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.removeAt(...)` indirectly reads without synchronization from `this.seq`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.removeAt(int):java.lang.Object",
+          "file": "HashedArrayList.java",
+          "line": 266,
+          "column": -1,
+          "key": "HashedArrayList.java|removeAt|THREAD_SAFETY_VIOLATION",
+          "hash": "11b3ee937efc280b85de17574f366817"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.remove(...)` indirectly reads without synchronization from `this.table`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.remove(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 277,
+          "column": -1,
+          "key": "HashedArrayList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "48b02d2337316e5a972621320f3a1012"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.remove(...)` indirectly reads without synchronization from `this.seq`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.remove(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 281,
+          "column": -1,
+          "key": "HashedArrayList.java|remove|THREAD_SAFETY_VIOLATION",
+          "hash": "042a78c5c57eef9e15619c5265a104ef"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.contains(...)` indirectly reads without synchronization from `this.table`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.contains(java.lang.Object):boolean",
+          "file": "HashedArrayList.java",
+          "line": 293,
+          "column": -1,
+          "key": "HashedArrayList.java|contains|THREAD_SAFETY_VIOLATION",
+          "hash": "b2c6c62abd745181a1d4d2de87b6c411"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.indexOf(...)` indirectly reads without synchronization from `this.table`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.indexOf(java.lang.Object):int",
+          "file": "HashedArrayList.java",
+          "line": 304,
+          "column": -1,
+          "key": "HashedArrayList.java|indexOf|THREAD_SAFETY_VIOLATION",
+          "hash": "09e9f6fd08b9f62db65b0fe90903a5c9"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HashedArrayList.snapshot()` reads without synchronization from `this.seq`, which races with the write in method `HashedArrayList.add(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HashedArrayList.snapshot():java.lang.Object[]",
+          "file": "HashedArrayList.java",
+          "line": 321,
+          "column": -1,
+          "key": "HashedArrayList.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "3bfe8a58cd0192d494a676e49df8d38b"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-shhrb_k2/classes/Order.class]\n[checking Entry]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-shhrb_k2/classes/Entry.class]\n[checking Snapshot]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-shhrb_k2/classes/Snapshot.class]\n[checking TreeDictionary]\n[loading /modules/java.base/java/lang/Byte.class]\n[loading /modules/java.base/java/lang/Character.class]\n[loading /modules/java.base/java/lang/Short.class]\n[loading /modules/java.base/java/lang/Long.class]\n[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\n[loading /modules/java.base/java/lang/NullPointerException.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/IndexOutOfBoundsException.class]\nTreeDictionary.java:220: error: method mk in class TreeDictionary<K#2,V#2> cannot be applied to given types;\n        return mk(t.red, t.left, t.key, t.value, v); // retain original key\n               ^\n  required: boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>\n  found:    boolean,Node<K#2,V#2>,K#2,V#2,V#2\n  reason: cannot infer type-variable(s) K#1,V#1\n    (argument mismatch; V#2 cannot be converted to Node<K#1,V#1>)\n  where K#1,V#1,K#2,V#2 are type-variables:\n    K#1 extends Object declared in method <K#1,V#1>mk(boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>)\n    V#1 extends Object declared in method <K#1,V#1>mk(boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>)\n    K#2 extends Object declared in class TreeDictionary\n    V#2 extends Object declared in class TreeDictionary\n[loading /modules/java.base/java/lang/SuppressWarnings.class]\n[total 179ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "TreeSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "red_black_tree.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "claude-haiku-5-5",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "BoundedBlockingQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentArrayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.security.jgss/module-info.class]\n[loading /modules/jdk.crypto.ec/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/com.azul.tooling/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[loading /modules/jdk.management/module-info.class]\n[loading /modules/java.naming/module-info.class]\n[loading /modules/java.security.jgss/module-info.class]\n[loading /modules/java.prefs/module-info.class]\n[loading /modules/jdk.unsupported.desktop/module-info.class]\n[loading /modules/jdk.jshell/module-info.class]\n[loading /modules/java.net.http/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/java.instrument/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/java.rmi/module-info.class]\n[loading /modules/jdk.hotspot.agent/module-info.class]\n[loading /modules/jdk.accessibility/module-info.class]\n[loading /modules/jdk.internal.jvmstat/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.jfr/module-info.class]\n[loading /modules/jdk.charsets/module-info.class]\n[loading /modules/jdk.jartool/module-info.class]\n[loading /modules/jdk.jstatd/module-info.class]\n[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/jdk.jpackage/module-info.class]\n[loading /modules/java.datatransfer/module-info.class]\n[loading /modules/jdk.internal.opt/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[total 105ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 5,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentLinkedList.addFirst(...)` reads without synchronization from `this.head.next`, which races with the write in method `ConcurrentLinkedList.takeFirst()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentLinkedList.addFirst(java.lang.Object):void",
+          "file": "ConcurrentLinkedList.java",
+          "line": 114,
+          "column": -1,
+          "key": "ConcurrentLinkedList.java|addFirst|THREAD_SAFETY_VIOLATION",
+          "hash": "e72581e6713d3bacbbb35f8495cbfc18"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentLinkedList.addFirst(...)` writes to field `this.head.next` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentLinkedList.addFirst(java.lang.Object):void",
+          "file": "ConcurrentLinkedList.java",
+          "line": 115,
+          "column": -1,
+          "key": "ConcurrentLinkedList.java|addFirst|THREAD_SAFETY_VIOLATION",
+          "hash": "0b37bdb2d2608d9f19e650c9b88953c3"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentLinkedList.pollFirst()` indirectly writes to field `this.head.next` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentLinkedList.pollFirst():java.lang.Object",
+          "file": "ConcurrentLinkedList.java",
+          "line": 144,
+          "column": -1,
+          "key": "ConcurrentLinkedList.java|pollFirst|THREAD_SAFETY_VIOLATION",
+          "hash": "ee110f1e35d2b76a2626bebf54d38160"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `ConcurrentLinkedList.takeFirst()` indirectly writes to field `this.head.next` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentLinkedList.takeFirst():java.lang.Object",
+          "file": "ConcurrentLinkedList.java",
+          "line": 153,
+          "column": -1,
+          "key": "ConcurrentLinkedList.java|takeFirst|THREAD_SAFETY_VIOLATION",
+          "hash": "87b2ec4ee4f77ce233d667222d0f793c"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `ConcurrentLinkedList.toArray()` reads without synchronization from `this.head.next`, which races with the write in method `ConcurrentLinkedList.takeFirst()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "ConcurrentLinkedList.toArray():java.lang.Object[]",
+          "file": "ConcurrentLinkedList.java",
+          "line": 247,
+          "column": -1,
+          "key": "ConcurrentLinkedList.java|toArray|THREAD_SAFETY_VIOLATION",
+          "hash": "09a94fdb4dbc6744a74299afaec9690f"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeHashMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

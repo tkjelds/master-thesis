@@ -1,0 +1,620 @@
+{
+  "timestamp": "date:2026-12-20T15-42",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "tool": "codeql",
+  "codeql_version": "2.27.1",
+  "database": "/Users/tore/master-thesis/Final_generations/Generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-2/datastructures/results/google%2Fgemma-4-e4b@reasoning-off.codeql-db",
+  "queries": "/Users/tore/master-thesis/pipeline/analysis/codeql/queries/concurrency.qls",
+  "files": [
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentBag](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ConcurrentBag.java",
+          "line": 7,
+          "column": 17,
+          "end_line": null,
+          "end_column": 25
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentSet](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ConcurrentSet.java",
+          "line": 7,
+          "column": 23,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentSet](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ConcurrentSet.java",
+          "line": 6,
+          "column": 20,
+          "end_line": null,
+          "end_column": 24
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "CustomBlockingQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [CustomBlockingQueue](1) is marked as thread-safe, but this field is not safely published.\nThe class [CustomBlockingQueue](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "CustomBlockingQueue.java",
+          "line": 6,
+          "column": 22,
+          "end_line": null,
+          "end_column": 28
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 9,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "SkipListMap.java",
+          "line": 57,
+          "column": 22,
+          "end_line": null,
+          "end_column": 37
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "SkipListMap.java",
+          "line": 108,
+          "column": 22,
+          "end_line": null,
+          "end_column": 37
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is not safely published.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "SkipListMap.java",
+          "line": 7,
+          "column": 18,
+          "end_line": null,
+          "end_column": 22
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is not safely published.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "SkipListMap.java",
+          "line": 6,
+          "column": 12,
+          "end_line": null,
+          "end_column": 17
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is not safely published.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "SkipListMap.java",
+          "line": 5,
+          "column": 12,
+          "end_line": null,
+          "end_column": 15
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListMap](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "SkipListMap.java",
+          "line": 22,
+          "column": 17,
+          "end_line": null,
+          "end_column": 32
+        },
+        {
+          "rule_id": "java/escaping",
+          "rule_name": "Escaping",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is potentially escaping.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is potentially escaping.",
+          "file": "SkipListMap.java",
+          "line": 7,
+          "column": 18,
+          "end_line": null,
+          "end_column": 22
+        },
+        {
+          "rule_id": "java/escaping",
+          "rule_name": "Escaping",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is potentially escaping.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is potentially escaping.",
+          "file": "SkipListMap.java",
+          "line": 6,
+          "column": 12,
+          "end_line": null,
+          "end_column": 17
+        },
+        {
+          "rule_id": "java/escaping",
+          "rule_name": "Escaping",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is potentially escaping.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is potentially escaping.",
+          "file": "SkipListMap.java",
+          "line": 5,
+          "column": 12,
+          "end_line": null,
+          "end_column": 15
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeSkipListSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 5,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is not safely published.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "ThreadSafeSkipListSet.java",
+          "line": 6,
+          "column": 18,
+          "end_line": null,
+          "end_column": 22
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is not safely published.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "ThreadSafeSkipListSet.java",
+          "line": 5,
+          "column": 12,
+          "end_line": null,
+          "end_column": 17
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ThreadSafeSkipListSet](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "ThreadSafeSkipListSet.java",
+          "line": 19,
+          "column": 26,
+          "end_line": null,
+          "end_column": 30
+        },
+        {
+          "rule_id": "java/escaping",
+          "rule_name": "Escaping",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is potentially escaping.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is potentially escaping.",
+          "file": "ThreadSafeSkipListSet.java",
+          "line": 6,
+          "column": 18,
+          "end_line": null,
+          "end_column": 22
+        },
+        {
+          "rule_id": "java/escaping",
+          "rule_name": "Escaping",
+          "severity": "warning",
+          "message": "The class [SkipListNode](1) is marked as thread-safe, but this field is potentially escaping.\nThe class [SkipListNode](2) is marked as thread-safe, but this field is potentially escaping.",
+          "file": "ThreadSafeSkipListSet.java",
+          "line": 5,
+          "column": 12,
+          "end_line": null,
+          "end_column": 17
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "array_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ArrayQueue](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "array_queue.java",
+          "line": 6,
+          "column": 19,
+          "end_line": null,
+          "end_column": 29
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "collection.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "collection.java",
+          "line": 41,
+          "column": 26,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [CustomBlockingQueue](1) is marked as thread-safe, but this field is not safely published.\nThe class [CustomBlockingQueue](2) is marked as thread-safe, but this field is not safely published.",
+          "file": "collection.java",
+          "line": 14,
+          "column": 22,
+          "end_line": null,
+          "end_column": 28
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "delay_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 4,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "delay_queue.java",
+          "line": 42,
+          "column": 30,
+          "end_line": null,
+          "end_column": 39
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [DelayQueue](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "delay_queue.java",
+          "line": 23,
+          "column": 18,
+          "end_line": null,
+          "end_column": 26
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [DelayQueue](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "delay_queue.java",
+          "line": 22,
+          "column": 18,
+          "end_line": null,
+          "end_column": 26
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [DelayQueue](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "delay_queue.java",
+          "line": 9,
+          "column": 21,
+          "end_line": null,
+          "end_column": 30
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "deque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 6,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "dictionary.java",
+          "line": 57,
+          "column": 26,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "dictionary.java",
+          "line": 92,
+          "column": 26,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field access (publicly accessible via [this expression](1)) is not protected by any monitor, but the class is annotated as @ThreadSafe.",
+          "file": "dictionary.java",
+          "line": 132,
+          "column": 26,
+          "end_line": null,
+          "end_column": 31
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [MyConcurrentDictionary](1) is annotated as @ThreadSafe.",
+          "file": "dictionary.java",
+          "line": 30,
+          "column": 17,
+          "end_line": null,
+          "end_column": 21
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [MyConcurrentDictionary](1) is annotated as @ThreadSafe.",
+          "file": "dictionary.java",
+          "line": 29,
+          "column": 23,
+          "end_line": null,
+          "end_column": 28
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [MyConcurrentDictionary](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "dictionary.java",
+          "line": 29,
+          "column": 23,
+          "end_line": null,
+          "end_column": 28
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "linked_deque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "linked_list.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentLinkedList](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "linked_list.java",
+          "line": 32,
+          "column": 26,
+          "end_line": null,
+          "end_column": 30
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "linked_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "list.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [MyThreadSafeList](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "list.java",
+          "line": 6,
+          "column": 19,
+          "end_line": null,
+          "end_column": 23
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "map.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 5,
+      "issues": [
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [MyConcurrentMap](1) is annotated as @ThreadSafe.",
+          "file": "map.java",
+          "line": 8,
+          "column": 22,
+          "end_line": null,
+          "end_column": 28
+        },
+        {
+          "rule_id": "java/not-threadsafe",
+          "rule_name": "Not thread-safe",
+          "severity": "warning",
+          "message": "This field is not properly synchronized in that no single monitor covers all accesses, but the class [MyConcurrentMap](1) is annotated as @ThreadSafe.",
+          "file": "map.java",
+          "line": 7,
+          "column": 22,
+          "end_line": null,
+          "end_column": 26
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [MyConcurrentMap](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "map.java",
+          "line": 13,
+          "column": 22,
+          "end_line": null,
+          "end_column": 27
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [MyConcurrentMap](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "map.java",
+          "line": 8,
+          "column": 22,
+          "end_line": null,
+          "end_column": 28
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [MyConcurrentMap](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "map.java",
+          "line": 7,
+          "column": 22,
+          "end_line": null,
+          "end_column": 26
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "priority_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ThreadSafePriorityQueue](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "priority_queue.java",
+          "line": 7,
+          "column": 22,
+          "end_line": null,
+          "end_column": 26
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "stack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 2,
+      "issues": [
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentStack](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "stack.java",
+          "line": 6,
+          "column": 17,
+          "end_line": null,
+          "end_column": 20
+        },
+        {
+          "rule_id": "java/safe-publication",
+          "rule_name": "Safe publication",
+          "severity": "warning",
+          "message": "The class [ConcurrentStack](1) is marked as thread-safe, but this field is not safely published.",
+          "file": "stack.java",
+          "line": 5,
+          "column": 22,
+          "end_line": null,
+          "end_column": 27
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "unmapped_issues": []
+}

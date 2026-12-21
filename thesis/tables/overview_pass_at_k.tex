@@ -1,0 +1,36 @@
+% Source: Final_generations/visualisation/passing_rates.csv.
+\begin{table}[!htbp]
+    \centering
+    \caption{Pipeline pass@$k$ rates by client and model.}
+    \label{tab:overview-pass-at-k}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+        \toprule
+        Client--model & \multicolumn{2}{c}{Pipeline passing rate} \\
+        \cmidrule(lr){2-3}
+         & $k=1$ & $k=3$ \\
+        \midrule
+        Anthropic API / Claude Haiku 5.5 & 16/48 (33.33\%) & 21/48 (43.75\%) \\
+        Anthropic API / Claude Sonnet 5.5 & 20/48 (41.67\%) & 27/48 (56.25\%) \\
+        \midrule
+        OpenAI API / GPT-6 Luna & 19/48 (39.58\%) & 29/48 (60.42\%) \\
+        OpenAI API / GPT-6.1 Terra & 20/48 (41.67\%) & 24/48 (50.00\%) \\
+        \midrule
+        Harness / Claude Haiku 5.5 & 15/48 (31.25\%) & 23/48 (47.92\%) \\
+        Harness / Claude Sonnet 5.5 & 18/48 (37.50\%) & 25/48 (52.08\%) \\
+        Harness / GPT-6 Luna & 19/48 (39.58\%) & 29/48 (60.42\%) \\
+        Harness / GPT-6.1 Terra & 20/48 (41.67\%) & 25/48 (52.08\%) \\
+        \midrule
+        Local / Gemma 4 E4B & 8/48 (16.67\%) & 13/48 (27.08\%) \\
+        Local / Qwen2.5-Coder 7B Instruct (MLX) & 10/48 (20.83\%) & 15/48 (31.25\%) \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Entries show passing problems out of 48 (percentage).
+        A problem passes if at least one of the first $k$ runs compiles and both analyses complete without counted findings.
+        Missing programs or programs that fail to compile, are fails.
+    \end{minipage}
+\end{table}

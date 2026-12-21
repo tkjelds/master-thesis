@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import argparse
 import sys
+from dataclasses import dataclass
 from pathlib import Path
+from time import perf_counter
 
 from pipeline.analysis.codeql import analyzer, database_builder
 from pipeline.analysis.correctness import analyzer as correctness_analyzer
@@ -10,6 +12,14 @@ from pipeline.analysis.correctness.system_1 import DEFAULT_HOST, DEFAULT_MODEL
 from pipeline.analysis.infer import racerd
 from pipeline.analysis.sokrates import analyzer as sokrates_analyzer
 from pipeline.helpers import parse_generation_args
+
+
+@dataclass(frozen=True)
+class StepTiming:
+    step: str
+    seconds: float
+    successful: bool
+    error: str
 
 
 def run(
@@ -22,6 +32,7 @@ def run(
     correctness: bool = True,
     ollama_model: str = DEFAULT_MODEL,
     ollama_host: str = DEFAULT_HOST,
+    timings: list[StepTiming] | None = None,
 ) -> bool:
     successful = True
     steps = [
@@ -42,11 +53,17 @@ def run(
         ))
     for label, action in steps:
         print(f"==> Analyze: {label}", flush=True)
+        started = perf_counter()
+        error_message = ""
         try:
             passed = action()
         except (OSError, RuntimeError, ValueError) as error:
             print(f"{label} failed: {error}", file=sys.stderr)
+            error_message = str(error)
             passed = False
+        elapsed = perf_counter() - started
+        if timings is not None:
+            timings.append(StepTiming(label, elapsed, passed, error_message))
         if not passed:
             print(f"!! Analysis step failed: {label}", file=sys.stderr)
             successful = False

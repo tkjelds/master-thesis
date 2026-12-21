@@ -1,6 +1,21 @@
 # master-thesis
 Concurrency analysis of LLM-generated code. 
 
+## Thesis page equivalents
+
+From the repository root:
+
+```text
+uv run --script thesis/count_pages.py
+```
+
+This standalone script uses Pandoc in its own `uv` environment. It reads
+`thesis/main.tex` and its included files without building the PDF or running
+the Python pipeline. It reports each chapter and the total at 2,400 characters
+per page. Counts include punctuation, normalized whitespace, headings,
+captions, table text, and footnotes. Front matter, the bibliography, citations,
+math, and standalone code listings are excluded.
+
 ## Complete Python pipeline
 
 Run the full pipeline from the repository root:
@@ -60,6 +75,40 @@ successfully generated files continue through evaluation. If
 generation produces no files or preprocessing fails, evaluation stops. Otherwise,
 verification and benchmark failures are reported without blocking the remaining
 evaluation steps, and the pipeline exits nonzero if any stage failed.
+
+## Timing one analysis instance
+
+Pass exactly one client/model/run/category directory:
+
+```text
+uv run python -m pipeline.analysis.time_analysis \
+  "Generations/<generation>/harness/gpt-6.1-sol/run-1/datastructures"
+```
+
+Use the actual client and model directory names from the selected generation.
+The script reports elapsed wall-clock seconds and minutes for a fresh CodeQL
+database build followed by CodeQL, Infer, and Sokrates. It never runs correctness
+judging. Java files are copied into a temporary workspace before timing, leaving
+existing sources, databases, and reports untouched. Copying and cleanup are not
+timed; temporary analysis results are discarded. Already-preprocessed sources
+should be used, as this script does not add thread-safety annotations.
+Tool overrides are supported with `--codeql`, `--infer`, and
+`--sokrates "java -jar /path/sokrates.jar"`. A failed analysis reports its elapsed
+time but exits nonzero; its duration is not a successful benchmark.
+
+To rerun every client/model/run/category in one generation and save timing
+statistics:
+
+```text
+uv run python -m pipeline.analysis.time_all_analysis "Generations/<generation>" \
+  --sokrates "java -jar /path/sokrates.jar"
+```
+
+This refreshes static-analysis databases and reports in place and writes
+`results.json` and `timing_results.md` in the current directory. Each combination
+is timed sequentially, including a fresh CodeQL database build. Correctness is
+disabled. Results are checkpointed after every combination, with stage timings,
+file coverage, per-model/category/run statistics, and partial-analysis failures.
 
 ## Functional correctness estimates (Ollama)
 
@@ -230,7 +279,7 @@ Manifest programs lacking evaluations still receive rows.
 | `codeql_safe_publication` | Findings from CodeQL's `java/safe-publication` rule (unsafe publication) |
 | `codeql_escaping` | Findings from CodeQL's `java/escaping` rule |
 | `codeql_not_threadsafe` | Findings from CodeQL's `java/not-threadsafe` rule |
-| `infer_issues` | The file's reported Infer `issue_count`, including warnings |
+| `infer_issues` | Infer findings excluding `INTERFACE_NOT_THREAD_SAFE`; other warnings are included |
 | `correctness_probability` | The successful evaluator's probability in [0, 1]; no correctness threshold or error count |
 
 CodeQL's total is retained alongside the per-rule columns. Additional rule IDs
@@ -240,6 +289,11 @@ The three configured rule columns are always present. Successful analyses have
 zeroes for absent rule types; failed or missing analyses have blank rule counts.
 Rule-column naming conflicts, malformed issue lists, or disagreement between
 the total and the issue list cause extraction to fail rather than lose findings.
+
+Infer's `INTERFACE_NOT_THREAD_SAFE` warnings are excluded from totals and
+per-type columns, including when extracting older reports that contain them.
+These warnings concern interface thread-safety contracts rather than an
+identified unsafe implementation. Other Infer findings remain included.
 
 Each tool has a corresponding status column:
 `compilation_status`, `codeql_status`, `infer_status`, or
@@ -911,6 +965,8 @@ temporary directory and the output is then copied back.
 For qualified `@ClassName.ThreadSafe` markers, the wrapper supplies the nested
 binary annotation names through `--threadsafe-aliases`, so RacerD recognizes
 the self-contained annotations added by the preparation step.
+The summary report excludes `INTERFACE_NOT_THREAD_SAFE` warnings from its
+issues and `issue_count`; the raw Infer output retains them.
 
 Annotation, verification, CodeQL, Infer, and correctness judging discover every
 numbered run's category directories. Each run/category has its own `results/`

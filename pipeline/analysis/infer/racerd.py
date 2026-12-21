@@ -8,6 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from pipeline.analysis.infer import IGNORED_ISSUE_TYPES
 from pipeline.helpers import (
     discover_model_directories,
     generation_model_name,
@@ -85,6 +86,7 @@ def parse_issues(report_file: Path) -> list[dict[str, object]]:
     return [
         {field: issue.get(field) for field in ISSUE_FIELDS}
         for issue in raw_issues
+        if issue.get("bug_type") not in IGNORED_ISSUE_TYPES
     ]
 
 

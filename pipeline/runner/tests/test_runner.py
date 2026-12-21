@@ -1005,13 +1005,28 @@ class RunnerTests(unittest.TestCase):
         )
         clock.assert_called_once_with()
 
-    def test_default_clients_use_current_anthropic_model_ids(self):
+    def test_default_clients_include_requested_models_and_preserve_api_clients(self):
         self.assertEqual(
             default_clients(),
             [
+                LMStudioClient(
+                    model="qwen2.5-coder-7b-instruct-mlx",
+                    runs=TOTAL_RUNS,
+                    reasoning="off",
+                ),
+                LMStudioClient(
+                    model="google/gemma-4-e4b",
+                    runs=TOTAL_RUNS,
+                    reasoning="off",
+                ),
+                HarnessClient(model="claude-haiku-5.5", runs=TOTAL_RUNS),
+                HarnessClient(model="claude-sonnet-5.5", runs=TOTAL_RUNS),
+                HarnessClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
+                HarnessClient(model="gpt-6-luna", runs=TOTAL_RUNS),
                 AnthropicClient(model="claude-haiku-5-5", runs=TOTAL_RUNS, skip_runs=1),
                 AnthropicClient(model="claude-sonnet-5-5", runs=TOTAL_RUNS),
                 OpenAIClient(model="gpt-6.1-terra", runs=TOTAL_RUNS),
+                OpenAIClient(model="gpt-6-luna", runs=TOTAL_RUNS),
             ],
         )
 

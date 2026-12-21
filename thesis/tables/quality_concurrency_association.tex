@@ -1,0 +1,40 @@
+% Source: Final_generations/visualisation/errors.csv.
+% Analyzer failures and missing analyses are excluded; correlations use metric-specific paired samples.
+\begin{table}[!htbp]
+    \centering
+    \caption{Observed CodeQL and Infer finding proportions and their Spearman associations with Sokrates measures.}
+    \label{tab:quality-concurrency-association}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{@{}llXrrrr@{}}
+        \toprule
+        Period & Analyzer & Task category & {\shortstack{Finding-positive /\\completed analyses}} & {\shortstack{Lines of\\code $\rho$ (n)}} & {\shortstack{Mean unit\\size $\rho$ (n)}} & {\shortstack{Mean conditional\\complexity $\rho$ (n)}} \\
+        \midrule
+        Run 1 & CodeQL & Advanced data structures & 42/100 & $+0.13$ (100) & $+0.24$ (98) & $+0.00$ (98) \\
+        Run 1 & CodeQL & Data structures & 82/178 & $-0.21$ (178) & $-0.13$ (178) & $-0.27$ (178) \\
+        Run 1 & CodeQL & Novel problems & 143/200 & $+0.09$ (200) & $-0.13$ (198) & $-0.19$ (198) \\
+        \addlinespace
+        Run 1 & Infer & Advanced data structures & 15/79 & $+0.47$ (79) & $+0.50$ (77) & $+0.15$ (77) \\
+        Run 1 & Infer & Data structures & 26/169 & $+0.01$ (169) & $-0.06$ (169) & $-0.07$ (169) \\
+        Run 1 & Infer & Novel problems & 20/157 & $+0.27$ (157) & $+0.20$ (155) & $+0.14$ (155) \\
+        \midrule
+        Runs 1--3 & CodeQL & Advanced data structures & 134/300 & $+0.11$ (100) & $+0.31$ (100) & $-0.05$ (100) \\
+        Runs 1--3 & CodeQL & Data structures & 248/535 & $-0.26$ (180) & $-0.16$ (180) & $-0.30$ (180) \\
+        Runs 1--3 & CodeQL & Novel problems & 431/599 & $+0.19$ (200) & $-0.06$ (200) & $-0.17$ (200) \\
+        \addlinespace
+        Runs 1--3 & Infer & Advanced data structures & 60/237 & $+0.44$ (84) & $+0.56$ (84) & $+0.12$ (84) \\
+        Runs 1--3 & Infer & Data structures & 86/500 & $+0.08$ (178) & $+0.05$ (178) & $+0.03$ (178) \\
+        Runs 1--3 & Infer & Novel problems & 55/477 & $+0.24$ (174) & $+0.21$ (174) & $+0.14$ (174) \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Finding-positive/completed counts include successful analyzer attempts only; runs 1--3 pool these attempts across the three runs.
+        For run 1, each $\rho$ uses paired program runs with a usable value for that metric.
+        For runs 1--3, each $\rho$ uses the per-profile mean metric and the fraction of paired successful runs with a finding.
+        Values in parentheses are paired sample sizes; these vary with metric availability.
+        The expected number of profiles is 100 for advanced data structures, 180 for data structures, and 200 for novel problems.
+        Findings are analyzer reports, not manually validated defects.
+    \end{minipage}
+\end{table}

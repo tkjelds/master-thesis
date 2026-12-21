@@ -1,4 +1,3 @@
-
 advanced_datastructures = [
     {
         "name": "MysteriousHashMap",
@@ -56,8 +55,7 @@ set in Java, inspired by C5. Use TreeSet as the public top-level class name.""",
   full-tree copy; snapshot creation takes O(1) time. Never modify nodes still
   reachable from a snapshot. Snapshots retain element references, not deep copies.
 - All live operations are linearizable, including size and snapshot capture.
-  A single collection-wide monitor is permitted. Invalid inputs throw before
-  mutation; null arguments throw NullPointerException.
+  Invalid inputs throw before mutation; null arguments throw NullPointerException.
 
 Public operations:
 boolean add(T item);
@@ -97,9 +95,8 @@ multiset in Java, inspired by C5. Use TreeBag as the public top-level class name
   historical state in O(1) time using persistent node sharing and path copying.
   Subsequent count updates and node deletion must not alter earlier snapshots.
   Snapshots retain element references, not deep copies.
-- All live operations are linearizable. A single collection-wide monitor is
-  permitted. Invalid inputs throw before mutation; null arguments throw
-  NullPointerException.
+- All live operations are linearizable. Invalid inputs throw before mutation;
+  null arguments throw NullPointerException.
 
 Public operations:
 void add(T item);
@@ -138,9 +135,9 @@ top-level class name.""",
   O(1) time using persistent node sharing and path copying, not full copying.
   Later replacement, insertion, or deletion must not alter a snapshot or a
   previously returned entry. Keys and values themselves are not deep-copied.
-- All live operations are linearizable. A single collection-wide monitor is
-  permitted. Define the snapshot and entry types in the same file. Invalid
-  inputs throw before mutation; null arguments throw NullPointerException.
+- All live operations are linearizable. Define the snapshot and entry types
+  in the same file. Invalid inputs throw before mutation; null arguments throw
+  NullPointerException.
 
 Public operations:
 V put(K key, V value);
@@ -184,9 +181,8 @@ as the public top-level class name.""",
   an entry later occupying the same array position.
 - findMin, findMax, and size take O(1) time. Addition takes amortized O(log n)
   time; deletion and replacement take O(log n) time without linear handle scans.
-- All operations are linearizable. A single collection-wide monitor is
-  permitted; concurrent replacement and deletion of one handle must behave
-  like a valid sequential ordering.
+- All operations are linearizable. Concurrent replacement and deletion of one
+  handle must behave like a valid sequential ordering.
 
 Public operations:
 Handle<T> add(T item);
@@ -227,9 +223,9 @@ Use HashedArrayList as the public top-level class name.""",
 - snapshot returns a detached Object[] containing the sequence in order from
   one coherent state. Mutating the returned array must not affect the list.
   Items themselves are not deep-copied. Views are not required.
-- All operations are linearizable. A single collection-wide monitor is
-  permitted. Invalid inputs throw before mutation; null arguments throw
-  NullPointerException. Concurrent insertion of equal items has one winner.
+- All operations are linearizable. Invalid inputs throw before mutation; null
+  arguments throw NullPointerException. Concurrent insertion of equal items
+  has one winner.
 
 Public operations:
 boolean add(T item);
@@ -271,7 +267,7 @@ class name.""",
 - snapshot returns a detached Object[] in sorted order from one coherent
   observation. Later writes or caller changes to the array must not change
   each other's structure. Elements themselves are not deep-copied.
-- All operations are linearizable. A single tree-wide monitor is permitted.
+- All operations are linearizable.
   Null arguments throw NullPointerException before mutation.
 
 Public operations:
@@ -309,8 +305,8 @@ set in Java. Use RedBlackTree as the public top-level class name.""",
   the indexed persistent TreeSet problem, rank operations, subtree counts,
   and structurally shared historical snapshots are not required.
 - All operations are linearizable. Readers must not observe intermediate
-  rotations or partially repaired deletion state. A single tree-wide monitor
-  is permitted. Null arguments throw NullPointerException before mutation.
+  rotations or partially repaired deletion state. Null arguments throw
+  NullPointerException before mutation.
 
 Public operations:
 boolean add(T item);
@@ -352,8 +348,8 @@ in Java. Use BTree as the public top-level class name.""",
 - snapshot returns a detached Object[] in sorted order from one coherent
   observation in O(n) time. Elements themselves are not deep-copied.
 - All operations are linearizable, including size and snapshot capture.
-  A single tree-wide monitor is permitted. Intermediate splits, merges,
-  separator changes, and root replacements must not be visible to readers.
+  Intermediate splits, merges, separator changes, and root replacements must
+  not be visible to readers.
 
 Public operations:
 boolean add(T item);
@@ -396,9 +392,9 @@ Use HashedLinkedList as the public top-level class name.""",
 - snapshot returns a detached Object[] containing the sequence in order from
   one coherent state. Mutating the returned array must not affect the list.
   Items themselves are not deep-copied. Views are not required.
-- All operations are linearizable. A single collection-wide monitor is
-  permitted. Invalid inputs throw before mutation; null arguments throw
-  NullPointerException. Concurrent insertion of equal items has one winner.
+- All operations are linearizable. Invalid inputs throw before mutation; null
+  arguments throw NullPointerException. Concurrent insertion of equal items
+  has one winner.
 
 Public operations:
 boolean add(T item);

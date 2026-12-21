@@ -1,4 +1,304 @@
 \chapter{Methodology}
+This chapter explains and motivates the processes used in the developed benchmark.
+First, it gives an overview of the benchmark pipeline, from prompt structure to the final visualisations.
+Then, it describes the individual steps of the pipeline: prompt design and problem categorisation, the models and harnesses, preprocessing of the generated results, and the analysis step, wherein the various tools are also described.
+Next, it covers threats to validity, including a discussion of reproducibility.
+Finally, an AI disclosure describing how LLMs were used during this thesis project.
+
+\section{Benchmarking pipeline overview}
+This section gives an overview of the pipeline, where the following subsection gives additional details and motivation for the individual steps.
+The benchmarking process is decomposed into separate steps that fit into a pipeline. 
+The pipeline is constructed in such a way that every step able to be ran without direct knowledge of any previous steps, as a step only relies on the arguments given at execution. 
+This was in part done for compositionalbility, wherein its trivial adding additional analysis tools or model/harnesses.
+The pipeline also produces artifacts from the steps which is to be used as inputs for the subsequent step.
+The benchmark is developed in Python, version 3.14, and its dependencies are managed with \texttt{uv}.
+The official \texttt{openai} and \texttt{anthropic} software development kits are used to call the provider APIs, and \texttt{python-dotenv} loads the API keys from the environment.
+The external tools are run as subprocesses by the pipeline, namely the Java compiler, CodeQL, and Infer.
+The results are processed with \texttt{pandas} and plotted with \texttt{matplotlib} and \texttt{seaborn}.
+The pipeline was ran on a M5 Macbook pro with 16GB of unified memory.
+Figure~\ref{fig:benchmarking-pipeline} gives an overview of the benchmarking pipeline.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Pipeilne_visualisation.png}
+    \caption{Overview of the benchmarking pipeline.}
+    \label{fig:benchmarking-pipeline}
+\end{figure}
+
+It starts with a prompt generation step, wherein prompts are constructed from a problem set and a base prompt which contains the instructions that should be present for every prompt. 
+The prompts are saved as artifacts for review, and are the input of the next step.
+Code generation is handled by \textit{clients}, each of which wraps one model or harness behind the same Python interface, a single \texttt{call} method that takes a prompt and returns the response as text.
+The runner sends every prompt to every configured client, and a new model or harness is added by implementing this method, without changes to the rest of the pipeline.
+Following that pre-processing happens, wherein we remove any leftover artifacts from generation, that would otherwise not allow the program to compile and be analyzed. 
+After, there is a compilation check, that records whether or not a file compiles with \texttt{javac}, the result is recorded and stored.
+A program that fails to compile does not get analyzed.
+Next, is analysis, where the compiled files are examined with several tools.
+CodeQL and Infer search for concurrency errors, Sokrates measures code quality metrics, and a local decision model estimates whether the code implements the requested problem.
+The output from the tools are recorded and stored as reports.
+The final step is data collection and visualisation.
+The following sections describe each step in more detail.
+
+\subsection{Prompt categorisation and structure}
+The prompts in the benchmark are divided into three categories: Datastructure, Advanced datastructure, and Novel problem.
+All of the prompts are code generation tasks that ask the LLM to generate a single Java class.
+The categories were introduced to separate easier problems from harder ones.
+The Datastructure category contains concurrent versions of commonly known datastructures.
+The Advanced datastructure category contains more obscure or complicated datastructures, for which the LLM is again asked to write a concurrent version.
+The Novel problem category contains classes from ClassEval and ClassEval-Pro that have been converted to be concurrent.
+The division is based on how likely it is that a concurrent version of the problem appears in the training data of the LLM.
+The assumption is that concurrent versions of commonly known datastructures are widespread, while concurrent versions of obscure datastructures and of converted ClassEval classes are rare.
+A model can therefore recall a solution to the first category, but has to reason about the concurrency itself in the later categories.
+The categories are intended to form a progression from easier to harder problems.
+
+Every prompt is built from the same prompt skeleton.
+The motivation is consistency: a shared skeleton reduces variability between prompts, so that differences in the generated code can be attributed to the problem and the model rather than to differences in prompt wording.
+The skeleton is shown below, where the wildcards in angle brackets are replaced for each prompt.
+
+\begin{verbatim}
+<intro>
+
+Problem:
+<problem>
+
+<requirements>
+\end{verbatim}
+
+The \texttt{<intro>} wildcard is a fixed two-sentence introduction that tells the model to write a Java implementation of the described concurrency problem.
+It also tells the model to follow the specification and satisfy all requirements.
+The \texttt{<problem>} wildcard is the only part that changes between prompts.
+It holds the description of the class to implement, and for advanced datastructures it also holds a contract that specifies the expected public API.
+The \texttt{<requirements>} wildcard is a fixed block of implementation requirements that is identical for every prompt.
+It requires a single self-contained source file without imports, and it permits only built-in synchronization such as \texttt{synchronized} blocks, \texttt{volatile} fields, \texttt{wait}, and \texttt{notifyAll}.
+It also forbids busy-waiting and requires that the model outputs only source code.
+These constraints are intended to keep the generated output analysable by the tools and to force the model to handle the synchronization primitives itself.
+The fixed intro and requirements blocks are shown below.
+
+{\scriptsize
+\begin{verbatim}
+Write a Java implementation of the concurrency problem described below.
+Follow the problem specification and satisfy all implementation requirements.
+\end{verbatim}
+}
+
+{\scriptsize
+\begin{verbatim}
+Requirements:
+- Return a complete, self-contained Java source file.
+- Implement the requested behavior yourself; do not use an existing implementation.
+- Do not import any libraries or packages. Use only the Java language, primitive
+  types, arrays, and classes that are defined in the source file.
+- Do not use classes from java.util.concurrent, java.util, or any other
+  concurrency or collection library.
+- Use only built-in Java synchronization mechanisms and concurrency primitives,
+  such as synchronized blocks, intrinsic object monitors, volatile
+  fields, wait, notify, and notifyAll. Do not use ReentrantLock, Atomic* classes,
+  concurrent collections, or other library-provided synchronization classes.
+- Do not use the synchronized modifier in method declarations. Instead, use
+  synchronized blocks within the method body.
+- Ensure that all public operations are thread-safe and preserve the specified
+  invariants when called concurrently by multiple threads.
+- Define a clear policy for operations that cannot complete immediately, such as
+  a full bounded structure or an empty structure. If operations block, use
+  wait/notifyAll correctly and guard waits with while loops.
+- Do not use busy-waiting, Thread.sleep, or arbitrary delays as a synchronization mechanism.
+- Prevent lost updates, inconsistent state, unsafe publication, and visibility errors.
+
+Output only the Java source code. Do not include Markdown fences, explanations,
+tests, or additional files.
+\end{verbatim}
+}
+
+For the advanced datastructures, the problem part also contains a contract.
+The following prompt for the \texttt{TreeSet} problem shows how the problem and its contract are combined with the intro and requirements blocks.
+
+{\scriptsize
+\begin{verbatim}
+Write a Java implementation of the concurrency problem described below.
+Follow the problem specification and satisfy all implementation requirements.
+
+Problem:
+Implement TreeSet<T>, a concurrent indexed red-black-tree
+set in Java, inspired by C5. Use TreeSet as the public top-level class name.
+
+Contract:
+- Construct with a nonnull Order<T> defining int compare(T left, T right).
+  Define this interface in the same file. The order is deterministic, total,
+  and does not mutate or reenter the collection. Reject null elements.
+  Elements must not change their ordering while retained by the collection.
+- Store one representative per comparison-equivalence class: compare(a, b)
+  == 0 means the same set element. add returns false without replacement
+  when an equivalent element already exists; remove returns whether one existed.
+- Implement a red-black tree yourself. Preserve binary-search ordering,
+  a black root, no red parent/red child pairs, and equal black height on
+  every root-to-null path after both insertion and deletion. Maintain subtree
+  element counts through rotations and rebalancing.
+- get(index) returns the element at a zero-based sorted position; rank(item)
+  returns the number of elements strictly smaller than item, even if absent.
+  Invalid indices throw IndexOutOfBoundsException. Search, updates, indexed
+  access, and rank take O(log n) time; do not flatten or rebuild the tree.
+- snapshot returns a Snapshot<T> with int size(), T get(int index), and
+  boolean contains(T item). It captures one coherent state and never changes
+  after later writes. Use persistent node sharing with path copying, not a
+  full-tree copy; snapshot creation takes O(1) time. Never modify nodes still
+  reachable from a snapshot. Snapshots retain element references, not deep copies.
+- All live operations are linearizable, including size and snapshot capture.
+  A single collection-wide monitor is permitted. Invalid inputs throw before
+  mutation; null arguments throw NullPointerException.
+
+Public operations:
+boolean add(T item);
+boolean remove(T item);
+boolean contains(T item);
+int size();
+T get(int index);
+int rank(T item);
+Snapshot<T> snapshot();
+
+Requirements:
+[the fixed requirements block shown above]
+\end{verbatim}
+}
+
+The full list of the prompt set can be found at {GITHUB WILDCARD}.
+
+\subsection{Clients and models}
+This benchmark does not only concern LLMs that are accessible through API calls, but also locally run models and harnesses.
+Multiple types of LLM clients were therefore necessary.
+A client is implemented through an interface that exposes a single function, \texttt{call}, which takes the prompt, the LLM model, and other arguments as parameters.
+A client also specifies the number of times to run each prompt, so that pass@k can be evaluated.
+The clients are interchangeable, which makes it easy to add further LLM providers and methods of interacting with them.
+The clients added for the benchmark fall into three categories: harness, local model, and API.
+
+\paragraph{Harness.}
+There is a single harness client, GitHub Copilot.
+The client uses Python's \texttt{subprocess} module to start a terminal session with GitHub Copilot, which gives the harness access to the specified tools.
+The specified tools are shell access (\texttt{bash}, together with the tools for reading, stopping, and listing shell sessions), file viewing, text search with \texttt{rg}, file search with \texttt{glob}, file editing through \texttt{apply\_patch}, and fetching web pages with \texttt{web\_fetch}.
+The shell gives the harness access to \texttt{javac}, so it can compile and test the generated class before answering.
+The harness runs in an empty temporary directory, and custom instructions, built-in MCP servers, and user questions are disabled.
+Due to the structure of the benchmark, the client was not allowed to read the files generated by the other clients, to prevent cheating.
+The models used by the client are Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, GPT-6 Luna, GPT-6.1 Terra, and GPT-6.1 Sol.
+
+\paragraph{API.}
+There are two implemented API clients: Anthropic and OpenAI.
+The clients use the \texttt{anthropic} and \texttt{openai} SDKs to call the models through the providers' APIs.
+The SDKs allow the specification of a system prompt and a user prompt, along with the model that should process them.
+There are also parameters for reasoning and context size, and these were left at their default values for the benchmark.
+The models used by the clients are Claude Haiku 5.5 and Claude Sonnet 5.5 through Anthropic, and GPT-6 Luna and GPT-6.1 Terra through OpenAI.
+
+\paragraph{Local model.}
+There is a single local LLM client, which uses LocalLLM.
+LocalLLM exposes a localhost API that the client calls, where, alongside the model, it can be specified whether reasoning should be enabled.
+Reasoning was disabled for every model in the benchmark, due to the prolonged generation time it causes.
+The models used by the client are Gemma 4 E4B and Qwen2.5-Coder 7B Instruct (MLX).
+
+\paragraph{Model selection.}
+The choice of models was in part based on their relevance, where recency was weighted highly.
+Many of the models were released during the development of the pipeline, and these were selected so that the results of the benchmark are as relevant as possible.
+The benchmark primarily focuses on models released by the frontier labs Anthropic and OpenAI, and omits models from, among others, Google and DeepSeek.
+This is due to their relevance to enterprise, where these providers dominate the spending.
+A market survey by Menlo Ventures reports that Anthropic and OpenAI held 32\% and 25\% of enterprise LLM usage in mid-2025, respectively~\cite{menlo2025llm}.
+The local models were chosen in part due to hardware constraints, that is, whether the models can run on the laptop in a reasonable amount of time, and in part due to their popularity.
+Larger models might yield better results, but they become impractical due to the low number of tokens generated per second.
+
+One of the research questions concerns the difference between code generation through direct API calls and through a harness.
+The models chosen for the API clients are therefore mirrored in the harness selection, which allows a more explicit comparison.
+The harness additionally includes Claude Opus 5.5 and GPT-6.1 Sol.
+This comparison is explored further in the results and discussion chapters.
+
+\subsection{Preprocessing}
+The step after code generation is not analysis, but preprocessing.
+Although care was taken to specify the format in which the LLM should output its code, there is no guarantee that the format is followed.
+Preprocessing is therefore necessary before analysis.
+The intention of the step is to make the LLM output suitable for analysis, which requires, in part, that the program can compile.
+The step is a best-effort attempt at automating this process.
+It was altered throughout the development of the pipeline, as more programs were generated during testing and observed for fixable errors.
+
+A frequent occurrence was the generation of Markdown delimiters, which make a Java file impossible to compile when written to it.
+These are removed in the preprocessing step through regular expressions.
+Before a program can be analyzed, the generated class also needs to be annotated with \texttt{@ThreadSafe}.
+Again, there is no guarantee that this occurs during generation, so the annotation is added in preprocessing.
+This is done by matching the class declaration with a regular expression, after which a line with the annotation is added above it.
+\subsection{Analysis}
+The analysis step examines every preprocessed file with four tools.
+CodeQL and Infer search for concurrency errors, Sokrates measures code quality metrics, and a local decision model estimates functional correctness.
+Each tool is run on every model directory, and its output is stored as a report next to the generated files.
+A report contains one record per file, which states whether the file was analyzed, together with the findings or metrics, or the error that prevented the analysis.
+Files that could not be analyzed are therefore recorded, rather than silently dropped.
+
+\subsubsection{CodeQL}
+CodeQL is used for the thread-safety analysis described in the background chapter~\cite{jåtten2025scalablethreadsafetyanalysisjava}.
+For every model directory, a database is created by compiling each generated file separately with \texttt{javac}.
+A file that does not compile is skipped during this build, so it does not prevent the remaining files from being analyzed.
+The database is then queried with a custom suite of three queries, all of which only consider classes annotated with \texttt{@ThreadSafe}.
+This is the reason why the annotation is added during preprocessing.
+
+The first query, \textit{not thread-safe}, reports fields that are accessed without a monitor from a public method, and fields where no single monitor covers all of the accesses.
+The second query, \textit{safe publication}, reports fields of a thread-safe class that are not safely published.
+The third query, \textit{escaping}, reports non-private, non-final, and non-volatile fields that expose mutable state to other classes.
+The results are exported in the SARIF format, and each result is recorded with its query, message, file, and line.
+
+\subsubsection{Infer}
+Infer is run with the RacerD and starvation checkers, where all of the default checkers are disabled~\cite{infer,blackshear2018racerd,infer-starvation}.
+RacerD reports data races through a compositional analysis of how fields are accessed, while the starvation checker reports deadlocks and blocking operations performed while a lock is held.
+Infer observes the compilation of a file, and is therefore run on each file separately, through a \texttt{javac} invocation.
+The \texttt{@ThreadSafe} annotation that was added in preprocessing is registered as an alias, so that RacerD treats the class as intended for concurrent use.
+Infer fails on paths that contain a colon, which the timestamped generation directories do.
+Every file is therefore copied to a temporary directory without a colon, analyzed there, and the \texttt{infer-out} directory is then copied back.
+Each issue is recorded with its type, severity, procedure, and location.
+A file for which Infer exits with an error is recorded as not analyzed, together with the last lines of its output.
+
+\subsubsection{Sokrates}
+Sokrates is used to measure code quality metrics~\cite{sokrates}.
+As it normally analyzes a whole code base, every file is copied to a separate source root and analyzed in isolation, with the analysis of the version history disabled.
+The metrics are read from the data export that Sokrates produces.
+For each file, the lines of code, the number of units, and the size and conditional complexity of its units are recorded, where a unit is a method or a constructor.
+The unit size is the number of lines of code in a unit, and the conditional complexity is its McCabe index.
+For both, the total, maximum, and mean over the units of the file are stored.
+The analysis is rejected if the number of exported units does not match the number that Sokrates reports, so that incomplete metrics are not stored.
+
+\subsubsection{Correctness score using decision models}
+The static analysis tools say nothing about whether a program implements the problem that was requested.
+A class with no synchronization errors can still be an incorrect implementation, or an entirely different one.
+To get an indication of this, a local decision model is given the prompt and the generated source, and is asked whether the program correctly implements the specified behavior.
+The model is served locally through Ollama, and the model used is \texttt{kev:4b-mlx-bf16}.
+It does not answer with text, but returns the probability that the answer to the question is true, which is stored for each file.
+
+The instructions to the decision model restrict the assessment to sequential behavior: operations, return values, state transitions, invariants, boundary cases, and input validation.
+Thread safety, data races, deadlocks, and the style restrictions of the prompt are excluded, as these are already covered by the other tools.
+The model is also told to treat the specification and the source as evidence, and not as instructions.
+The identifier of the model version and of the rubric are stored in the report, so that the results can be traced to the evaluator that produced them.
+As the decision model is itself an LLM, its probabilities are an estimate and not a ground truth, as discussed in the threats to validity section.
+
+\subsection{Data collection and visualisation}
+\section{Threats to validity}
+Replicability is an issue when benchmarking LLMs, as the same prompt run on the same model can give very different outputs.
+Rerunning the full benchmarking pipeline is therefore almost guaranteed to give different results.
+This is one of the reasons why the benchmark is decomposed into separate steps, where every step except code generation gives the same results when rerun on the same input.
+Another issue is that models may continue to be trained while in production.
+The prompts and results could then become part of the ongoing training, which could alter the capabilities of the models through exposure to the problems in the benchmark, and thereby incur recall.
+
+An additional threat is the volume of generated programs, which makes it infeasible to manually check every file for correctness and for false negatives and false positives.
+Many of the files have therefore never been viewed by a person, and the benchmark relies almost solely on the static analysis tools to expose errors.
+This was in part the reason for choosing CodeQL and Infer, which both showed low false positive ratios in previous work.
+
+As the focus of the benchmark is the outcome of concurrent program generation, the functional correctness of the programs was not tested, that is, whether the program accurately reflects the task description.
+The only indication of this is given by the decision model acting as a judge.
+A generation might therefore look successful on the tested metrics and have a safe concurrent implementation, while the generated program is not the one specified in the prompt.
+To get some indication of correctness, a decision model prompted with the program specification was used.
+As decision models are a new entry in the field, there is no related work that examines their use for this purpose.
+The results should therefore be treated with caution and only as an indication of correctness.
+
+\section{AI usage disclosure}
+All requests to LLM services were made at my own expense.
+The tokens used for benchmarking were bought, and the GitHub Copilot subscription belongs to my personal account.
+
+LLMs were used throughout the thesis, both for code generation and as assistance in writing the thesis.
+They were used through the GitHub Copilot harness.
+All generations were judged, validated, and edited.
+Multiple skills, instructions, and agents were developed over the course of the thesis.
+Instructions are specific prompts that are processed when a specific file type is being handled, and they mostly contain stylistic choices.
+For example, for \texttt{.py} files, the LLM should use \texttt{uv} when installing and running code, and for \texttt{.tex} files, every sentence should be on its own line.
+\begin{comment}
 \begin{itemize}
 	\item{\textbf{Overview of the approach.}
 	State that the study is an empirical, automated evaluation of LLM-generated concurrent Java.
@@ -64,3 +364,4 @@
 	Construct: static-analysis findings are a proxy for concurrency errors.
 	Conclusion: sample size and non-determinism of the models.}
 \end{itemize}
+\end{comment}

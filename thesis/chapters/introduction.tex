@@ -1,63 +1,56 @@
 \chapter{Introduction}
-Large Language Models (Hereafter referred to as: LLMs) are becoming an increasingly adopted tool by developers for software engineering.
-Using their capabilities for code generation among others to support their workflow.
-During the past two years the adoption of LLMs and modern tools harnessing LLMs continued to increase {per jetbrains survey insert citation}. 
-Especially tools beyond chat completion models that one might interact with through google search or directly through an LLM provider website. 
-Tools specially made for developers, coding harnesses or coding agents, that enable tools usage directly from your local system, allowing the LLM to use terminal commands, search the internet and edit files.  
-\\
-The use of concurrency in modern software systems is motivated by the potential performance gains enabled by advances in modern multicore hardware.
-However, concurrency introduces significant complexity and no lunch is given out freely.
-Managing multiple threads that share resources can create a seemingly stochastic execution environment in which repeated runs of the same program produce different results.
-All the while publishing classes that intended to be used in multi-threaded environments elicits again stricter requirements for the developer to do it safely.
-This, combined with the inherent stochastic nature of LLMs could potentially lead to an error prone environment, especially when taken into consideration that the training data might be infested with ill-written concurrent code.
-\\
-At this current moment the research on how modern developer tools like coding harnesses affect code quality or safety is extremely limited. 
-And due to the rapid advanced within AI, making it very hard for academia to keep up and investigate this current generation of tools. 
-In regards to concurrency analysis on LLM generated code, it tells a similar story, with only a single example, that I could find through academic search engines, being a benchmarking of LLMs on concurrent program generation, and then checking with model checker to see if a bad interleaving occurred. 
-\\
+Large language models (LLMs) are used by developers to support software engineering tasks, including code generation.
+In the 2025 JetBrains State of Developer Ecosystem survey, 85\% of respondents reported regularly using AI tools for coding and development, and 62\% reported regularly using at least one AI coding assistant, agent, or code editor~\cite{jetbrains2025developer}.
+These tools offer different ways of interacting with a model.
+A developer may request code through a chat interface or an application programming interface (API), or use an agentic harness, like Claude code or Github Copilot which maintain a large enterprise market share.
+A harness manages the model's interaction with a development environment, allowing it to use tools such as terminal commands, file search and editing, and web search.
+The adoption of these developer-facing tools motivates investigating whether the environment through which a model generates code affects the quality or correctness of its output.
 
+Concurrency is one area where the correctness of generated code requires particular attention.
+Modern software uses concurrency to make use of multicore hardware and to remain responsive while waiting for operations such as disk or network access.
+However, managing several threads that share resources introduces additional requirements for correctness.
+The outcome can depend on how operations from different threads are interleaved, and repeated executions may produce different results.
+In Java, a class intended for concurrent use must protect its shared mutable state and ensure that its initialization and updates are visible to other threads~\cite{goetz2006jcip}.
+An error in synchronization or object publication can therefore affect the correctness of code that otherwise appears to work.
 
+Concurrency errors are also difficult to detect through ordinary testing.
+A bug may only appear under a small set of thread interleavings, which a test suite may never execute.
+Passing tests is therefore not sufficient evidence that a class is thread-safe.
+This motivates analysis methods that examine more than the executions observed during testing.
+J{\aa}tten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} developed CodeQL queries that examine whether Java classes protect their state, publish fields safely, and synchronize conflicting accesses.
+Their work provides a basis for investigating these properties in generated classes as well as in developer-written software.
 
+When review related work it was found that research on LLM-generated concurrent code is very limited.
+At the time of writing (December 2026), only a single benchmark was found that analysed LLMs capabilities of generating concurrent. 
+The benchmark by Huang et al.~\cite{huang2026concur}, ConCur, addresses the emphasis on sequential code in existing code-generation benchmarks.
+It evaluates generated concurrent Java programs using Java PathFinder, a model checker that explores thread interleavings within configured bounds.
+The authors found that models often produced compilable programs without producing correct concurrent programs.
+This motivates further evaluation of generated code, including class-level thread-safety properties and the role of agentic harnesses rather than direct model access alone.
 
+This thesis investigates these questions through a benchmark for concurrent Java class generation.
+The benchmark uses CodeQL and Infer to identify concurrency-related errors in the generated class files.
+The benchmark also compares code generated through direct API calls with code generated through agentic harnesses for comparable models and prompts, motivated by the adoption of LLM harnesses by enterprise.
 
+The runtime of the analysis pipeline is another practical concern.
+For automated analysis to support development workflows, its results must be available within a useful time frame.
+Bouzenia and Pradel~\cite{bouzenia2024resource} report a mean virtual-machine time of 3.4 minutes for jobs classified as ``Analyze'' in free-tier GitHub Actions repositories.
+This thesis uses that value as a reference for a goal pipeline runtime.
 
-Meanwhile, modern software systems utilize concurrency more and more to garner the performance increases by paralising processes.
-But, concurrent programs do not come free, as they tend to increase the amount of pitfalls for the program being developed.
-These errors also tend to be subtle and harder to catch.
-Unlike other errors or bugs that one might typically find through unit tests or integration tests, concurrency errors can be more subtle, with only a small set of interleavings leading to an incorrect program state, this also makes it incredibly hard to reproduce errors.
-As such simple unit tests can simply miss them by chance, by not executing the correct interleavings.
-This has lead to the development of static analysis tools to analyze the program structure for concurrency errors.
-\\
-\\
-Making it paramount to investigate the capability and safety of those tools that developers use to built software, especially as the percentage of LLM-generated code in production software increases (Cite for increased percentage ai code in software)
-\\
-Modern software
-\\
-Within these two subsets of LLM code generation and concurrency error analysis, leaves a large search space
-As software
-
-As software engineering is not a monolithic discipline, but instead presenting many avenues to explore.
-
-
-But do LLMS aspect that remains challenging is writing correct concurrent programs.
-W
+\subsubsection{Research Questions}
+As such, the thesis poses the following research questions:
 \begin{itemize}
-	\item{Software engineering has seen a shift with the introduction of LLMs; support claims about adoption with evidence.}
-	\item{Rapid advances in LLMs and LLM tooling.}
-	\item{Concurrent programming is integral to software engineering; explain why concurrent code is important and difficult to get right.}
-	\item{Summarize what existing research has evaluated about LLM-generated concurrent code.}
-	\item{Define the specific research gap: what is not yet known about the correctness of LLM-generated concurrent code?
-	Cite relevant concurrency research.}
-	\item{Introduce agentic harnesses as a newer approach to code generation, and motivate comparing them with traditional LLM use for concurrency issues.}
-	\item{Preview the evaluation: Infer and CodeQL for detecting concurrency issues, and Sokrates for structural code metrics.
-	Treat detected issues as static-analysis findings, not a definitive count of all bugs.}
-	\item{Motivate the pipeline runtime question and explain why the 3.4-minute GitHub Analyze CI/CD comparison is relevant.}
-\end{itemize}
-\section{Research Questions}
-\begin{itemize}
-	\item{\textbf{RQ.1} What types and amounts of concurrency bugs do static analysis tools detect in code generated by LLMs}
+	\item{\textbf{RQ.1} What types and amounts of concurrency-related findings do CodeQL and Infer report in LLM-generated concurrent Java code?}
 	\item{\textbf{RQ.2} What is the structural code quality of LLM-generated concurrent Java code, as characterized by Sokrates metrics for lines of code, mean unit size, and mean conditional complexity (branching complexity)?}
-	\item{\textbf{RQ.3} Is there a difference between traditional LLMs versus agentic harnesses with respect to concurrency errors and code quality found by static analysis tools.}
-	\item{\textbf{RQ.4} How well does the static analysis tool perform with respect to runtime, can we achieve a pipeline duration of less than 3.4 minutes, which is the average time of an GitHub Analyze CI/CD task \cite{bouzenia2024resource}}
+	\item{\textbf{RQ.3} For comparable models and prompts, how do direct API calls and agentic harnesses differ in reported concurrency findings and structural code-quality metrics?}
+	\item{\textbf{RQ.4} How long does the analysis pipeline take to run, and can it achieve a duration below the 3.4-minute GitHub Actions reference?}
 \end{itemize}
+
+\subsubsection{Thesis Structure}
+The remainder of the thesis is structured as follows.
+The Background chapter introduces LLMs, concurrency in Java, static analysis and software quality, intended to give the reader enough background to support the rest of the thesis.
+Related works reviews code-generation benchmarks and previous research on concurrency analysis.
+Methodology describes the benchmark, prompts, models, harnesses, and evaluation pipeline.
+Results presents the measured outcomes, including compilation, concurrency-related findings, structural code-quality metrics, and the harness-versus-API comparison.
+Discussion interprets these outcomes in relation to the research questions and prior work, including comparing the findings of the benchmark to related works.
+Finally, Conclusion summarises the findings and outlines possible directions for future work.
 

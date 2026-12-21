@@ -1,0 +1,76 @@
+{
+  "timestamp": "date:2026-12-19T18-25",
+  "model": "claude-sonnet-5-5",
+  "files": [
+    {
+      "file": "BTree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "BinarySearchTree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "HashedArrayList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "HashedLinkedList.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "IntervalHeap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "MysteriousHashMap.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "TreeBag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "TreeDictionary.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/Users/tore/master-thesis/Generations/date:2026-12-18T23-38-xhdupcfu/anthropic/claude-sonnet-5-5/run-1/advanced_datastructures/TreeDictionary.java:220: error: method mk in class TreeDictionary<K#2,V#2> cannot be applied to given types;\n        return mk(t.red, t.left, t.key, t.value, v); // retain original key\n               ^\n  required: boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>\n  found:    boolean,Node<K#2,V#2>,K#2,V#2,V#2\n  reason: cannot infer type-variable(s) K#1,V#1\n    (argument mismatch; V#2 cannot be converted to Node<K#1,V#1>)\n  where K#1,V#1,K#2,V#2 are type-variables:\n    K#1 extends Object declared in method <K#1,V#1>mk(boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>)\n    V#1 extends Object declared in method <K#1,V#1>mk(boolean,Node<K#1,V#1>,K#1,V#1,Node<K#1,V#1>)\n    K#2 extends Object declared in class TreeDictionary\n    V#2 extends Object declared in class TreeDictionary\n1 error\n"
+    },
+    {
+      "file": "TreeSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "red_black_tree.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

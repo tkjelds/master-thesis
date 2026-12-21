@@ -10,6 +10,7 @@ import tempfile
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 
+from pipeline.analysis.infer import IGNORED_ISSUE_TYPES
 from pipeline.helpers import PROMPT_CATEGORIES, is_generation_run
 from pipeline.runner.runner import MANIFEST_FILENAME
 
@@ -154,6 +155,8 @@ def _infer_issue_counts(
     for value in issues:
         issue = _object(value, context)
         bug_type = _text(issue.get("bug_type"), f"{context}: Infer bug_type")
+        if bug_type in IGNORED_ISSUE_TYPES:
+            continue
         error_type = bug_type
         if bug_type == "THREAD_SAFETY_VIOLATION":
             qualifier = issue.get("qualifier")
@@ -339,6 +342,7 @@ def _apply(row: Row, record: dict[str, object], report: Report) -> None:
             row.infer_status = status
             if count is not None:
                 row.infer_by_type = _infer_issue_counts(record, count, context)
+                row.infer_issues = sum(row.infer_by_type.values())
 
 
 def _load_results(reports: list[Report], rows: dict[Path, Row]) -> None:

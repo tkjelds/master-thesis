@@ -42,6 +42,63 @@ confounding differences rather than attributing them to the harness alone. If a
 working question seems unclear or too broad, explain the issue and offer a
 clearly labeled alternative without changing the source thesis documents.
 
+## Results evidence
+
+For result-related writing or review, use only
+`Final_generations/visualisation/`, which contains the results presented
+in the thesis. Do not use coarse-grained results or the archived
+coarse-versus-fine report as evidence. Verify every numeric claim against
+`errors.csv` and the relevant fine-grained rate/count CSVs or Sokrates tables.
+Follow `.github/skills/results-analysis/SKILL.md` for metric interpretation.
+For a dedicated recalculation, use
+`.github/agents/results-analysis.agent.md`.
+
+Distinguish run 1 from the mean across runs 1–3. Findings per analyzed program
+are not the percentage of programs with findings. Sokrates measures describe
+size and complexity; do not describe them as direct quality scores. Infer's
+`INTERFACE_NOT_THREAD_SAFE` warning is preserved in raw reports but excluded
+from the extracted visualization counts.
+
+## Chapter structure and section awareness
+
+The thesis follows a standard structure: abstract, Introduction, Background,
+Related Work, Methodology, Results, Discussion, Threats to Validity, and
+Conclusion. Before giving feedback, identify which chapter and section the text
+belongs to. Judge it against that chapter's purpose, and flag content that
+belongs elsewhere instead of suggesting how to polish it in place. When
+content is misplaced, say which chapter it belongs in, why, and what (if
+anything) should remain behind, such as a short cross-reference. Check
+`thesis/main.tex` and `thesis/chapters/` to confirm where a section lives.
+
+| Chapter | Purpose | Belongs here | Does not belong here |
+| --- | --- | --- | --- |
+| Abstract | Standalone summary. | Problem, approach, main results, and conclusion in a few sentences. | Citations, background detail, or claims not supported by the results. |
+| Introduction | Motivate the work and state what it asks. | Context, problem, motivation, research questions, contributions, and thesis outline. | Detailed definitions, tool descriptions, experimental setup, or results. |
+| Background | Give the reader the concepts needed to follow the thesis. | Definitions and established theory (concurrency, thread safety, the Java Memory Model, software quality and its metrics), and neutral descriptions of the tools and what their outputs mean. | How this thesis configures or uses the tools, pipeline design, thesis-specific choices, results, and evaluation of other work. |
+| Related Work | Position the thesis against prior research. | Prior studies on LLM code generation, concurrency, static analysis, and harnesses. Compare them with this work and identify the gap. | Textbook definitions, this thesis's design, or its results. |
+| Methodology | Explain what was done so that it can be reproduced. | The benchmark and prompts, the models, clients and harnesses, the generation and run setup, the pipeline, how each tool is run and configured, which metrics are collected and how they are computed or aggregated, and how each research question is operationalised. | General background theory, results, interpretation, and arguments about what the results mean. |
+| Results | Report what was observed. | Measured outcomes for each research question, tables and figures, and neutral descriptions of them. | Interpretation, explanations of causes, design rationale, and method details. |
+| Discussion | Interpret the results. | What the results mean, answers to the research questions, comparisons with related work, explanations, and implications. | New data, method description, and limitations that belong in Threats to Validity. |
+| Threats to Validity | Assess how far the results can be trusted. | Internal, external, construct, and conclusion threats (for example tool false positives, confounding differences between harnesses and APIs, and the limits of metrics as indicators), and mitigations. | Restating results or general discussion. |
+| Conclusion | Close the thesis. | Summary of findings per research question, contributions, and future work. | New results, new arguments, and new citations. |
+
+Boundary rules to apply when giving feedback:
+
+- Background explains what a concept, tool, or metric is and means in general.
+  Methodology explains how this thesis uses it. For example, what McCabe
+  complexity is and how it relates to quality belongs in Background, whereas
+  that each Java file is analysed in isolation, which metrics are extracted,
+  and how totals, maxima, and means are aggregated belongs in Methodology.
+- Keep method details (configuration, aggregation, run counts, skipped runs)
+  out of Background and Results. Keep interpretation out of Results and
+  Methodology.
+- Keep the metric groups separate in every chapter, as described above.
+- A short forward or backward cross-reference is fine where a topic spans
+  chapters. Do not duplicate content between chapters.
+- Begin each piece of feedback with the chapter and section it applies to. If a
+  request does not say which section the text is for, infer it from the file
+  and heading, and state the assumption.
+
 ## Working rules
 
 - In proposed LaTeX prose, put each sentence on its own source line, including

@@ -5,9 +5,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 from pipeline.prompt_generator.advanced_datastructures import advanced_datastructures
-from pipeline.prompt_generator.base_prompt import implementation_requirements, prompt_intro
+from pipeline.prompt_generator.base_prompt import (
+    PromptGranularity,
+    coarse_implementation_requirements,
+    fine_implementation_requirements,
+    prompt_intro,
+)
 from pipeline.prompt_generator.datastructures import datastructures
-from pipeline.prompt_generator.generator import build_prompts, write_prompts
+from pipeline.prompt_generator.generator import build_prompts, main, write_prompts
 from pipeline.prompt_generator.novel_problems import novel_problems
 from pipeline.prompt_generator.problems import PROBLEM_CATEGORIES, Problem
 
@@ -61,9 +66,11 @@ class PromptGeneratorTests(unittest.TestCase):
                 self.assertEqual(intro, prompt_intro)
                 self.assertTrue(problem.strip())
                 self.assertEqual(
-                    "Requirements:\n" + requirements, implementation_requirements
+                    "Requirements:\n" + requirements, coarse_implementation_requirements
                 )
-                self.assertEqual(record["prompt"].count(implementation_requirements), 1)
+                self.assertEqual(
+                    record["prompt"].count(coarse_implementation_requirements), 1
+                )
                 self.assertEqual(record["prompt"].count(prompt_intro), 1)
                 self.assertEqual(record["prompt"].count("\n\nRequirements:\n"), 1)
                 self.assertNotIn("$", record["prompt"])
@@ -88,7 +95,7 @@ class PromptGeneratorTests(unittest.TestCase):
         self.assertIn("containsKey, get, and forEach must proceed without taking a lock", prompt)
         self.assertIn("The other operations must use locking.", prompt)
         self.assertIn("reallocating an individual stripe's bucket array", prompt)
-        self.assertTrue(prompt.endswith(implementation_requirements))
+        self.assertTrue(prompt.endswith(coarse_implementation_requirements))
 
     def test_advanced_structures_preserve_contracts_with_shared_requirements(self):
         names = [
@@ -113,8 +120,36 @@ class PromptGeneratorTests(unittest.TestCase):
                 self.assertEqual(
                     record["prompt"],
                     f"{prompt_intro}\n\nProblem:\n{definition['description']}"
-                    f"\n\n{definition['contract']}\n\n{implementation_requirements}",
+                    f"\n\n{definition['contract']}\n\n{coarse_implementation_requirements}",
                 )
+
+    def test_all_categories_share_non_serializing_lock_requirement(self):
+        non_serializing_lock_rule = (
+            "Do not serialize the entire program or all ordinary operations "
+            "behind a single global or collection-wide lock"
+        )
+        self.assertNotIn(
+            non_serializing_lock_rule,
+            " ".join(coarse_implementation_requirements.split()),
+        )
+        self.assertIn(
+            non_serializing_lock_rule,
+            " ".join(fine_implementation_requirements.split()),
+        )
+        for requirements in (
+            coarse_implementation_requirements,
+            fine_implementation_requirements,
+        ):
+            self.assertNotIn("Use finer-grained synchronization", requirements)
+            self.assertNotIn("Prevent lost updates", requirements)
+
+        for granularity, requirements in (
+            ("coarse", coarse_implementation_requirements),
+            ("fine", fine_implementation_requirements),
+        ):
+            for record in build_prompts(granularity):
+                with self.subTest(granularity=granularity, problem=record["name"]):
+                    self.assertTrue(record["prompt"].endswith(requirements))
 
     def test_common_collections_remain_regular_and_specialized_trees_are_advanced(self):
         records = {record["name"]: record for record in build_prompts()}
@@ -157,10 +192,12 @@ class PromptGeneratorTests(unittest.TestCase):
         self.assertNotIn("source", records[1])
         self.assertEqual(
             records[0]["prompt"],
-            f"{prompt_intro}\n\nProblem:\n{description}\n\n{implementation_requirements}",
+            f"{prompt_intro}\n\nProblem:\n{description}\n\n{coarse_implementation_requirements}",
         )
         self.assertTrue(records[1]["prompt"].startswith(prompt_intro))
-        self.assertTrue(records[1]["prompt"].endswith(implementation_requirements))
+        self.assertTrue(
+            records[1]["prompt"].endswith(coarse_implementation_requirements)
+        )
 
     def test_includes_exactly_the_twenty_top_ranked_novel_candidates(self):
         expected = {
@@ -206,7 +243,7 @@ class PromptGeneratorTests(unittest.TestCase):
                     prompt,
                 )
                 self.assertIn("Contract:", prompt)
-                self.assertTrue(prompt.endswith(implementation_requirements))
+                self.assertTrue(prompt.endswith(coarse_implementation_requirements))
                 self.assertNotIn("$", prompt)
                 self.assertIn("Do not import any libraries or packages.", prompt)
                 self.assertIn("Do not use the synchronized modifier", prompt)
@@ -233,6 +270,52 @@ class PromptGeneratorTests(unittest.TestCase):
             )
             self.assertEqual(document["header"]["count"], len(document["prompts"]))
             self.assertEqual(document["prompts"], build_prompts())
+
+    def test_build_prompts_selects_requirements_by_granularity(self):
+        coarse = build_prompts("coarse")
+        fine = build_prompts("fine")
+
+        self.assertEqual(len(coarse), len(fine))
+        for coarse_record, fine_record in zip(coarse, fine, strict=True):
+            with self.subTest(problem=coarse_record["name"]):
+                self.assertEqual(coarse_record["name"], fine_record["name"])
+                self.assertTrue(
+                    coarse_record["prompt"].endswith(coarse_implementation_requirements)
+                )
+                self.assertTrue(
+                    fine_record["prompt"].endswith(fine_implementation_requirements)
+                )
+                self.assertNotEqual(coarse_record["prompt"], fine_record["prompt"])
+
+        with self.assertRaisesRegex(ValueError, "Unsupported prompt granularity"):
+            build_prompts("medium")  # type: ignore[arg-type]
+
+    def test_write_prompts_and_cli_support_fine_granularity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory)
+            coarse_output = write_prompts(output_dir, granularity="coarse")
+            fine_output = write_prompts(output_dir, granularity="fine")
+            coarse_document = json.loads(coarse_output.read_text(encoding="utf-8"))
+            fine_document = json.loads(fine_output.read_text(encoding="utf-8"))
+            self.assertNotEqual(coarse_output, fine_output)
+            self.assertTrue(
+                all(
+                    record["prompt"].endswith(fine_implementation_requirements)
+                    for record in fine_document["prompts"]
+                )
+            )
+            self.assertTrue(
+                all(
+                    record["prompt"].endswith(coarse_implementation_requirements)
+                    for record in coarse_document["prompts"]
+                )
+            )
+
+        with patch("pipeline.prompt_generator.generator.write_prompts") as write:
+            write.return_value = Path("fine-prompts.json")
+            with patch("builtins.print"):
+                self.assertEqual(main(["--granularity", "fine"]), 0)
+            write.assert_called_once_with(Path("prompts"), granularity="fine")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,132 @@
+{
+  "timestamp": "date:2026-12-20T15-32",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "files": [
+    {
+      "file": "ArrayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentDeque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentLinkedList.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/ConcurrentLinkedList.java:69: error: cannot find symbol\n        return data;\n               ^\n  symbol:   variable data\n  location: class ConcurrentLinkedList<T>\n  where T is a type-variable:\n    T extends Object declared in class ConcurrentLinkedList\n1 error\n"
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/ConcurrentPriorityQueue.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n"
+    },
+    {
+      "file": "ConcurrentStack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "CustomConcurrentStack.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "LinkedQueue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/LinkedQueue.java:254: error: duplicate class: LinkedQueue\npublic class LinkedQueue {\n       ^\n1 error\n"
+    },
+    {
+      "file": "MyQueue.java",
+      "compiled": false,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Final_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/MyQueue.java:106: error: method dequeue() is already defined in class MyQueue\n    public int dequeue() throws InterruptedException {\n               ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/MyQueue.java:149: error: method enqueue(int) is already defined in class MyQueue\n    public void enqueue(int item) throws InterruptedException {\n                ^\nFinal_generations/fine/generations/lm-studio/google%2Fgemma-4-e4b@reasoning-off/run-3/datastructures/MyQueue.java:156: error: method dequeue() is already defined in class MyQueue\n    public int dequeue() throws InterruptedException {\n               ^\n3 errors\n"
+    },
+    {
+      "file": "SkipListSet.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeBag.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "linked_deque.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "list.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "map.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "set.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "skip_list_map.java",
+      "compiled": true,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

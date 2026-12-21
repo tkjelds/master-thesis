@@ -1,0 +1,184 @@
+{
+  "timestamp": "date:2026-12-20T15-43",
+  "model": "google%2Fgemma-4-e4b@reasoning-off",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "ConcurrentBag.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "CustomBlockingQueue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SkipListMap.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThreadSafeSkipListSet.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.random/module-info.class]\n[loading /modules/jdk.compiler/module-info.class]\n[loading /modules/java.prefs/module-info.class]\n[loading /modules/jdk.javadoc/module-info.class]\n[loading /modules/java.sql/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking SkipListNode]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-2qu5ddjy/classes/SkipListNode$ThreadSafe.class]\n[wrote /var/folders/ty/3ggb372d4nq6jdqxbb0wyzs40000gn/T/infer-racerd-2qu5ddjy/classes/SkipListNode.class]\n[checking ThreadSafeSkipListSet]\n[loading /modules/java.base/java/lang/Math.class]\nThreadSafeSkipListSet.java:157: error: cannot find symbol\n            return nodeValue.compareTo(targetElement) < 0; // Assuming Comparable interface presence\n                            ^\n  symbol:   method compareTo(Object)\n  location: variable nodeValue of type Object\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/CharSequence.class]\n[loading /modules/java.base/java/lang/constant/Constable.class]\n[loading /modules/java.base/java/lang/constant/ConstantDesc.class]\n[total 105ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "array_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "collection.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `CustomBlockingQueue.put(...)` reads without synchronization from `this.count`, which races with the write in method `CustomBlockingQueue.take()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "CustomBlockingQueue.put(java.lang.Object):void",
+          "file": "collection.java",
+          "line": 41,
+          "column": -1,
+          "key": "collection.java|put|THREAD_SAFETY_VIOLATION",
+          "hash": "f75198d783122141acfa77bcf65d051b"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "delay_queue.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `DelayQueue.add(...)` reads without synchronization from `this.isRunning`, which races with the write in method `DelayQueue.shutdown()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "DelayQueue.add(java.lang.Object):void",
+          "file": "delay_queue.java",
+          "line": 42,
+          "column": -1,
+          "key": "delay_queue.java|add|THREAD_SAFETY_VIOLATION",
+          "hash": "4f77c64bb193b2b06bd89c2bb2d57ce0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "deque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "dictionary.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.base/java/lang/Float.class]\n[loading /modules/java.base/java/lang/Double.class]\n[loading /modules/java.base/java/lang/Boolean.class]\n[loading /modules/java.base/java/lang/Void.class]\ndictionary.java:44: error: bad operand types for binary operator '*'\n        int h = 31 * (Object)key.hashCode();\n                   ^\n  first type:  int\n  second type: Object\n[loading /modules/java.base/java/lang/Math.class]\ndictionary.java:76: error: method equals in class Object cannot be applied to given types;\n                if (entry.key == key && Object.equals(entry.value, null)) { // Simplified comparison check\n                                              ^\n  required: Object\n  found:    Object,<null>\n  reason: actual and formal argument lists differ in length\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\ndictionary.java:101: error: method equals in class Object cannot be applied to given types;\n                    if (Object.equals(entry.key, key)) {\n                              ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\n[loading /modules/java.base/java/lang/System.class]\ndictionary.java:140: error: method equals in class Object cannot be applied to given types;\n                if (Object.equals(entry.key, key)) {\n                          ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\n[total 94ms]\n4 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "linked_deque.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "linked_list.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/jdk.internal.vm.ci/module-info.class]\n[loading /modules/java.desktop/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/jdk.zipfs/module-info.class]\n[loading /modules/java.net.http/module-info.class]\n[loading /modules/jdk.xml.dom/module-info.class]\n[loading /modules/jdk.httpserver/module-info.class]\n[loading /modules/jdk.management.jfr/module-info.class]\n[loading /modules/java.sql/module-info.class]\n[loading /modules/java.se/module-info.class]\n[loading /modules/jdk.nio.mapmode/module-info.class]\n[loading /modules/jdk.incubator.vector/module-info.class]\n[loading /modules/java.management/module-info.class]\n[loading /modules/jdk.jdi/module-info.class]\n[loading /modules/com.azul.crs.client/module-info.class]\n[loading /modules/jdk.unsupported/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking ConcurrentLinkedList]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\nlinked_list.java:55: error: incompatible types: ConcurrentLinkedList.SentinelNode cannot be converted to ConcurrentLinkedList.Node\n        Node current = head;\n                       ^\nlinked_list.java:78: error: incompatible types: ConcurrentLinkedList.SentinelNode cannot be converted to ConcurrentLinkedList.Node\n        Node current = head; // Start traversal from the sentinel conceptually pointing to the first actual element\n                       ^\n[total 98ms]\n2 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "linked_queue.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "        Node<Object> newNode = new Node<>();\n                               ^\n  reason: cannot infer type-variable(s) T\n    (actual and formal argument lists differ in length)\n  where T is a type-variable:\n    T extends Object declared in class ThreadSafeQueue.Node\nlinked_queue.java:284: error: incompatible types: ThreadSafeQueue.Node<CAP#1> cannot be converted to ThreadSafeQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nlinked_queue.java:309: error: incompatible types: ThreadSafeQueue.Node<CAP#1> cannot be converted to ThreadSafeQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\n[checking ConcurrentLinkedListQueue]\nlinked_queue.java:349: error: cannot infer type arguments for ConcurrentLinkedListQueue.Node<>\n        Node<Object> newNode = new Node<>();\n                               ^\n  reason: cannot infer type-variable(s) T\n    (actual and formal argument lists differ in length)\n  where T is a type-variable:\n    T extends Object declared in class ConcurrentLinkedListQueue.Node\nlinked_queue.java:382: error: incompatible types: ConcurrentLinkedListQueue.Node<CAP#1> cannot be converted to ConcurrentLinkedListQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\nlinked_queue.java:406: error: incompatible types: ConcurrentLinkedListQueue.Node<CAP#1> cannot be converted to ConcurrentLinkedListQueue.Node<Object>\n            head = head.next;\n                       ^\n  where CAP#1 is a fresh type-variable:\n    CAP#1 extends Object from capture of ?\n[total 78ms]\n8 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "list.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "map.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Runnable.class]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/Override.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking MyConcurrentMap]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/Integer.class]\n[loading /modules/java.base/java/lang/Math.class]\nmap.java:63: error: method equals in class Object cannot be applied to given types;\n                if (keys[index] == null || Object.equals(keys[index], key)) {\n                                                 ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\nmap.java:91: error: method equals in class Object cannot be applied to given types;\n                if (keys[currentIndex] != null && Object.equals(keys[currentIndex], key)) {\n                                                        ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\nmap.java:122: error: method equals in class Object cannot be applied to given types;\n                if (Object.equals(keys[currentIndex], key)) {\n                          ^\n  required: Object\n  found:    Object,Object\n  reason: actual and formal argument lists differ in length\n[total 99ms]\n3 errors\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "priority_queue.java",
+      "analyzed": false,
+      "exit_code": 1,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": "[loading /modules/java.sql.rowset/module-info.class]\n[loading /modules/java.xml/module-info.class]\n[loading /modules/jdk.editpad/module-info.class]\n[loading /modules/jdk.incubator.foreign/module-info.class]\n[loading /modules/jdk.localedata/module-info.class]\n[loading /modules/java.security.sasl/module-info.class]\n[loading /modules/jdk.jlink/module-info.class]\n[loading /modules/jdk.internal.ed/module-info.class]\n[loading /modules/jdk.internal.le/module-info.class]\n[search path for source files: .]\n[search path for class files: /Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home/lib/modules,.]\n[loading /modules/java.base/java/lang/Object.class]\n[loading /modules/java.base/java/lang/annotation/Annotation.class]\n[loading /modules/java.base/java/lang/InterruptedException.class]\n[loading /modules/java.base/java/lang/Deprecated.class]\n[loading /modules/java.base/java/lang/annotation/Retention.class]\n[loading /modules/java.base/java/lang/annotation/RetentionPolicy.class]\n[loading /modules/java.base/java/lang/annotation/Target.class]\n[loading /modules/java.base/java/lang/annotation/ElementType.class]\n[checking ThreadSafePriorityQueue]\n[loading /modules/java.base/java/io/Serializable.class]\n[loading /modules/java.base/java/lang/AutoCloseable.class]\n[loading /modules/java.base/java/lang/IllegalArgumentException.class]\n[loading /modules/java.base/java/lang/String.class]\n[loading /modules/java.base/java/lang/Throwable.class]\n[loading /modules/java.base/java/lang/RuntimeException.class]\n[loading /modules/java.base/java/lang/Exception.class]\n[loading /modules/java.base/java/lang/Comparable.class]\n[loading /modules/java.base/java/lang/SuppressWarnings.class]\n[loading /modules/java.base/java/lang/ClassCastException.class]\npriority_queue.java:57: error: cannot find symbol\n        while (k > 0 && compare((Object) this.heap[k], (Object) this.heap((k - 1) / 2)) >= 0) {\n                                                                    ^\n  symbol: method heap(int)\n[total 72ms]\n1 error\n\n*** Infer needs a working compilation command to run.\n\n"
+    },
+    {
+      "file": "stack.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

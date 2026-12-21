@@ -1,0 +1,500 @@
+{
+  "timestamp": "date:2026-12-20T03-30",
+  "model": "gpt-6-luna",
+  "tool": "infer",
+  "infer_version": "Infer version v1.3.0",
+  "checkers": [
+    "racerd",
+    "starvation"
+  ],
+  "files": [
+    {
+      "file": "AdaptiveTrustVault.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "BitmaskedTimelineStage.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ChatSessionStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "GomokuVersionState.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "HarmonicBufferedStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 1,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HarmonicBufferedStream.readChunk()` reads without synchronization from `this.source`, which races with the write in method `HarmonicBufferedStream.readChunk()`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HarmonicBufferedStream.readChunk():byte[]",
+          "file": "HarmonicBufferedStream.java",
+          "line": 153,
+          "column": -1,
+          "key": "HarmonicBufferedStream.java|readChunk|THREAD_SAFETY_VIOLATION",
+          "hash": "4c5a62cf0dda5732fea67cc71a315f20"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "HierarchicalScheduler.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 4,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.reserve(...)` indirectly reads with synchronization from `this.reservations`, which races with the unsynchronized write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.reserve(long,long):long",
+          "file": "HierarchicalScheduler.java",
+          "line": 94,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|reserve|THREAD_SAFETY_VIOLATION",
+          "hash": "c3cdc7c9fd38d521699a1eb1adcf9ea2"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.cancel(...)` reads without synchronization from `this.reservations`, which races with the write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 129,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "bc78d109591391874126261c4541b319"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `HierarchicalScheduler.cancel(...)` writes to field `this.reservations` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.cancel(long):boolean",
+          "file": "HierarchicalScheduler.java",
+          "line": 138,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|cancel|THREAD_SAFETY_VIOLATION",
+          "hash": "f176cfb0fea4d93772be3b259053161d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `HierarchicalScheduler.snapshot()` indirectly reads with synchronization from `this.reservations`, which races with the unsynchronized write in method `HierarchicalScheduler.cancel(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "HierarchicalScheduler.snapshot():HierarchicalScheduler$Snapshot",
+          "file": "HierarchicalScheduler.java",
+          "line": 156,
+          "column": -1,
+          "key": "HierarchicalScheduler.java|snapshot|THREAD_SAFETY_VIOLATION",
+          "hash": "16da1bede003cf27f2b2917d4147d52d"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "InventoryTransactionBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "LexicalGraphProvider.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "PersistedScheduleContext.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "RPGCharacter.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ResolvingVendingMachine.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "SecureMetricAggregator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TaggedCapacityBuffer.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "TemporalForexCache.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticBuildOrchestrator.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "ThermostaticCircuitStream.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "UserSpaceProvisioner.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "VerifiableMailbox.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 20,
+      "issues": [
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.receive(...)` reads without synchronization from `this.messages`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 46,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "68adc70a3b57d125641ec3623ca5c412"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.receive(...)` reads without synchronization from `this.idsExhausted`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 52,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "bbc45351696a2c6a047f0999f1d1868e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.receive(...)` reads without synchronization from `this.occupancy`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 57,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "ef13e5e834dc83d6af79d6ee841d92ce"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.receive(...)` reads without synchronization from `this.nextId`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 64,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "5a11e61b6879333830c59c3fc950b6e6"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.messages` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 103,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "009a31052048fd7c5576f8de5b87c343"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.strongValidators` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 104,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "8ca719753b8c2ba91cd36a78f0a327c6"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.weakValidators` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 105,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "70d19c440c83576f3dbf923d6cb8cc83"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.occupancy` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 106,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "742504dd8c2b47a9862dc0fb7113cb9d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.idsExhausted` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 109,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "8ead228a58cfbe1d7c0d2ca485852259"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.receive(...)` writes to field `this.nextId` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.receive(byte[],boolean):long",
+          "file": "VerifiableMailbox.java",
+          "line": 111,
+          "column": -1,
+          "key": "VerifiableMailbox.java|receive|THREAD_SAFETY_VIOLATION",
+          "hash": "1dce325344d63bcd041e03e4db44ab9d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.fetchIfMatch(...)` reads without synchronization from `this.messages`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.fetchIfMatch(long,java.lang.String):VerifiableMailbox$Message",
+          "file": "VerifiableMailbox.java",
+          "line": 129,
+          "column": -1,
+          "key": "VerifiableMailbox.java|fetchIfMatch|THREAD_SAFETY_VIOLATION",
+          "hash": "a917d50ddc852b6e4eb971a9867c6a3e"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.prune(...)` reads without synchronization from `this.messages`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 153,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "5496eb6f6ee17dbee92554f9ea5e0091"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.prune(...)` reads without synchronization from `this.occupancy`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 163,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "c0a4d1dbbeb9649ead3ae46e12cae994"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.prune(...)` writes to field `this.messages` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 192,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "d5b62c16eab1a30ceb09a4aba0dcec30"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.prune(...)` writes to field `this.strongValidators` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 193,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "c5e1b47dda8b2e6a95516ec910d18ba1"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.prune(...)` writes to field `this.weakValidators` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 194,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "9d36fb616cf628ac09dc47cf0157fdc4"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Unprotected write. Non-private method `VerifiableMailbox.prune(...)` writes to field `this.occupancy` outside of synchronization.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.prune(long):int",
+          "file": "VerifiableMailbox.java",
+          "line": 195,
+          "column": -1,
+          "key": "VerifiableMailbox.java|prune|THREAD_SAFETY_VIOLATION",
+          "hash": "32196360dfe4d1be1e2b8d4d8af9ef5d"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.snapshotHeader()` reads without synchronization from `this.messages`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.snapshotHeader():VerifiableMailbox$Header",
+          "file": "VerifiableMailbox.java",
+          "line": 205,
+          "column": -1,
+          "key": "VerifiableMailbox.java|snapshotHeader|THREAD_SAFETY_VIOLATION",
+          "hash": "17167b06e82b0ee2a69de1cc791becc8"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.snapshotHeader()` reads without synchronization from `this.strongValidators`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.snapshotHeader():VerifiableMailbox$Header",
+          "file": "VerifiableMailbox.java",
+          "line": 213,
+          "column": -1,
+          "key": "VerifiableMailbox.java|snapshotHeader|THREAD_SAFETY_VIOLATION",
+          "hash": "1138b6d18eddd61afaa4fd150dbe8d76"
+        },
+        {
+          "bug_type": "THREAD_SAFETY_VIOLATION",
+          "bug_type_hum": "Thread Safety Violation",
+          "category": "Concurrency",
+          "severity": "WARNING",
+          "qualifier": "Read/Write race. Non-private method `VerifiableMailbox.snapshotHeader()` reads without synchronization from `this.occupancy`, which races with the write in method `VerifiableMailbox.receive(...)`.\n Reporting because the current class is annotated `@ThreadSafe`, so we assume that this method can run in parallel with other non-private methods in the class (including itself).",
+          "procedure": "VerifiableMailbox.snapshotHeader():VerifiableMailbox$Header",
+          "file": "VerifiableMailbox.java",
+          "line": 214,
+          "column": -1,
+          "key": "VerifiableMailbox.java|snapshotHeader|THREAD_SAFETY_VIOLATION",
+          "hash": "18e045d0b81cb9151d4068752ace297c"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "file": "VersionedSlotManager.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    },
+    {
+      "file": "Warehouse.java",
+      "analyzed": true,
+      "exit_code": 0,
+      "issue_count": 0,
+      "issues": [],
+      "stderr": ""
+    }
+  ]
+}

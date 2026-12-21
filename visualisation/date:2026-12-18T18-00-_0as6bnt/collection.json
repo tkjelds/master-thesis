@@ -1,0 +1,26 @@
+{
+  "copilot-tools": {
+    "gpt-6-luna": {
+      "advanced_datastructures": {
+        "run-1": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-1/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-2": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-2/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        },
+        "run-3": {
+          "compilation": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.results.json",
+          "codeql": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.codeql.results.json",
+          "infer": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.infer.results.json",
+          "sokrates": "/Users/tore/master-thesis/Generations/date:2026-12-18T18-00-_0as6bnt/copilot-tools/gpt-6-luna/run-3/advanced_datastructures/results/gpt-6-luna.sokrates.result.json"
+        }
+      }
+    }
+  }
+}

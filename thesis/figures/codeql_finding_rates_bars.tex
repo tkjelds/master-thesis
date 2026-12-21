@@ -1,0 +1,10 @@
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/codeql_finding_rates_bars.pdf}
+    \caption{Share of generated files with a compilation failure or at least one reported CodeQL finding, by client--model pair and problem category, pooled across runs 1--3.
+    Labels show affected/generated file counts from \texttt{errors.csv}.
+    Planned slots without a generated-file row are excluded from the denominator.
+    A file is counted once even if it both failed compilation and had reported findings.
+    A failed CodeQL analysis alone is not a finding, but its generated file remains in the denominator.}
+    \label{fig:codeql-failure-rates-bars}
+\end{figure}

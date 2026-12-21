@@ -123,7 +123,7 @@ class DataFrameTests(unittest.TestCase):
             with self.subTest(k_values=k_values), self.assertRaises(ValueError):
                 passing_rates(outcomes, k_values)
 
-    def test_model_order_groups_harness_apis_and_local_clients(self):
+    def test_model_order_groups_apis_harness_and_local_clients(self):
         outcomes = outcomes_dataframe(pd.DataFrame([
             result(client="lm-studio", model="local"),
             result(client="anthropic", model="z-model"),
@@ -134,11 +134,11 @@ class DataFrameTests(unittest.TestCase):
         ]))
         table = passing_rate_table(passing_rates(outcomes))
         self.assertEqual(table.index.tolist(), [
-            ("copilot-tools", "sonnet"),
-            ("openai", "gpt-a"),
-            ("openai", "gpt-z"),
             ("anthropic", "a-model"),
             ("anthropic", "z-model"),
+            ("openai", "gpt-a"),
+            ("openai", "gpt-z"),
+            ("copilot-tools", "sonnet"),
             ("lm-studio", "local"),
         ])
 
@@ -360,6 +360,44 @@ class DataFrameTests(unittest.TestCase):
             "3*",
         )
 
+    def test_average_error_counts_averages_available_runs_and_marks_partial_coverage(self):
+        records = [
+            result(problem="counter", run=1, codeql_issues=1, codeql_escaping=1),
+            result(problem="queue", run=1, codeql_issues=2, codeql_escaping=2),
+            result(problem="counter", run=2, codeql_issues=2, codeql_escaping=2),
+            result(
+                problem="queue", run=2, codeql_status="missing",
+                codeql_issues="", codeql_escaping="",
+            ),
+            result(problem="counter", run=3, codeql_issues=3, codeql_escaping=3),
+            result(problem="queue", run=3, codeql_issues=3, codeql_escaping=3),
+        ]
+        outcomes = outcomes_dataframe(pd.DataFrame(records))
+        averaged = average_error_counts(outcomes)
+        codeql = averaged.loc[
+            averaged["tool"].eq("codeql") & averaged["error_type"].eq("escaping")
+        ].iloc[0]
+        self.assertAlmostEqual(codeql["count"], 11 / 3)
+        self.assertEqual((codeql["observed_attempts"], codeql["expected_attempts"]), (5, 6))
+        table = error_count_table(averaged)
+        self.assertEqual(
+            table.loc[("client", "model"), ("codeql", "escaping")],
+            "3.67*",
+        )
+
+    def test_average_error_counts_averages_all_successful_runs(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(run=1, codeql_issues=2, codeql_escaping=2),
+            result(run=2, codeql_issues=3, codeql_escaping=3),
+            result(run=3, codeql_issues=4, codeql_escaping=4),
+        ]))
+        averaged = average_error_counts(outcomes)
+        codeql = averaged.loc[
+            averaged["tool"].eq("codeql") & averaged["error_type"].eq("escaping")
+        ].iloc[0]
+        self.assertEqual(codeql["count"], 3)
+        self.assertEqual((codeql["observed_attempts"], codeql["expected_attempts"]), (3, 3))
+
     def test_category_error_rates_use_successful_analyses_and_available_runs(self):
         outcomes = outcomes_dataframe(pd.DataFrame([
             result(problem="counter", run=2, codeql_issues=4),
@@ -378,6 +416,35 @@ class DataFrameTests(unittest.TestCase):
         self.assertEqual(average_row["rate"], 6)
         self.assertEqual(
             (average_row["runs_used"], average_row["expected_runs"]),
+            (2, 3),
+        )
+
+    def test_category_error_rates_exclude_noncompiling_programs(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(problem="counter", run=1, codeql_issues=2),
+            result(
+                problem="queue", run=1, compilation_status="failed",
+                compilation_errors=1, codeql_issues=5,
+            ),
+            result(
+                problem="counter", run=2, compilation_status="failed",
+                compilation_errors=1, codeql_issues=10,
+            ),
+            result(problem="counter", run=3, codeql_issues=4),
+        ]))
+
+        first = category_error_rates(outcomes, "codeql").iloc[0]
+        average = category_error_rates(
+            outcomes, "codeql", average_runs=True,
+        ).iloc[0]
+
+        self.assertEqual((first["findings"], first["analyzed"], first["rate"]), (2, 1, 2))
+        self.assertEqual(
+            (average["findings"], average["analyzed"], average["rate"]),
+            (3, 1, 3),
+        )
+        self.assertEqual(
+            (average["runs_used"], average["expected_runs"]),
             (2, 3),
         )
 

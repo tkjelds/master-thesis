@@ -1,0 +1,7 @@
+client,model,tool,error_type,count,observed_attempts,expected_attempts,run
+copilot-tools,gpt-6-luna,compilation,errors,0.3333333333333333,30,30,avg_runs_1_3
+copilot-tools,gpt-6-luna,codeql,escaping,0.0,30,30,avg_runs_1_3
+copilot-tools,gpt-6-luna,codeql,not_threadsafe,3.0,30,30,avg_runs_1_3
+copilot-tools,gpt-6-luna,codeql,safe_publication,3.0,30,30,avg_runs_1_3
+copilot-tools,gpt-6-luna,infer,thread_safety_violation_read_write_race,2.6666666666666665,29,30,avg_runs_1_3
+copilot-tools,gpt-6-luna,infer,thread_safety_violation_unprotected_write,1.6666666666666667,29,30,avg_runs_1_3

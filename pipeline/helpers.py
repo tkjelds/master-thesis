@@ -37,6 +37,8 @@ def is_generation_run(path: Path) -> bool:
 def discover_model_directories(input_dir: Path) -> list[Path]:
     if not input_dir.is_dir():
         raise NotADirectoryError(f"Input directory does not exist: {input_dir}")
+    if input_dir.name in PROMPT_CATEGORIES:
+        return [input_dir]
 
     directories = []
     for client_dir in input_dir.iterdir():

@@ -1,0 +1,36 @@
+% Source: Final_generations/visualisation/errors.csv.
+\begin{table}[!htbp]
+    \centering
+    \caption{Compilation outcomes by client and model.}
+    \label{tab:overview-compilation}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+        \toprule
+        Client--model & \multicolumn{2}{c}{Compilation rate} & pass@$3$ \\
+        \cmidrule(lr){2-3}
+         & Run 1 & Runs 1--3 & Problems \\
+        \midrule
+        Anthropic API / Claude Haiku 5.5 & 46/48 (95.83\%) & 141/144 (97.92\%) & 48/48 (100.00\%) \\
+        Anthropic API / Claude Sonnet 5.5 & 47/48 (97.92\%) & 143/144 (99.31\%) & 48/48 (100.00\%) \\
+        \midrule
+        OpenAI API / GPT-6 Luna & 47/48 (97.92\%) & 140/144 (97.22\%) & 48/48 (100.00\%) \\
+        OpenAI API / GPT-6.1 Terra & 48/48 (100.00\%) & 143/144 (99.31\%) & 48/48 (100.00\%) \\
+        \midrule
+        Harness / Claude Haiku 5.5 & 42/48 (87.50\%) & 132/144 (91.67\%) & 48/48 (100.00\%) \\
+        Harness / Claude Sonnet 5.5 & 38/48 (79.17\%) & 115/144 (79.86\%) & 45/48 (93.75\%) \\
+        Harness / GPT-6 Luna & 48/48 (100.00\%) & 142/144 (98.61\%) & 48/48 (100.00\%) \\
+        Harness / GPT-6.1 Terra & 48/48 (100.00\%) & 143/144 (99.31\%) & 48/48 (100.00\%) \\
+        \midrule
+        Local / Gemma 4 E4B & 17/48 (35.42\%) & 54/144 (37.50\%) & 27/48 (56.25\%) \\
+        Local / Qwen2.5-Coder 7B Instruct (MLX) & 24/48 (50.00\%) & 61/144 (42.36\%) & 28/48 (58.33\%) \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Entries show compiled attempts/problems as a (percentage).
+        Attempt denominators are 48 for run 1 and 144 for runs 1--3; compilation pass@$3$ counts distinct problems out of 48.
+        Missing attempts are included as non-compiling attempts.
+    \end{minipage}
+\end{table}

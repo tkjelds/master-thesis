@@ -1,0 +1,2 @@
+client,model,category,findings,analyzed,expected_programs,rate,runs_used,expected_runs
+copilot-tools,gpt-6-luna,advanced_datastructures,4.333333333333333,9.666666666666666,10,0.4482758620689655,3,3
