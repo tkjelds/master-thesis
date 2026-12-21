@@ -1,9 +1,9 @@
 \chapter{Background}
 This section provides the background knowledge needed to understand the topics discussed in this thesis.
 It begins with a practical introduction to large language models, focusing on token generation, structure, and how developers use them.
-It then examines concurrency in general and in Java in particular, including what makes a concurrent program safe.
+It then examines concurrency in general and then with a focus on Java and the java memory model, ending with what makes a concurrent program safe.
 Special attention is given to the concurrency errors investigated in this thesis.
-Finally, it introduces static analysis, both in general and as a means of finding concurrency errors, with a focus on CodeQL and Infer.
+Finally, it introduces static analysis, both in general and as a means of finding concurrency errors, with a focus on CodeQL and Infer and how they work.
 
 \section{Large Language Models in software engineering}
 Many people may have first encountered large language models in late 2022, when OpenAI publicly released ChatGPT.
@@ -11,10 +11,11 @@ The foundational paper, which introduced the Transformer architecture that under
 The paper's main contribution was to enable parallel training and improve the modeling of long-range relationships across tokens.
 
 LLMs are neural networks trained on vast corpora of text, and some are also trained on audio, image, and video data.
-When training an LLM, the parameters are adjusted.
+When training an LLM, the parameters are adjusted, those being the weight that gets used in calculations when generating an output.
 These number in the billions for on-device models and in the trillions for frontier-lab models.
 A parameter is a learned value in the neural network, such as a weight.
 During training, the model adjusts its parameter values to better reflect patterns in the training data.
+
 Before training, the data is preprocessed through a process called tokenization.
 Tokenization is a text-embedding method in which raw text is converted into numerical IDs that models can process.
 The tokenizer's vocabulary is the set of token units it can represent, with each unit associated with an integer ID.
@@ -43,6 +44,8 @@ At each step, the model uses the prompt and previously generated tokens to calcu
 This process repeats until a stopping condition is met, such as generating an end token or reaching a length limit.
 The prompt, available context, and decoding settings can affect the generated tokens.
 {insert diagram/figure: Decoder-only LLM inference flow from tokenization and embeddings through Transformer layers to next-token selection and the generation loop here}
+
+A harness uses these
 
 The most of the models evaluated in this thesis are reasoning models, which are designed to use additional computation during inference before returning a final response.
 Depending on the model, this may involve generating intermediate tokens, often called reasoning tokens, before generating the final answer.
