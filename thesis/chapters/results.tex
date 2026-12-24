@@ -207,11 +207,17 @@ Appendix~\ref{app:sokrates-statistics} lists the mean, median, min and max for e
 \end{figure}
 \FloatBarrier
 
-In Data Structures, appendix mean LOC is higher for API than Harness in all four matched model pairs, while both local models have lower means than the hosted models.
-In Advanced Data Structures, mean LOC is higher than in Data Structures for every client--model row, and OpenAI API GPT-6 Luna has the largest appendix mean.
-The compiled-only plot includes only two Gemma and four Qwen programs in this category.
-In Novel Problems, appendix means again place API above Harness for all matched models, but the compiled-only medians reverse the Claude Haiku ordering.
-Across categories, appendix means and plotted medians both descend from Advanced Data Structures to Novel Problems to Data Structures for every client--model row.
+General ranking of mean LOC, is Advanced data structure, Novel Problems, and then data structures, with the fewest mean lines. 
+The mean LOC for the data structure ranged around 147 to 187 for the frontier models across the clients, while the local models are 58 to 84 LOC, showing substantially fewer lines of code.
+In Data Structures, mean LOC is higher for API than Harness in all four matched model pairs, while both local models have lower means than the hosted models.
+We can also observe that the API clients have larger interquartile range, while the local models are substantially more narrow, showing that the output tended to have a more consistent size across the problems in the category. 
+
+In advanced data structures we observe large jump in LOC across every client--model pair, with some jump being more than double. 
+We can also observe that most frontier models tend to cluster around the same mean LOC, except for Harness-Claude-Sonnet-5.5 which has a significantly smaller mean.
+Since we only analyzed compiled files, the local models have very few data points to plot, with 2 and 4 for Gemma-4 and Qwen-2.5, respectively.
+For novel problems, we see a step back in terms of LOC from advanced data structures.
+Here, we also observe that Harness-Claude-Sonnet-5.5 have the lowest mean of the frontier models, with API-GPT-6.1-Terra having the highest.
+The same clustering of client--model pairs that occured in advanced data structures is also present, but less pronounced.
 
 \begin{figure}[p]
     \centering
@@ -221,11 +227,18 @@ Across categories, appendix means and plotted medians both descend from Advanced
 \end{figure}
 \FloatBarrier
 
-In Data Structures, Harness Claude Sonnet's appendix mean unit size is well above its median, while its compiled-only median is close to those of the other hosted models.
-In Advanced Data Structures, OpenAI API GPT-6 Luna has the largest appendix mean unit size.
-The compiled-only local-model distributions in this category include only two Gemma and four Qwen programs.
-In Novel Problems, Harness Claude Sonnet has a high appendix mean and a much larger maximum, while Local Gemma and OpenAI API GPT-6.1 Terra have similar plotted medians.
-Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the largest mean varies by client--model row.
+In Data Structures, Harness mean unit size is higher than API in three of the four matched model pairs, contrasting the finding from LOC.
+Harness Claude Sonnet has the highest mean, while Local Gemma has the highest median in the compiled-only figure.
+The Harness Claude Sonnet appendix mean is well above its median, and its table maximum is much higher than the maxima for the other rows.
+
+In Advanced Data Structures, API means exceed Harness means in three of the four matched pairs, and OpenAI API GPT-6 Luna has the largest appendix mean.
+The compiled-only local distributions include only two Gemma and four Qwen programs, so these rows should be interpreted cautiously.
+
+In Novel Problems, Harness means exceed API means in three of the four matched pairs, with Claude Haiku the exception.
+Harness Claude Sonnet has the largest appendix mean unit size.
+
+Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the largest mean varies by client--model pair.
+The compiled-only median is highest in Novel Problems for nine of the ten pairs.
 
 \begin{figure}[p]
     \centering
@@ -237,10 +250,17 @@ Across categories, every appendix mean is higher for Novel Problems than for Dat
 
 In Data Structures, Harness Claude Sonnet has the largest appendix mean conditional complexity, while Local Qwen has the smallest.
 The Harness Claude Sonnet mean is also notably above its median.
-In Advanced Data Structures, Harness Claude Sonnet and OpenAI API GPT-6 Luna have the highest appendix means.
-The compiled-only local-model distributions in this category include only two Gemma and four Qwen programs.
-In Novel Problems, Harness Claude Sonnet and Local Gemma have among the largest appendix means and plotted medians, while appendix maxima exceed medians substantially for several rows.
-Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the highest mean varies between Novel Problems and Advanced Data Structures across client--model rows.
+
+In Advanced Data Structures, Harness means are higher for both Claude models, while API means are higher for both GPT models.
+Harness Claude Sonnet has the largest appendix mean, followed by OpenAI API GPT-6 Luna.
+The compiled-only local distributions include only two Gemma and four Qwen programs, so these rows should be interpreted cautiously.
+
+In Novel Problems, Harness Claude Sonnet has the largest appendix mean, while Local Gemma has the highest median in the compiled-only figure.
+The appendix maximum for Harness Claude Sonnet is far above its median, and maxima are substantially above medians for several other rows.
+
+Across categories, every appendix mean is higher for Novel Problems than for Data Structures.
+Novel Problems or Advanced Data Structures has the highest appendix mean depending on the client--model pair, while the compiled-only median is highest in Advanced Data Structures for six of the ten pairs.
+Appendix means summarize successful Sokrates measurements with usable values, whereas the figures include only compiled programs.
 
 
 
