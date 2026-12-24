@@ -94,46 +94,37 @@ program—not as the percentage of programs containing a defect. They have not
 been manually validated here. Keep tool findings distinct from correctness
 outcomes and Sokrates measurements.
 
-## Relevant paper precedents
+## Paper and survey precedents
 
-- **CONCUR** uses both compact comparisons and distribution views. Its Table 2
-  compares model results with pass@1, pass@3, and CodeBLEU; Table 3
-  cross-tabulates compilation and JPF error categories by model. Figure 6
-  visualizes compilation-error distribution, while Figure 7 compares
-  CodeBLEU distributions for correct and incorrect programs. The useful
-  precedent is to show category/distribution detail alongside summary
-  comparisons, rather than relying on one aggregate. JPF outcomes are not
-  equivalent to CodeQL or Infer alerts, so the measures should not be
-  conflated.
-  Source: Huang et al., “CONCUR: Benchmarking LLMs for Concurrent Code
-  Generation,” *Proceedings of the ACM on Software Engineering*, 3(ISSTA),
-  2026, [DOI 10.1145/3832286](https://doi.org/10.1145/3832286),
-  [full preprint](https://arxiv.org/html/2603.03683v1).
+The examples below were selected to favor established, more frequently cited
+work while retaining a directly relevant Sokrates study. Approximate citation
+counts are OpenAlex cited-by counts accessed on 24 December 2026. They are a
+rough influence indicator, not a quality ranking; newer work has had less time
+to accumulate citations. Table and figure numbers refer to the linked
+full-text versions and may differ in publisher layouts.
 
-- **A CodeQL thread-safety study** uses three aligned histograms in Figure 2
-  for escaping, safe-publication, and synchronization alerts per repository.
-  Figure 3 pairs runtime distributions with scatterplots of runtime against
-  analyzed-code size. For this thesis, the transferable design is aligned
-  category-specific views and explicit relationships to analysis scale—not
-  the assumption that alerts are unique defects. One underlying issue can
-  produce multiple alerts; the paper also limits manual review for some
-  categories, so its reported validation proportions are not general
-  prevalence estimates.
-  Source: Jåtten et al., “Scalable Thread-Safety Analysis of Java Classes
-  with CodeQL,” 2025,
-  [arXiv:2509.02022](https://doi.org/10.48550/arXiv.2509.02022),
-  [full preprint](https://arxiv.org/html/2509.02022v1).
+| Study (citations) | Examples of presentation | How to adapt the pattern |
+| --- | --- | --- |
+| Just et al. (2014), [“Defects4J: a database of existing faults to enable controlled testing studies for Java programs”](https://doi.org/10.1145/2610384.2628055) (~2,225) | Table 1 summarizes benchmark programs, bug counts, source size, and test information. [Full text](https://zenodo.org/api/records/268449/files/defects4j_issta_2014.pdf/content) | Start with a compact corpus table so readers can see the number and size of programs behind each result. For this benchmark, report attempted, compiled, and successfully analyzed outputs. |
+| Palomba et al. (2017), [“On the diffuseness and the impact on maintainability of code smells”](https://doi.org/10.1007/s10664-017-9535-z) (~368) | Figure 1 compares absolute smell counts, affected-component percentages, and density per KLOC; Figure 2 compares change-proneness distributions. [Full text](https://zenodo.org/records/14354865) | Pair raw counts with a normalized rate and show distributions, not only group means. Keep denominators visible and adapt the unit of analysis to generated programs. |
+| Ghaleb and Pattabiraman (2020), [“How Effective are Smart Contract Analysis Tools?”](https://doi.org/10.1145/3395363.3397385) (~349) | Table 3 maps tools to supported bug types; Table 4 reports false negatives against injected bugs, including unsupported types. [Full text](https://arxiv.org/html/2005.11613) | Document tool coverage and distinguish unsupported or unanalyzed cases from zero findings. Its injected-defect benchmark is not directly equivalent to this thesis’s naturally generated code. |
+| Lacerda et al. (2020), [“Code smells and refactoring: A tertiary systematic review of challenges and observations”](https://doi.org/10.1016/j.jss.2020.110610) (~337) | Table 8 cross-references code smells with detection approaches and tools. [Full text](https://arxiv.org/html/2004.10777) | Use a metric/rule definition table to state what each measure means and which tool reports it before comparing outcomes. |
+| Wagner et al. (2005), [“Comparing Bug Finding Tools with Reviews and Tests”](https://doi.org/10.1007/11430230_4) (~138) | Table 1 compares defect types found by tools; Figure 1 shows true positives per tool and in total; Table 2 reports false-positive ratios. [Full text](https://arxiv.org/html/1711.05019) | Present analyzer-specific findings and review outcomes separately. Do not treat unreviewed CodeQL or Infer reports as confirmed defects. |
+| Lenarduzzi et al. (2020), [“Are SonarQube Rules Inducing Bugs?”](https://doi.org/10.1109/SANER48275.2020.9054821) (~133) | Table I describes projects, LOC, faults, and violations; Table V summarizes rule-level occurrences and analysis results. [Full text](https://arxiv.org/html/1907.00376) | Follow the corpus overview with a ranked or grouped rule table so aggregate alert counts do not hide which rules contribute them. |
+| Pereira dos Reis et al. (2021), [“Code Smells Detection and Visualization: A Systematic Literature Review”](https://doi.org/10.1007/s11831-021-09566-x) (~105) | Table 9 ranks smells by count and percentage of studies; Figure 7 shows how many smells each study detects. [Full text](https://arxiv.org/html/2012.08842) | Use counts and percentages together when summarizing categories, and state the denominator explicitly. Here the review’s denominator is studies, not code artifacts. |
+| Abidi et al. (2021), [“Are Multi-Language Design Smells Fault-Prone? An Empirical Study”](https://doi.org/10.1145/3432690) (~58) | Tables 5–7 report affected-file percentages and smell density per KLOC, broken down by system and smell. [Full text](https://arxiv.org/html/2010.14331) | Consider a per-category breakdown alongside a normalized measure, but retain raw values because rates can be unstable for small outputs. |
+| Alami, Pardo, and Linåker (2024), [“Free Open Source Communities Sustainability: Does It Make a Difference in Software Quality?”](https://doi.org/10.1007/s10664-024-10529-6) (~38) | This study uses Sokrates: Table 2 defines the quality metrics, and Table 4 reports associations separately by metric with varying sample sizes. [Full text](https://arxiv.org/html/2402.06916) | Keep Sokrates metrics separate and show the sample size for each comparison; this is the closest direct precedent for the thesis’s structural measures. |
+| Pecorelli et al. (2022), [“On the adequacy of static analysis warnings with respect to code smell prediction”](https://doi.org/10.1007/s10664-022-10126-5) (~26) | Figure 1 compares warning distributions in smelly and non-smelly classes; Tables 6–7 examine overlap between tools. | Use distributions and tool-specific overlap only when findings are mapped on the same programs. The paper is a useful design precedent, though its citation count is lower than the other examples. |
 
-- **An LLM-generated-code quality study** keeps structural metrics such as
-  LOC and complexity in tables separate from CodeQL vulnerability checks.
-  Although it is not a graph-design precedent, this separation supports
-  keeping the thesis’s structural and analyzer results in distinct figure
-  families.
-  Source: Kharma et al., “Security and Quality in LLM-Generated Code: A
-  Multi-Language, Multi-Model Analysis,” *IEEE Transactions on Dependable
-  and Secure Computing*, 23(3), 2026,
-  [DOI 10.1109/TDSC.2026.3672745](https://doi.org/10.1109/TDSC.2026.3672745),
-  [full preprint](https://arxiv.org/html/2502.01853).
+Taken together, these studies suggest a presentation sequence of corpus
+description, metric/rule definitions, metric-specific distributions, and
+tool-specific findings with coverage and denominators. They do not justify a
+combined “quality score”: Sokrates structural measurements, CodeQL/Infer
+reports, and manually confirmed defects are different kinds of evidence.
+
+I did not identify a highly cited study combining Sokrates, CodeQL, and Infer
+on LLM-generated concurrent Java. The examples above therefore provide
+presentation patterns from adjacent settings rather than direct replications.
 
 ## Suggested order in the results chapter
 

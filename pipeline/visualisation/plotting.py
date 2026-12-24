@@ -9,12 +9,14 @@ from textwrap import fill
 import pandas as pd
 import seaborn as sns
 from matplotlib.colors import PowerNorm
+from matplotlib.lines import Line2D
 from matplotlib.figure import Figure
 
 from pipeline.visualisation.dataframes import (
     CATEGORY_ORDER,
     MODEL_COLUMNS,
     average_error_counts,
+    category_label,
     category_error_rates,
     error_count_table,
     error_counts,
@@ -225,7 +227,8 @@ def _figure_directory(output_dir: Path, name: str) -> Path:
             return output_dir
         _, group = match
         kind = (
-            "bar_charts" if "_bars_" in name
+            "distributions" if "_distributions_" in name
+            else "bar_charts" if "_bars_" in name
             else "heatmaps" if "heatmap" in name
             else "tables"
         )
@@ -264,7 +267,7 @@ def plot_metric_table(
     category: str | None = None,
 ) -> Figure:
     table = summary.copy().map(_format_metric)
-    category_title = f" — {category.replace('_', ' ').title()}" if category else ""
+    category_title = f" — {category_label(category)}" if category else ""
     return _plot_grouped_table(
         table,
         title=f"{_metric_plot_name(domain).replace('_', ' ').title()}: "
@@ -313,10 +316,10 @@ def _plot_category_error_rate_table(
     total_values = {}
     for tool, summary in summaries.items():
         for category in categories:
-            category_label = category.replace("_", " ").title() or "Uncategorised"
+            category_name = category_label(category)
             group_label = (
-                f"{category_label} / {tool.title()}"
-                if len(summaries) > 1 else category_label
+                f"{category_name} / {tool.title()}"
+                if len(summaries) > 1 else category_name
             )
             category_data = summary.loc[
                 summary["category"].eq(category)
@@ -418,10 +421,10 @@ def plot_metric_heatmap(
     labels = labels.mask(non_compilable, "X")
     heatmap_values = matrix.mask(non_compilable, 0).fillna(0)
     mask = matrix.isna() & ~non_compilable
-    category_title = f" — {category.replace('_', ' ').title()}" if category else ""
+    category_title = f" — {category_label(category)}" if category else ""
     if isinstance(matrix.index, pd.MultiIndex):
         yticklabels = [
-            f"{category_name.replace('_', ' ').title()} / {problem}"
+            f"{category_label(category_name)} / {problem}"
             for category_name, problem in matrix.index
         ]
     else:
@@ -476,10 +479,19 @@ def error_count_matrices(
         outcomes["category"].eq(category)
         & (outcomes["run"].le(3) if average_runs else outcomes["run"].eq(1))
     ].copy()
+    compilable = (
+        selected["compilation_status"].eq("success")
+        & selected["compilation_errors"].eq(0).fillna(False)
+    )
+    non_compilable = (
+        selected["compilation_status"].eq("failed")
+        | selected["compilation_errors"].gt(0).fillna(False)
+    )
     selected["findings"] = pd.to_numeric(
         selected[f"{tool}_issues"], errors="coerce",
-    ).where(selected[f"{tool}_status"].eq("success"))
-    selected["analyzed"] = selected[f"{tool}_status"].eq("success")
+    ).where(selected[f"{tool}_status"].eq("success") & compilable)
+    selected["analyzed"] = selected[f"{tool}_status"].eq("success") & compilable
+    selected["non_compilable"] = non_compilable
 
     def summarize_findings(values: pd.Series) -> float:
         return (
@@ -493,6 +505,8 @@ def error_count_matrices(
     ).agg(
         findings=("findings", summarize_findings),
         analyzed_runs=("analyzed", "sum"),
+        observed_runs=("problem", "size"),
+        non_compilable_runs=("non_compilable", "sum"),
     )
     expected_runs = 3 if average_runs else 1
     models = ordered_model_index(
@@ -505,6 +519,14 @@ def error_count_matrices(
     counts = grouped["findings"].unstack("problem").reindex(
         index=models, columns=problems,
     ).astype("float64")
+    observed = grouped["observed_runs"].unstack("problem").reindex(
+        index=models, columns=problems, fill_value=0,
+    ).fillna(0)
+    non_compilable = grouped["non_compilable_runs"].unstack("problem").reindex(
+        index=models, columns=problems, fill_value=0,
+    ).fillna(0)
+    only_non_compilable = observed.gt(0) & non_compilable.eq(observed)
+    counts = counts.mask(only_non_compilable, 0)
     analyzed = grouped["analyzed_runs"].unstack("problem").reindex(
         index=models, columns=problems, fill_value=0,
     ).fillna(0)
@@ -520,20 +542,17 @@ def plot_error_count_heatmap(
     average_runs: bool,
 ) -> Figure:
     """Plot mean findings by client/model and problem."""
-    category_title = category.replace("_", " ").title() or "Uncategorised"
+    category_title = category_label(category)
     scope_title = "average across runs 1-3" if average_runs else "run 1"
-    labels = pd.DataFrame("", index=matrix.index, columns=matrix.columns)
-    for row in matrix.index:
-        for column in matrix.columns:
-            value = matrix.loc[row, column]
-            if pd.isna(value):
-                labels.loc[row, column] = "N/A"
-            else:
-                labels.loc[row, column] = (
-                    f"{_format_metric(value)}"
-                    f"{'*' if partial.loc[row, column] else ''}"
-                )
-    maximum = matrix.max().max()
+    display_matrix = matrix.fillna(0)
+    labels = pd.DataFrame("", index=display_matrix.index, columns=display_matrix.columns)
+    for row in display_matrix.index:
+        for column in display_matrix.columns:
+            labels.loc[row, column] = (
+                f"{_format_metric(display_matrix.loc[row, column])}"
+                f"{'*' if partial.loc[row, column] else ''}"
+            )
+    maximum = display_matrix.max().max()
     if pd.isna(maximum) or maximum < 1:
         maximum = 1
     with sns.axes_style("white"), sns.plotting_context("paper", font_scale=1.1):
@@ -552,9 +571,9 @@ def plot_error_count_heatmap(
             axes.set_axis_off()
         else:
             sns.heatmap(
-                matrix, annot=labels, fmt="", cmap="Blues",
+                display_matrix, annot=labels, fmt="", cmap="Blues",
                 norm=PowerNorm(gamma=0.5, vmin=0, vmax=maximum),
-                mask=matrix.isna(), linewidths=0.35, linecolor="white",
+                linewidths=0.35, linecolor="white",
                 cbar_kws={
                     "label": (
                         "Average findings per analyzed run"
@@ -570,13 +589,6 @@ def plot_error_count_heatmap(
                 ],
                 ax=axes,
             )
-            for row_index, values in enumerate(matrix.to_numpy()):
-                for column_index, value in enumerate(values):
-                    if pd.isna(value):
-                        axes.text(
-                            column_index + 0.5, row_index + 0.5, "N/A",
-                            ha="center", va="center", fontsize=7,
-                        )
             axes.tick_params(axis="x", rotation=45, labelsize=7)
             axes.tick_params(axis="y", rotation=0, labelsize=8, length=0)
         axes.set(
@@ -695,14 +707,14 @@ def plot_metric_bar_panels(
         raise ValueError("panel must be 'problem' or 'category'")
     if isinstance(matrix.index, pd.MultiIndex):
         labels = [
-            f"{category.replace('_', ' ').title()} / {problem}"
+            f"{category_label(category)} / {problem}"
             for category, problem in matrix.index
         ]
     else:
         labels = [
             (
                 "Uncategorised" if value == ""
-                else str(value).replace("_", " ").title()
+                else category_label(str(value))
             )
             for value in matrix.index
         ]
@@ -745,6 +757,127 @@ def plot_metric_bar_panels(
             f"({panel} panels)",
         )
     return figure
+
+
+def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
+        if metric not in (
+            "sokrates_lines_of_code",
+            "sokrates_unit_size_mean_loc",
+            "sokrates_conditional_complexity_mean",
+        ):
+            raise ValueError(f"Unsupported Sokrates distribution metric: {metric}")
+        if (
+            metric not in outcomes
+            or "sokrates_status" not in outcomes
+            or "compilation_status" not in outcomes
+            or "compilation_errors" not in outcomes
+        ):
+            raise ValueError(f"Missing Sokrates or compilation results for {metric}")
+
+        compilable = (
+            outcomes["compilation_status"].eq("success")
+            & outcomes["compilation_errors"].eq(0).fillna(False)
+        )
+        selected = outcomes.loc[
+            outcomes["run"].le(3)
+            & outcomes["sokrates_status"].eq("success")
+            & compilable
+        ].copy()
+        selected[metric] = pd.to_numeric(selected[metric], errors="coerce")
+        selected = selected.loc[selected[metric].notna()]
+        summary = selected.groupby(
+            ["category", *MODEL_COLUMNS], sort=False,
+        )[metric].agg(
+            n="size",
+            q1=lambda values: values.quantile(0.25),
+            median="median",
+            q3=lambda values: values.quantile(0.75),
+        )
+
+        models = list(ordered_model_index(pd.MultiIndex.from_frame(
+            outcomes[MODEL_COLUMNS].drop_duplicates(),
+        )))
+        client_order = {
+            "anthropic": 0,
+            "openai": 1,
+            "copilot-tools": 2,
+            "harness": 2,
+            "lm-studio": 3,
+        }
+        models.sort(key=lambda item: (
+            item[0] == "lm-studio",
+            item[1],
+            client_order.get(item[0], 4),
+            item[0],
+        ))
+        categories = [
+            category for category in CATEGORY_ORDER
+            if outcomes["category"].eq(category).any()
+        ]
+        categories.extend(sorted(set(outcomes["category"]) - set(categories)))
+        colors = {
+            "api": "#4C72B0",
+            "harness": "#DD8452",
+            "local": "#777777",
+        }
+        figure = Figure(
+            figsize=(8, max(6.5, 2.55 * len(categories) + 1.6)),
+            layout="constrained",
+        )
+        axes = figure.subplots(len(categories), 1, squeeze=False, sharex=True).ravel()
+        positions = list(range(len(models)))
+        for axis, category in zip(axes, categories, strict=True):
+            labels = []
+            for position, (client, model) in zip(positions, models, strict=True):
+                key = (category, client, model)
+                row = summary.loc[key] if key in summary.index else None
+                count = int(row["n"]) if row is not None else 0
+                labels.append(f"{heatmap_model_label(client, model)} (n={count})")
+                if row is None:
+                    continue
+                group = (
+                    "local" if client == "lm-studio"
+                    else "harness" if client in ("copilot-tools", "harness")
+                    else "api"
+                )
+                axis.errorbar(
+                    row["median"],
+                    position,
+                    xerr=[[
+                        row["median"] - row["q1"],
+                    ], [
+                        row["q3"] - row["median"],
+                    ]],
+                    fmt="o",
+                    color=colors[group],
+                    markersize=3.5,
+                    capsize=2,
+                    linewidth=1,
+                )
+            axis.set(
+                title=category_label(category),
+                yticks=positions,
+                yticklabels=labels,
+            )
+            axis.tick_params(axis="y", labelsize=7)
+            axis.tick_params(axis="x", labelbottom=True, labelsize=8)
+            axis.set_ylim(len(models) - 0.5, -0.5)
+            axis.grid(axis="x", alpha=0.25)
+            axis.set_axisbelow(True)
+        axes[0].set_ylabel("Client / model")
+        axes[-1].set_xlabel(_metric_title("sokrates", metric))
+        figure.legend(
+            handles=[
+                Line2D([], [], color=colors["api"], marker="o", label="API"),
+                Line2D([], [], color=colors["harness"], marker="o", label="Harness"),
+                Line2D([], [], color=colors["local"], marker="o", label="Local"),
+            ],
+            loc="upper left",
+            bbox_to_anchor=(0.01, 1),
+            ncol=3,
+            frameon=False,
+        )
+        return figure
 
 
 def _save_figure(figure: Figure, output_dir: Path, name: str) -> None:
@@ -924,7 +1057,7 @@ def run(errors_file: Path) -> Path:
                         )
                         for category_name in categories:
                             label = (
-                                category_name.replace("_", " ").title()
+                                category_label(category_name)
                                 if category_name else "Uncategorised"
                             )
                             summary_column = (label, category_title)
@@ -981,6 +1114,22 @@ def run(errors_file: Path) -> Path:
                 f"{tool}_errors_heatmap_counts_avg_runs_1_3_"
                 f"{category_slug}",
             )
+    if "sokrates_status" in outcomes:
+        for metric, slug in (
+            ("sokrates_lines_of_code", "lines_of_code"),
+            ("sokrates_unit_size_mean_loc", "mean_unit_size"),
+            (
+                "sokrates_conditional_complexity_mean",
+                "mean_conditional_complexity",
+            ),
+        ):
+            if metric not in outcomes:
+                continue
+            _save_figure(
+                plot_sokrates_distribution(outcomes, metric),
+                output_dir,
+                f"sokrates_quality_distributions_{slug}_avg_runs_1_3",
+            )
     _remove_obsolete_aggregate_figures(output_dir)
     return output_dir
 
@@ -998,7 +1147,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         "Wrote passing-rate, error-count, and category-error-rate CSVs plus "
-        f"table, metric, and bar-chart PNGs and PDFs in {output}",
+        f"table, metric, bar-chart, and distribution PNGs and PDFs in {output}",
     )
     return 0
 

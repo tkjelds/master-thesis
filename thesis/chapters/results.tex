@@ -40,6 +40,7 @@ Gemma passed 13/48 problems (27.08\%), and Qwen had the highest local rate, pass
 We also observe that pass@$3$ exceeds pass@$1$ for every client--model pair, indicating that some problems take multiple attempts to succeed with a error-free implementation.
 
 Table~\ref{tab:overview-runtime} summarizes the mean and median runtime for the full analysis pipeline and each analysis step.
+The analysis was run on a M5 MacBook Pro with 16GB of unified memory. 
 A timed analysis run is the time it takes to build a fresh CodeQL database, run CodeQL queries, Infer, and Sokrates sequentially, recording the elapsed time for each step and for one client--model--run--category combination.
 A total of 108 runs were timed.
 The CodeQL row combines database creation and query analysis.
@@ -51,11 +52,8 @@ Across all 108 runs, total analysis time was 9,215.00 seconds (153.58 minutes), 
 Infer had the longest mean runtime at 46.85 seconds per combination (median 56.58), followed by CodeQL database creation and analysis at 24.67 seconds (median 25.60) and Sokrates at 13.81 seconds (median 15.15).
 The timings include partial and failed attempts, and faster results may reflect compilation or analysis failures rather than faster execution.
 
-\clearpage
 \section{Concurrency}
-This section presents the reported concurrency findings from CodeQL and Infer.
-Starting with an overview of the error counts from both analysis tools.
-Then giving each tool a separate section to present its findings, presenting the findings on a category basis to better.
+This section begins with an overview of the findings from both analysis tools, then presents each tool's findings separately by problem category to facilitate comparison across categories.
 
 To get an overview of the findings from the concurrency tools, we refer to Table~\ref{tab:concurrency-findings} which summarizes reported findings for each client--model pair, summed across runs 1--3 and all problem categories.
 It groups CodeQL findings into escaping, not-thread-safe, and safe-publication categories, and Infer findings into read/write races and unprotected writes.
@@ -72,197 +70,180 @@ As such, their error count should not be interpreted as evidence that these mode
 
 
 \subsection{CodeQL}
-This subsection presents the concurrency-related findings reported by CodeQL.
-It begins with the proportion of generated files that either did not compile or had at least one reported CodeQL finding, grouped by client--model pair and problem category.
-Then presents the findings one problem category basis, reviewing whether some problems presented more errors than others and the overall error-type ratio.
-
-The denominator includes generated files only, so planned attempts with no generated file are excluded.
-A file that satisfies both conditions is counted once, and a failed CodeQL analysis alone is not counted as a reported finding.
+Figure~\ref{fig:codeql-finding-rates-bars} shows the share of compiled programs with completed CodeQL analyses that had at least one reported finding, by client--model pair and task category.
 
 \input{figures/codeql_finding_rates_bars}
-\FloatBarrier
 
-Figure~\ref{fig:codeql-failure-rates-bars} compares these proportions across the ten client--model pairs and three problem categories.
-The following subsections present each problem category in turn.
-Their tables break down findings by query category for compilable programs with completed CodeQL analyses, while the heatmaps show average findings per analyzed run for individual problems across runs 1--3.
-Missing or failed analyses are not treated as finding-free.
+Across all client--model pairs and task categories, 696 of 1,214 compiled programs with completed CodeQL analyses (57.3\%) had at least one reported finding.
+The novel problem category had the highest likelihood of reporting a CodeQL finding, as it was designed to be the most difficult category.
+The rates also show that local models were more successful at generating compilable files for data-structure problems than for the other categories.
+Among the frontier models, GPT-6 Luna through the harness had the lowest finding rate on advanced data structures at 24.1\%, while Claude Haiku 5.5 had the highest rate on novel problems at 84.6\%.
 
-\Needspace{0.5\textheight}
-\subsubsection{Datastructure}
+Comparing the four models available through both API clients and the harness, Figure~\ref{fig:codeql-finding-rates-bars} shows no consistent difference across categories.
+Summed across these models and runs, the API clients had at least one finding in 90 of 211 analyzed files for Data Structures and 187 of 240 for Novel Problems, compared with 94 of 202 and 162 of 215, respectively, through the harness.
+The clearest difference was for Advanced Data Structures, where 54 of 116 analyzed API files had a finding, compared with 39 of 115 harness files.
 
-Table~\ref{tab:codeql-datastructure} breaks down the summed findings by query category for the data-structure problems.
+Tables~\ref{tab:codeql-datastructure}--\ref{tab:codeql-novel_problem} report findings by query category and client--model pair for the three problem categories.
+They include total findings and mean findings per compiled program, based on completed CodeQL analyses.
+
 \input{tables/codeql_datastructure}
-\FloatBarrier
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_datastructures.png}
-    \caption{Average total CodeQL findings per analyzed run for each data-structure problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
-    \label{fig:codeql-problem-heatmap-datastructures}
-\end{figure}
-\FloatBarrier
-
-Figure~\ref{fig:codeql-problem-heatmap-datastructures} shows findings for \texttt{array\_queue}, \texttt{linked\_queue}, and \texttt{queue} in all ten client--model pairs across runs 1--3.
-Findings also appeared in nine of the ten pairs for \texttt{delay\_queue}, \texttt{deque}, \texttt{linked\_deque}, and \texttt{skip\_list\_map}.
-
-\Needspace{0.5\textheight}
-\subsubsection{Advanced Datastructure}
-
-Table~\ref{tab:codeql-advanced_datastructure} breaks down the summed findings by query category for the advanced data-structure problems.
 \input{tables/codeql_advanced_datastructure}
-\FloatBarrier
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.png}
-    \caption{Average total CodeQL findings per analyzed run for each advanced data-structure problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
-    \label{fig:codeql-problem-heatmap-advanced-datastructures}
-\end{figure}
-\FloatBarrier
-
-Figure~\ref{fig:codeql-problem-heatmap-advanced-datastructures} shows findings for \texttt{HashedArrayList} and \texttt{IntervalHeap} in all ten client--model pairs, for \texttt{HashedLinkedList} in nine pairs, and for \texttt{b\_tree} and \texttt{binary\_search\_tree} in eight pairs.
-
-\Needspace{0.5\textheight}
-\subsubsection{Novel Problem}
-
-Table~\ref{tab:codeql-novel_problem} breaks down the summed findings by query category for the novel problems.
 \input{tables/codeql_novel_problem}
 \FloatBarrier
 
-\begin{figure}[p]
+The mean number of reported CodeQL findings per completed analysis was 1.86 (931/500) for Data Structures, 8.28 (1,962/237) for Advanced Data Structures, and 4.75 (2,265/477) for Novel Problems.
+The higher mean for Advanced Data Structures may suggest that these problems posed greater challenges to the models.
+Not-thread-safe findings were the largest query category in all three groups: 700/931 for Data Structures, 1,850/1,962 for Advanced Data Structures, and 1,536/2,265 for Novel Problems.
+Safe-publication findings accounted for 32\% of Novel Problems findings, while escaping findings were rare and absent from this category.
+For the four models evaluated through both clients, API means were higher for Data Structures (444/211 = 2.10 findings per analysis vs. 367/202 = 1.82 through the harness) and Advanced Data Structures (1,144/116 = 9.86 vs. 774/115 = 6.73), while the harness mean was slightly higher for Novel Problems (1,047/215 = 4.87 vs. 1,130/240 = 4.71 through the API).
+The model-level results for Advanced Data Structures also varied: the API mean was higher for three of the four matched models, while GPT-6 Luna had a higher harness mean (199/29 = 6.86 vs. 103/29 = 3.55 through the API).
+These differences do not indicate a consistent client advantage.
+The local models had lower coverage for Advanced Data Structures, with only two completed analyses for Gemma 4 E4B and four for Qwen2.5-Coder 7B Instruct (MLX), compared with 42 and 45, respectively, for Data Structures.
+
+The following heatmaps show the average number of CodeQL findings per analyzed run for each problem and client--model pair.
+
+\begin{figure}[!htbp]
     \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_datastructures.png}
+    \par\vspace{2pt}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.png}
+    \par\vspace{2pt}
     \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/codeql/codeql_errors_heatmap_counts_avg_runs_1_3_novel_problems.png}
-    \caption{Average total CodeQL findings per analyzed run for each novel problem and client--model pair, across runs 1--3. An asterisk marks incomplete analysis coverage.}
-    \label{fig:codeql-problem-heatmap-novel-problems}
+    \caption{Average CodeQL findings per run by problem and client--model pair.
+    An asterisk marks fewer than three completed analyses; panels show Data Structures, Advanced Data Structures, and Novel Problems, respectively.}
+    \label{fig:codeql-problem-heatmaps}
 \end{figure}
 \FloatBarrier
 
-Figure~\ref{fig:codeql-problem-heatmap-novel-problems} shows findings in all ten client--model pairs for ten novel problems: \texttt{BitmaskedTimelineStage}, \texttt{ChatSessionStream}, \texttt{HarmonicBufferedStream}, \texttt{HierarchicalScheduler}, \texttt{PersistedScheduleContext}, \texttt{RPGCharacter}, \texttt{ThermostaticBuildOrchestrator}, \texttt{ThermostaticCircuitStream}, \texttt{UserSpaceProvisioner}, and \texttt{Warehouse}.
-Findings also appeared in nine pairs for \texttt{AdaptiveTrustVault}, \texttt{LexicalGraphProvider}, \texttt{ResolvingVendingMachine}, and \texttt{TaggedCapacityBuffer}.
+The heatmaps show that reported findings varied by problem and client--model pair.
+In Data Structures, \texttt{stack} had the fewest findings, with 15 across 30 completed analyses (0.50 per analyzed run), and findings appeared in five of ten client--model pairs.
+By contrast, findings appeared in all ten pairs for \texttt{array\_queue}, \texttt{linked\_queue}, and \texttt{queue}.
+All three highest cell means belonged to \texttt{list}; the highest was 23 for Harness GPT-6.1 Terra.
+
+In Advanced Data Structures, \texttt{HashedArrayList} was a high-count outlier.
+Across the seven pairs with complete coverage, its mean ranged from 23.67 to 69.33 findings per analyzed run and averaged 46.0 across those pairs.
+This pattern may indicate that \texttt{HashedArrayList} posed a greater challenge, although the findings alone cannot establish that.
+For \texttt{MysteriousHashMap}, \texttt{TreeSet}, and \texttt{TreeDictionary}, the available analyses reported no findings across the eight frontier-model pairs.
+
+In Novel Problems, findings appeared in all ten pairs for ten problems and in nine pairs for four others.
+\texttt{HierarchicalScheduler} had the highest averages among the fully covered pairs: its mean was 21.1 findings per analyzed run across six pairs, with five pair-level means from 16.0 to 32.33 and one of 0.67 for Anthropic Haiku.
+This pattern shows that reported findings were concentrated in particular problems, but the heatmaps do not establish why.
+\texttt{TemporalForexCache} had no findings in five of nine pairs with completed analyses.
+Coverage was incomplete, particularly for local models and the harness Claude pairs, so their cell values should be read alongside the coverage markers.
 
 \subsection{Infer}
+Figure~\ref{fig:infer-finding-rates} shows the share of compiled programs with completed Infer analyses that had at least one reported finding, by client--model pair and problem category.
 
-The tables report Infer finding counts summed over runs 1--3.
-They also report the mean number of findings per completed analysis.
-The number of completed analyses, $N$, is the denominator for this mean.
-Failed or missing analyses are not treated as finding-free.
-
-The bar charts below show reported findings by Infer error type for run 1 and the average across runs 1--3.
-Missing or failed analyses are not treated as finding-free.
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/bar_charts/infer/infer_errors_bars_by_error_type_run_1.pdf}
-    \par\vspace{0.4em}
-    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/bar_charts/infer/infer_errors_bars_by_error_type_avg_runs_1_3.pdf}
-    \caption{Infer findings by error type and client--model pair.
-    The left chart shows run 1 counts, and the right chart shows average findings per analyzed run across runs 1--3.
-    An asterisk marks incomplete analysis coverage.}
-    \label{fig:infer-error-type-bars}
-\end{figure}
+\input{figures/infer_finding_rates}
 \FloatBarrier
 
-\Needspace{0.5\textheight}
-\subsubsection{Datastructure}
-
-\begin{figure}[p]
-    \centering
-    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_datastructures.pdf}
-    % \par\vspace{0.4em}
-    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_datastructures.pdf}
-    \caption{Infer findings for datastructure problems by client--model pair (rows) and problem (columns).
-    The heatmap shows the average findings per analyzed run across runs 1--3.
-    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
-    \label{fig:infer-counts-datastructures}
-\end{figure}
-\FloatBarrier
+Unlike CodeQL, Infer had its highest share of programs with at least one reported finding in Advanced Data Structures.
+This category had the highest share in five of the ten client--model pairs.
+Data Structures had the second-highest share overall, while Novel Problems had the lowest share.
+The difference between API and harness clients was more pronounced for Infer than for CodeQL.
+Among the four models available through both client types, the harness had a lower share of programs with reported findings in most category comparisons, although not in all.
+Overall, the Infer figure shows lower shares of programs with reported findings than CodeQL, but this could be explained by different types of findings reported by CodeQL, such as unsafe publication.
+The local-model bars for Advanced Data Structures are based on only two completed analyses for Gemma and four for Qwen, so these shares should be interpreted cautiously.
 
 \input{tables/infer_datastructure}
-\FloatBarrier
-
-\Needspace{0.5\textheight}
-\subsubsection{Advanced Datastructure}
-
-\begin{figure}[p]
-    \centering
-    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_advanced_datastructures.pdf}
-    % \par\vspace{0.4em}
-    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.pdf}
-    \caption{Infer findings for advanced datastructure problems by client--model pair (rows) and problem (columns).
-    The heatmap shows the average findings per analyzed run across runs 1--3.
-    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
-    \label{fig:infer-counts-advanced-datastructures}
-\end{figure}
-\FloatBarrier
-
 \input{tables/infer_advanced_datastructure}
-\FloatBarrier
-
-\Needspace{0.5\textheight}
-\subsubsection{Novel Problem}
-
-\begin{figure}[p]
-    \centering
-    % \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_run_1_novel_problems.pdf}
-    % \par\vspace{0.4em}
-    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_novel_problems.pdf}
-    \caption{Infer findings for novel problems by client--model pair (rows) and problem (columns).
-    The heatmap shows the average findings per analyzed run across runs 1--3.
-    An asterisk marks incomplete coverage, and N/A indicates that no run was analyzed successfully.}
-    \label{fig:infer-counts-novel-problems}
-\end{figure}
-\FloatBarrier
-
 \input{tables/infer_novel_problem}
 \FloatBarrier
 
+Read/write races accounted for roughly 63\% of Infer findings in Data Structures, 68\% in Advanced Data Structures, and 59\% in Novel Problems, with unprotected writes making up the rest.
+Advanced Data Structures contributed 52\% of Infer findings, compared with 26\% from Data Structures and 22\% from Novel Problems, following the same ranking as the share of program with reported errors.
+CodeQL's distribution differed: Novel Problems contributed the largest share of its findings (44\%), followed by Advanced Data Structures (38\%).
+Despite this difference in total shares, Advanced Data Structures had the highest mean findings per analyzed program for both tools.
+We also observe that the mean findings range from 0.16 to 7.71 across all problem categories, from Harness-Claude-Sonnet-5.5 and API-Claude-Haiku-5.5, respectively, showing a wide range of mean findings. 
+Across runs 1--3, GPT-6.1-Terra had the highest aggregate Infer rate among the four models available through both client types, with 2.51 reported findings per analyzed program across its six client--category combinations.
+In the mean across runs 1--3, Advanced Data Structures had the highest Infer findings-per-analyzed-program rate in nine of the ten client--model pairs.
+Local Gemma was the exception, with rates of 0.00 for Advanced Data Structures (two analyzed programs), 0.67 for Data Structures, and 0.20 for Novel Problems.
+For the four models available through both API and harness clients, the mean Infer findings per analyzed program was lower for the harness in eight of the twelve matched model--category comparisons and higher in the other four.
+CodeQL's next-highest category was Novel Problems, whereas Infer's was Data Structures.
+
+The heatmaps show average reported findings per analyzed run across runs 1--3 for each problem and client--model pair.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_datastructures.pdf}
+    \par\vspace{2pt}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.pdf}
+    \par\vspace{2pt}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_novel_problems.pdf}
+    \caption{Average Infer findings per run by problem and client--model pair.
+    An asterisk marks fewer than three completed analyses.}
+    \label{fig:infer-problem-heatmaps}
+\end{figure}
+\FloatBarrier
+
+In Data Structures, the Infer heatmap is sparser than the CodeQL heatmap.
+Infer reports no findings for \texttt{queue} in any displayed pair, whereas CodeQL reports findings for this problem across all pairs.
+Both tools show a hotspot for \texttt{list} with Harness GPT-6.1-Terra, which has the highest value in each heatmap: 14.33 Infer findings and 23 CodeQL findings per analyzed run.
+
+In Advanced Data Structures, \texttt{HashedArrayList} stands out in both heatmaps.
+For Anthropic Claude Haiku, the heatmaps show 25.33 Infer findings and 69.33 CodeQL findings per analyzed run for this problem.
+The heatmaps show no findings for \texttt{MysteriousHashMap}, \texttt{TreeDictionary}, and \texttt{TreeSet} in any displayed cell.
+
+In Novel Problems, \texttt{HierarchicalScheduler} appears as a hotspot for both tools.
+For OpenAI GPT-6-Luna, the heatmaps show 8.33 Infer findings and 29.67 CodeQL findings per analyzed run for this problem.
+Infer shows no findings for \texttt{GomokuVersionState} or \texttt{LexicalGraphProvider}, while CodeQL shows findings for both.
+
+Asterisks mark cells with fewer than three completed analyses, so these values, including zeros, should be interpreted cautiously.
 
 \section{Code Quality}
+Sokrates metrics displayed in the following figures are LoC, Unit size and conditional complexity, respectively.
+The figures compare the median and interquartile range of each metrics across problem categories and client--model pairs.
+Only files that sucesfully compiled are included in the Sokrates analysis across the 3 runs.
+For the graphs, the dot marks the median, and the whiskers are the interquartile range.
+API and harness models are adjacent, while local models appear last.
 
-The Sokrates measurements describe the size and structure of generated programs, not quality scores.
-The tables report run 1 and the mean across runs 1--3 separately.
-For the runs 1--3 summary, successful measurements are first averaged for each program, then averaged across measurable programs.
-The sample size, $n$, is the number of programs with usable measurements.
+Appendix~\ref{app:sokrates-statistics} lists the mean, median, min and max for each model.
 
-\Needspace{0.5\textheight}
-\subsection{Datastructure}
-\input{tables/sokrates_datastructure_run1}
-\input{tables/sokrates_datastructure_avg_runs_1_3}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_lines_of_code_avg_runs_1_3.pdf}
+    \caption{Median and interquartile range of lines of code per program, by problem category and client--model pair.}
+    \label{fig:sokrates-lines-of-code}
+\end{figure}
 \FloatBarrier
 
-\Needspace{0.5\textheight}
-\subsection{Advanced Datastructure}
-\input{tables/sokrates_advanced_datastructure_run1}
-\input{tables/sokrates_advanced_datastructure_avg_runs_1_3}
+In Data Structures, appendix mean LOC is higher for API than Harness in all four matched model pairs, while both local models have lower means than the hosted models.
+In Advanced Data Structures, mean LOC is higher than in Data Structures for every client--model row, and OpenAI API GPT-6 Luna has the largest appendix mean.
+The compiled-only plot includes only two Gemma and four Qwen programs in this category.
+In Novel Problems, appendix means again place API above Harness for all matched models, but the compiled-only medians reverse the Claude Haiku ordering.
+Across categories, appendix means and plotted medians both descend from Advanced Data Structures to Novel Problems to Data Structures for every client--model row.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_unit_size_avg_runs_1_3.pdf}
+    \caption{Median and interquartile range of mean unit size (LOC per unit), by problem category and client--model pair.}
+    \label{fig:sokrates-mean-unit-size}
+\end{figure}
 \FloatBarrier
 
-\Needspace{0.5\textheight}
-\subsection{Novel Problem}
-\input{tables/sokrates_novel_problem_run1}
-\input{tables/sokrates_novel_problem_avg_runs_1_3}
+In Data Structures, Harness Claude Sonnet's appendix mean unit size is well above its median, while its compiled-only median is close to those of the other hosted models.
+In Advanced Data Structures, OpenAI API GPT-6 Luna has the largest appendix mean unit size.
+The compiled-only local-model distributions in this category include only two Gemma and four Qwen programs.
+In Novel Problems, Harness Claude Sonnet has a high appendix mean and a much larger maximum, while Local Gemma and OpenAI API GPT-6.1 Terra have similar plotted medians.
+Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the largest mean varies by client--model row.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3.pdf}
+    \caption{Median and interquartile range of mean conditional complexity per program, by problem category and client--model pair.}
+    \label{fig:sokrates-mean-conditional-complexity}
+\end{figure}
 \FloatBarrier
 
-\subsection{Association with Reported Concurrency Findings}
-The preceding subsections report structural measurements separately from concurrency findings.
-This subsection examines whether program size and complexity are associated with the occurrence of reported findings.
-For each completed CodeQL or Infer analysis, an outcome is positive if at least one finding was reported.
-Failed or missing analyses are excluded rather than treated as finding-free, and the two analyzers are assessed separately.
+In Data Structures, Harness Claude Sonnet has the largest appendix mean conditional complexity, while Local Qwen has the smallest.
+The Harness Claude Sonnet mean is also notably above its median.
+In Advanced Data Structures, Harness Claude Sonnet and OpenAI API GPT-6 Luna have the highest appendix means.
+The compiled-only local-model distributions in this category include only two Gemma and four Qwen programs.
+In Novel Problems, Harness Claude Sonnet and Local Gemma have among the largest appendix means and plotted medians, while appendix maxima exceed medians substantially for several rows.
+Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the highest mean varies between Novel Problems and Advanced Data Structures across client--model rows.
 
-For run 1, the association is measured between each Sokrates metric and the binary finding outcome for each completed program run with a usable metric.
-For runs 1--3, metrics are averaged within each client--model--problem profile, and the outcome is the fraction of paired successful runs in that profile with at least one finding.
-Table~\ref{tab:quality-concurrency-association} reports the observed finding proportions and Spearman rank correlations for lines of code, mean unit size, and mean conditional complexity.
 
-\input{tables/quality_concurrency_association}
-\FloatBarrier
 
-The associations vary by analyzer and task category rather than showing one consistent relationship.
-For CodeQL, mean conditional complexity is negatively associated with finding occurrence in data structures in both periods ($\rho=-0.27$ for run 1 and $\rho=-0.30$ for runs 1--3), while the association is near zero for advanced data structures and weaker for novel problems.
-For Infer, the strongest associations are between mean unit size and finding occurrence in advanced data structures ($\rho=+0.50$ for run 1 and $\rho=+0.56$ for runs 1--3); these patterns are weak in the other categories.
-The results do not support a general claim that larger or more complex generated programs are more or less likely to contain reported concurrency findings.
-These are descriptive associations, not causal estimates, and they are not adjusted for differences between models or repeated problem prompts.
 
-\section{Summary}
-Across the benchmark, compilation and pipeline pass rates vary by client, model, and task category.
-CodeQL and Infer report different types of concurrency findings, and their counts cover completed analyses rather than all generated attempts.
-The Sokrates results describe structural properties of the generated programs, while the association analysis shows no consistent relationship between those measures and the occurrence of reported findings across tools and categories.
-The evidence is descriptive and does not establish that code size or complexity causes concurrency errors.
+
+

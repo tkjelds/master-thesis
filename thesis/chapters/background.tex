@@ -27,7 +27,13 @@ After pretraining, many language models undergo post-training to make their resp
 This can include supervised fine-tuning on examples of prompts and desired responses, as well as preference-based methods such as reinforcement learning from human feedback.
 These methods shape how a model responds, but they do not guarantee that its answers are correct or that generated code is safe.
 The specific methods vary between models, and are not always publicly disclosed.
-{insert diagram/figure: Illustrative post-training stages, showing supervised fine-tuning and preference-based optimization, with a note that methods vary by model here}
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.65\textwidth]{figures/rlhf_diagram.png}
+	\caption{A simplified reinforcement learning from human feedback (RLHF)}
+	\label{fig:rlhf-workflow}
+	{\footnotesize Source: PopoDameron, \emph{RLHF diagram}~\cite{popodameron2024rlhfdiagram}. }
+\end{figure}
 
 Conversations with language models are often represented as sequences of messages, each marked with a role that identifies its source.
 A system message typically contains instructions supplied by the application, while a user message contains the user's request and any context they provide.
@@ -45,9 +51,12 @@ This process repeats until a stopping condition is met, such as generating an en
 The prompt, available context, and decoding settings can affect the generated tokens.
 {insert diagram/figure: Decoder-only LLM inference flow from tokenization and embeddings through Transformer layers to next-token selection and the generation loop here}
 
-A harness uses these
+An LLM harness uses these different message roles to perform tool calls. 
+The LLM can therefore generate specific token that can activate tool calls on the caller machine.
+When a tool call then returns an output, I.e the contents of a file or a grep command through the terminal, the harness then appends the content and uses that as a part of inference when generating the next token. 
+As a user you can restrict which tools the harness should be able to call.  
 
-The most of the models evaluated in this thesis are reasoning models, which are designed to use additional computation during inference before returning a final response.
+Most of the models evaluated in this thesis are reasoning models, which are designed to use additional computation during inference before returning a final response.
 Depending on the model, this may involve generating intermediate tokens, often called reasoning tokens, before generating the final answer.
 These reasoning tokens are not always exposed in the user-facing response, and their format and visibility vary by model and interface.
 Typically, When interacting with models the degree in which they spend additional computation on reasoning can be set by the user, typically set as low, medium, high, and is generally known as reasoning effort.
@@ -55,7 +64,7 @@ This additional processing has been shown to generally improve performance on be
 
 \section{Concurrency}
 Concurrency is the property of a program that allows several tasks to make progress during overlapping periods of time.
-It is commonly distinguished from parallelism, where multiple tasks are executed at the same simultaenously on separate processing units.
+It is commonly distinguished from parallelism, where multiple tasks are executed at the simultaenously on separate processing units.
 A concurrent program may run on a single core by interleaving its tasks, whereas a parallel program requires hardware that can execute them simultaneously.
 In practice, the two are often combined, as modern processors have multiple cores and concurrent programs are scheduled across them.
 
@@ -63,12 +72,13 @@ The main motivation for concurrency is to make better use of this hardware and t
 The unit of execution in most concurrent programs is the thread, which is an independent sequence of instructions that shares the memory of the process it belongs to.
 Because threads share memory, they can communicate cheaply, but they can also interfere with each other when they access the same data.
 The operating system or runtime decides when each thread runs, and a programmer can generally not assume anything about the order in which operations from different threads are interleaved.
+
 Within a single thread, operations follow program order, so if a thread performs the operations a1, a2, and a3, they appear to execute in exactly that order.
 Between threads, however, there is no such guarantee, and operations a1, b1, and c1 from three different threads may be interleaved in any order unless the program explicitly constrains it.
 To control this, programs use synchronization primitives, such as locks, which allow only one thread at a time to execute a protected section of code, as well as condition variables, semaphores, and atomic variables~\cite{goetz2006jcip}.
-Used correctly, these restrict the possible interleavings to those the programmer intended, but used incorrectly they can introduce errors that are hard to reproduce, since they depend on the timing of a particular execution.
+Used correctly, these restrict the possible interleavings, but used incorrectly they can introduce errors that are hard to reproduce, since they depend on the timing of a particular execution.
 Two further concerns are how an object is made visible to other threads, known as safe publication, and how the internal state of a class is kept private so that other threads cannot reach it without going through its synchronization~\cite{goetz2006jcip}.
-
+the programmer intended
 Concurrency implementation strategies can also differ in their granularity.
 Coarse-grained synchronization protects a large portion of a data structure or class with a single lock, which simplifies coordination but can prevent independent operations from executing concurrently, and when taken to extremes can make a program functionally sequential.
 Fine-grained synchronization uses separate locks for different parts of the shared state, allowing independent operations to proceed concurrently but making it more difficult to preserve consistency.
@@ -87,19 +97,19 @@ In the JMM, a happens-before relationship is a formal guarantee that memory writ
 Without a happens-before relation, there are no guarantees in how the JVM might reorder the instructions.
 There are many happens-before relations specified by the JMM, some of the most relevant are~\cite[sec.~16.1.3]{goetz2006jcip}:
 \begin{itemize}
-	\item Program order: each action in a thread happens-before every later action in that same thread.
-	\item Monitor lock: releasing a monitor happens-before every later acquisition of that same monitor, so everything the releasing thread did is visible to the next thread that acquires the lock.
-	\item Volatile variable: a write to a volatile field happens-before every later read of that same field.
-	\item Thread start and join: a call to \texttt{Thread.start} happens-before every action in the started thread, and every action in a thread happens-before another thread successfully returns from \texttt{Thread.join} on it.
-	\item Transitivity: if A happens-before B, and B happens-before C, then A happens-before C.
+    \item \textbf{Program order:} each action in a thread happens-before every later action in that same thread.
+	\item \textbf{Monitor lock:} releasing a monitor happens-before every later acquisition of that same monitor, so everything the releasing thread did is visible to the next thread that acquires the lock.
+	\item \textbf{Volatile variable:} a write to a volatile field happens-before every later read of that same field.
+	\item \textbf{Thread start and join:} a call to \texttt{Thread.start} happens-before every action in the started thread, and every action in a thread happens-before another thread successfully returns from \texttt{Thread.join} on it.
+	\item \textbf{Transitivity:} if A happens-before B, and B happens-before C, then A happens-before C.
 \end{itemize}
 
 The consequences of having no happens-before relation can be seen in the following example, where two threads each write one shared variable and then read the other:
 
-\begin{verbatim}
+\begin{lstlisting}[style=javacode]
 class Example {
-    private int x = 0;                  // not volatile
-    private int y = 0;                  // not volatile
+    private int x = 0;     // not volatile
+    private int y = 0;     // not volatile
     private int r1, r2;
 
     void thread1() {
@@ -112,7 +122,7 @@ class Example {
         r2 = x;
     }
 }
-\end{verbatim}
+\end{lstlisting}
 
 If \texttt{thread1} and \texttt{thread2} run concurrently, the final values of \texttt{r1} and \texttt{r2} depend on the interleaving.
 If \texttt{thread1} runs first, the result is $(r1, r2) = (0, 1)$, if \texttt{thread2} runs first it is $(1, 0)$, and if both writes happen before both reads it is $(1, 1)$.
@@ -152,7 +162,7 @@ There are many ways in which a class can accidentally allow such an execution, f
 \label{subsec:concurrency-errors}
 Ensuring that a class is thread-safe is a difficult task for developers.
 There is a large variety of concurrency bugs, as has been investigated by Lu  et al.~\cite{lu2008learning}.
-The concurrency errors that are investigated by static analysis tools are: Data races, inconsistent locking, Unsafe publication, Escaping state, deadlock and starvation. 
+The concurrency errors that are investigated by static analysis tools are: Data races, inconsistent locking, Unsafe publication and Escaping state. 
 What follows is a description of each error, with a code example where it aids understanding.
 
 \subsubsection{Data race}
@@ -165,7 +175,7 @@ Inconsistent locking occurs when a field is protected by a lock in some accesses
 Goetz states that every access to a shared mutable variable must be performed while holding the same lock~\cite[sec.~2.4]{goetz2006jcip}, and a single unsynchronized access is enough to break this guarantee.
 The following example shows a common way this error may manifest, a synchronized method gives the impression that a class is thread-safe, while an unsynchronized getter leaves a gap in the locking.
 
-\begin{verbatim}
+\begin{lstlisting}[style=javacode]
 class Counter {
     private int count = 0;
 
@@ -177,7 +187,7 @@ class Counter {
         return count;
     }
 }
-\end{verbatim}
+\end{lstlisting}
 
 Here \texttt{increment} is atomic with respect to other calls to \texttt{increment}, but \texttt{get} reads \texttt{count} without acquiring the monitor.
 There is therefore no happens-before relation between a write in \texttt{increment} and a read in \texttt{get}, and a reader may observe a stale value indefinitely.
@@ -188,7 +198,7 @@ As an example by storing a reference in a field that another thread can read~\ci
 Unsafe publication occurs when this is done without a happens-before relation between the thread that initializes the object and the thread that reads it.
 The reading thread may then see the reference to the object while still observing default or partially initialized values for its fields, as in the following example:
 
-\begin{verbatim}
+\begin{lstlisting}[style=javacode]
 class Holder {
     private Config config;      // not volatile, not final
 
@@ -200,7 +210,7 @@ class Holder {
         return config;
     }
 }
-\end{verbatim}
+\end{lstlisting}
 
 Since \texttt{config} is neither \texttt{volatile} nor \texttt{final}, and is not guarded by a lock, a thread calling \texttt{getConfig} may observe \texttt{null}, or a \texttt{Config} object whose fields still hold their default values, after another thread has called \texttt{init}.
 An object can be published safely by initializing it in a static initializer, storing its reference in a \texttt{volatile} field, an \texttt{AtomicReference}, or a \texttt{final} field or by storing it in a field guarded by a lock.
@@ -209,29 +219,6 @@ An object can be published safely by initializing it in a static initializer, st
 Escaping mutable state occurs when a thread-safe class exposes its internal mutable state, for example through a non-private field.
 Code outside the class can then read and write the state directly, circumventing any synchronization the class uses internally.
 The class can then no longer guarantee its invariants regardless of how carefully its own methods are written~\cite[sec.~3.2]{goetz2006jcip}.
-
-\subsubsection{Deadlock}
-A deadlock occurs when two or more threads each hold a lock and wait for a lock held by another thread in the group, so none of them can proceed.
-The most common cause is a lock-ordering deadlock, where threads acquire the same locks in different orders~\cite[sec.~10.1.1]{goetz2006jcip}, as in the following example:
-
-\begin{verbatim}
-class Transfer {
-    private final Object a = new Object();
-    private final Object b = new Object();
-
-    void left() {
-        synchronized (a) {
-            synchronized (b) { /* ... */ }
-        }
-    }
-
-    void right() {
-        synchronized (b) {
-            synchronized (a) { /* ... */ }
-        }
-    }
-}
-\end{verbatim}
 
 If one thread calls \texttt{left} and acquires \texttt{a} while another thread calls \texttt{right} and acquires \texttt{b}, each thread then waits forever for the lock held by the other.
 The usual remedy is to impose a global order in which all threads acquire locks.
@@ -260,16 +247,13 @@ It was developed at Facebook, now Meta, where it runs as part of the continuous 
 Infer is bundled as a single program, but it contains a collection of static analysis tools, that each target a specific class of bugs.
 Infer allows different static analysis tools to be enabled, partly, due to not every tool being able to analyze every language.
 Unlike the linters described above, these checkers can reason about bugs that involve multiple methods in different files.
-For this thesis, two checkers were chosen as they directly involve concurrency, namely RacerD and the starvation checker.
+For this thesis, RacerD was chosen.
 
 RacerD is a compositional data race detector for Java, developed by Blackshear et al. and published in 2018~\cite{blackshear2018racerd}.
 The tool computes a summary for each method, detailing the fields the method accesses together with the locks held and the threads it may run on.
 The tool can then reuse these summaries at call sites instead of reanalyzing the called methods.
 This makes the analysis fast enough to analyze code changes in a continuous integration environment, and it has been deployed internally at Facebook since 2017.
 RacerD only analyzes code that it believes may run concurrently, meaning classes that are annotated as \texttt{@ThreadSafe} or that use locks through the \texttt{synchronized} keyword~\cite{infer-racerd}.
-
-The starvation checker instead detects situations where no progress is made because of concurrency errors, such as deadlocks or blocking operations performed while holding a lock~\cite{infer-starvation}.
-The issue types reported by these two tools are documented in the RacerD and starvation checker documentation~\cite{infer-racerd,infer-starvation}.
 
 \begin{comment}
 The issue types most relevant to this thesis, and how they connect to the concurrency errors from the earlier section\ref{subsec:concurrency-errors} that they report, are the following:
@@ -314,39 +298,23 @@ A user may care about reliability and up-time.
 A developer might care about maintainability.
 An organisation could care about costs.
 There have been several attempts to formalise this concept.
-Early quality models decomposed quality into a hierarchy of attributes that are refined into measurable criteria~\cite{boehm1976quantitative}.
+Early quality models decomposed quality into a hierarchy of attributes that were made into into measurable metrics~\cite{boehm1976quantitative}.
 ISO/IEC25010 later standardised these as a set of product quality characteristics, including functional suitability, reliability, security, performance efficiency, and maintainability~\cite{iso25010}.
 Many of these characteristics cannot be observed directly.
 A common approach is therefore to define software metrics that can be computed automatically from the source code and used as indicators of quality~\cite{fenton2014metrics}.
-Such metrics can be indication of quality, not a guarantee.
-In this thesis, software quality refers to the internal quality of the generated Java code, in particular its size, structure, and complexity.
+Such metrics can be then be used indication of quality, implementing such checks in the CI/CD pipeline in order to keep a standardized quality assurance with the intention of having more maintainable and easy to understand code.
+In this thesis, software quality refers to the computed quality metrics of the generated Java code, in particular its size, structure, and complexity.
+To that end, the tool Sokrates was used to collect and calculate such metrics.
 
 \subsection{Sokrates}
-Sokrates is an open-source static analysis tool that computes software quality metrics from source code~\cite{sokrates}.
-It reports metrics on several levels, including files and units, unit being a method or function.
-It supports Java, is scriptable, and its results are exported in a machine-readable form.
-These properties make it suitable for automatically analysing a large number of generated solutions.
-In the pipeline, each generated solution is analysed in isolation, and the metrics below are extracted from the Sokrates output.
+Sokrates is an open-source software analytics tool that reports lines of code and structural measures such as unit size and conditional complexity~\cite{sokrates}, among others.
 
-Sokrates works by parsing the source files, splitting them into units, and computing the metrics for each file and unit.
-Table~\ref{tab:sokrates-metrics} lists the collected metrics.
+A unit is a method or constructor, and its size is the number of lines of code it contains.
+Lines of code describe the overall source size, while mean unit size describes the average amount of code grouped within a method or constructor.
+Larger units contain more text to understand in one place, which may increase the effort needed to follow their logic\cite{peitek2021programcomprehension}.
 
-\begin{table}[ht]
-	\centering
-	\caption{Software quality metrics collected with Sokrates.}
-	\label{tab:sokrates-metrics}
-	\begin{tabularx}{\textwidth}{lX}
-		\toprule
-		Metric & Relation to software quality \\
-		\midrule
-		Lines of code & A measure of size. More code is more to understand and maintain, but size is context and not good or bad in itself. \\
-		Unit count & The number of units, which shows how the code is decomposed into methods. \\
-		Unit size (total, max, mean) & The lines of code per unit. Long units are harder to understand and test, which reduces maintainability~\cite{visser2016building}. The maximum shows the worst case and the mean shows the typical case. \\
-		Conditional complexity (total, max, mean) & McCabe's cyclomatic complexity, which counts the independent paths through a unit~\cite{mccabe1976complexity}. Higher values mean more testing effort and a higher risk of defects. \\
-		\bottomrule
-	\end{tabularx}
-\end{table}
-
-The metrics are not independent, since larger units tend to have higher complexity.
-The values should therefore be compared relative to size.
-A smaller or simpler solution may also be incomplete, so the metrics are interpreted together with the correctness results.
+Conditional complexity, also known as McCabe's cyclomatic complexity, measures branching in a unit by counting the independent paths through its control-flow graph~\cite{mccabe1976complexity}.
+A higher value indicates more distinct paths to reason about and test.
+Mean conditional complexity describes the average branching complexity across units.
+McCabe's basis-path testing method uses the measure to identify a set of independent paths that test cases should exercise~\cite{mccabe1976complexity}.
+The metric consequently indicates potential testing effort, but a high value alone does not establish that a unit contains defects.

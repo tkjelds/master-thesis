@@ -37,8 +37,12 @@ applyTo: "pipeline/**/*.py,src/**/*.py,pyproject.toml,uv.lock,pipeline/**/*.csv"
   `Final_generations/visualisation/errors.csv` as the extracted data.
 - Keep Sokrates structural-quality measurements separate from CodeQL and Infer
   findings. The `*_error_rates_*.csv` rates are findings per analyzed program,
-  not the proportion of programs with findings. Compare run 1 separately from
-  the mean across runs 1–3. Missing attempts are not zero-valued results.
+  not the proportion of programs with findings. Overview figures may report
+  the share of compiled programs with at least one finding, using only
+  successfully analyzed programs as the denominator and counts summed across
+  runs 1–3; label this distinct measure clearly. Compare run 1 separately from
+  the mean across runs 1–3 for findings-per-analysis rates. Missing attempts
+  are not zero-valued results.
 - Infer's `INTERFACE_NOT_THREAD_SAFE` warning remains in the raw analyzer
   reports but is excluded from visualization issue counts and totals via
   `IGNORED_ISSUE_TYPES` in `pipeline/analysis/infer/__init__.py` and

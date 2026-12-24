@@ -25,15 +25,26 @@ that are presented in the thesis.
   `tables/sokrates/sokrates_quality_table_avg_runs_1_3.png` under the fine
   visualisation folder.
 
+## Writing style
+
+- When drafting results, use `bachelor2023`, the ConCur paper at
+  `thesis/references/huang2026concur.pdf`, and the CodeQL paper at
+  `thesis/references/jåtten2025scalablethreadsafetyanalysisjava.pdf` as
+  examples of results-writing style. Use them for style and organization, not
+  as evidence for this thesis's benchmark claims.
+
 ## Analysis rules
 
 1. Keep Sokrates structural-quality measurements separate from CodeQL and
    Infer findings.
-2. Report run 1 and the mean across runs 1–3 separately. Do not compare
-   granularities or use coarse-grained measurements.
-3. Treat CodeQL/Infer rates as findings per analyzed program, not as the share
-   of programs with findings. Report denominators and avoid percentage-point
-   language for these rates.
+2. Report run 1 and the mean across runs 1–3 separately for findings-per-analysis
+   rates. For overview figures showing the share of programs with findings,
+   sum counts across runs 1–3 and label the aggregation.
+3. Keep CodeQL/Infer findings-per-analysis rates distinct from the share of
+   programs with findings. For the latter, count each compiled program with at
+   least one finding once and use compiled programs with a completed analysis
+   as the denominator. Report denominators and avoid percentage-point language
+   for findings-per-analysis rates.
 4. Describe static-analysis outputs as reported findings unless manually
    validated. Do not equate higher metric values with lower code quality
    without appropriate evidence.
@@ -43,3 +54,5 @@ that are presented in the thesis.
 6. If source data or tables have changed, recompute affected summaries rather
    than repeating stale numbers. Note discrepancies between independently
    aggregated tables instead of silently reconciling them.
+7. Describe counts combined over runs 1–3 as "summed across runs 1–3", not
+   "pooled across runs 1–3".

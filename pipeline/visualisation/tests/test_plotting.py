@@ -22,6 +22,7 @@ from pipeline.visualisation.plotting import (
     plot_error_count_heatmap,
     plot_metric_bar_panels,
     plot_metric_heatmap,
+    plot_sokrates_distribution,
     run,
 )
 from pipeline.visualisation.tests.test_dataframes import result
@@ -124,6 +125,47 @@ class PlottingTests(unittest.TestCase):
         self.assertTrue(pd.isna(infer.loc[("client", "partial"), "counter"]))
         self.assertTrue(pd.isna(infer.loc[("client", "reported"), "counter"]))
 
+    def test_error_count_matrices_exclude_noncompilable_outputs(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(
+                model="uncompiled", problem="counter", run=1,
+                compilation_status="failed", compilation_errors=1,
+                codeql_issues=12,
+            ),
+            result(
+                model="uncompiled", problem="counter", run=2,
+                compilation_status="failed", compilation_errors=1,
+                codeql_issues=20,
+            ),
+            result(
+                model="uncompiled", problem="counter", run=3,
+                compilation_status="failed", compilation_errors=1,
+                codeql_issues=30,
+            ),
+            result(model="partial", problem="counter", run=1, codeql_issues=2),
+            result(
+                model="partial", problem="counter", run=2,
+                compilation_status="failed", compilation_errors=1,
+                codeql_issues=100,
+            ),
+            result(model="partial", problem="counter", run=3, codeql_issues=4),
+            result(
+                model="missing", problem="counter", run=1,
+                compilation_status="missing", compilation_errors="",
+                codeql_status="missing", codeql_issues="",
+            ),
+        ]))
+
+        counts, partial = error_count_matrices(
+            outcomes, "codeql", "datastructures", average_runs=True,
+        )
+
+        self.assertEqual(counts.loc[("client", "uncompiled"), "counter"], 0)
+        self.assertAlmostEqual(counts.loc[("client", "partial"), "counter"], 3)
+        self.assertTrue(partial.loc[("client", "uncompiled"), "counter"])
+        self.assertTrue(partial.loc[("client", "partial"), "counter"])
+        self.assertTrue(pd.isna(counts.loc[("client", "missing"), "counter"]))
+
     def test_error_count_heatmap_places_models_on_y_and_problems_on_x(self):
         values = pd.DataFrame(
             [[0, 3], [float("nan"), 2]],
@@ -154,7 +196,8 @@ class PlottingTests(unittest.TestCase):
             ["OpenAI: model-a", "Anthropic: model-b"],
         )
         labels = [text.get_text() for text in axes.texts]
-        self.assertIn("N/A", labels)
+        self.assertNotIn("N/A", labels)
+        self.assertIn("0*", labels)
         self.assertIn("3*", labels)
 
     def test_error_distribution_bars_show_each_finding_type_by_model_pair(self):
@@ -223,7 +266,7 @@ class PlottingTests(unittest.TestCase):
         self.assertEqual(len(figure.axes), 2)
         self.assertEqual(
             [axis.get_title() for axis in figure.axes],
-            ["Datastructures / counter", "Advanced Datastructures / tree"],
+            ["Data Structures / counter", "Advanced Data Structures / tree"],
         )
         self.assertEqual(
             [patch.get_height() for patch in figure.axes[0].patches],
@@ -234,6 +277,69 @@ class PlottingTests(unittest.TestCase):
             [tick.get_text() for tick in figure.axes[0].get_xticklabels()],
             ["OpenAI: model-a", "Anthropic: model-b"],
         )
+
+    def test_sokrates_distribution_shows_median_iqr_and_successful_sample_count(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(
+                client="openai", model="model-a", run=1,
+                sokrates_status="success", sokrates_lines_of_code=10,
+            ),
+            result(
+                client="openai", model="model-a", run=2,
+                sokrates_status="success", sokrates_lines_of_code=30,
+            ),
+            result(
+                client="openai", model="model-a", run=3,
+                sokrates_status="failed", sokrates_lines_of_code=1000,
+            ),
+            result(
+                client="copilot-tools", model="model-a", run=1,
+                sokrates_status="success", sokrates_lines_of_code=20,
+            ),
+            result(
+                client="copilot-tools", model="model-a", run=2,
+                compilation_status="failed", compilation_errors=1,
+                sokrates_status="success", sokrates_lines_of_code=1000,
+            ),
+            result(
+                client="copilot-tools", model="model-a",
+                category="advanced_datastructures", run=1,
+                sokrates_status="success", sokrates_lines_of_code=40,
+            ),
+        ]))
+        figure = plot_sokrates_distribution(
+            outcomes, "sokrates_lines_of_code",
+        )
+        self.addCleanup(figure.clear)
+        self.assertEqual(len(figure.axes), 2)
+        self.assertEqual(
+            [axis.get_xlabel() for axis in figure.axes],
+            ["", "Lines of code"],
+        )
+        self.assertTrue(
+            all(
+                any(
+                    label.get_visible() and label.get_text()
+                    for label in axis.get_xticklabels()
+                )
+                for axis in figure.axes
+            )
+        )
+        first_axis = figure.axes[0]
+        labels = [tick.get_text() for tick in first_axis.get_yticklabels()]
+        self.assertIn("OpenAI: model-a (n=2)", labels)
+        self.assertIn("Harness: model-a (n=1)", labels)
+        medians = [
+            line.get_xdata()[0]
+            for line in first_axis.lines
+            if line.get_marker() == "o"
+        ]
+        self.assertEqual(medians, [20, 20])
+        first_iqr = (
+            first_axis.containers[0].lines[2][0].get_segments()[0][:, 0].tolist()
+        )
+        self.assertEqual(first_iqr, [15, 25])
+        self.assertLess(first_axis.get_xlim()[1], 1000)
 
     def test_exports_dataframes_and_nonempty_figures_with_coverage_warning(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -330,6 +436,10 @@ class PlottingTests(unittest.TestCase):
                 (
                     "heatmaps/infer",
                     "infer_errors_heatmap_thread_safety_violation_avg_runs_1_3",
+                ),
+                (
+                    "distributions/sokrates",
+                    "sokrates_quality_distributions_lines_of_code_avg_runs_1_3",
                 ),
                 (
                     "bar_charts/sokrates",

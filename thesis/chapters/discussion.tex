@@ -1,6 +1,10 @@
 \chapter{Discussion}
 
-\section{Interpreting the Association between Code Quality and Reported Concurrency Findings}
+\section{Relationship between Code Quality and Reported Concurrency errors}
+\begin{itemize}
+	\item{Is there any relationship between the software quality metrics collected, and the chance of there being a concurrency error.}
+	\item{How does oracle solution (ie. java.concurrency libraries) perform in regards to the software metrics, when compared to generations from the dataset without reported errors.}
+\end{itemize}
 % {
 % - What do the associations reported in Results suggest about structural metrics and reported concurrency findings?
 % - Interpret CodeQL and Infer separately, and do not treat reported findings as confirmed defects unless manually validated.
@@ -13,6 +17,10 @@
 % }
 
 \section{Harness and models}
+\begin{itemize}
+	\item{Based on the results did we see any meaningful difference between harnes and api calls given the same model}
+	\item{Harnesses are extensible in the tools that they can use, next step might be to use codeql and infer as tool calls for harness to check in real time.}
+\end{itemize}
 % {
 % - What do the matched harness/API outcomes imply for the research question about generation conditions?
 % - Interpret compilation and reported concurrency findings separately from Sokrates structural metrics.
@@ -25,14 +33,25 @@
 % }
 
 \section{Distribution of errors when compared to related works}
+\begin{itemize}
+	\item{The study collected data regadring the error mix, does the generated files follow the same distribution}
+	\item{Does any model/harness combination have the closest reseemblance to the distribution.}		
+\end{itemize}
 \begin{comment}
 	Compare the results from raul codeql with the findings.
 	Distribution of error types.
 \end{comment}
 
-\section{Software quality metrics comparison}
-\begin{comment}
-	How do the software quality metrics compare with solution from the 
-	java concurrency library to the ones generated.Can
-\end{comment}
 \section{Concur benchmark results comparison}
+	\begin{itemize}
+		\item{Compare pass rates}
+		\item{Remark on models chosen}
+		\item{Given these two benchmarks what is the next step}
+	\end{itemize}
+
+\section{Correctness of generated classes}
+\begin{itemize}
+	\item{Does the generated classes fulfill the specification}
+	\item{Do the classes follow the requirements, ie. no imported libraries and such or use collection-wide locks}
+	
+\end{itemize}

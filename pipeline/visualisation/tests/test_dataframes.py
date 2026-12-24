@@ -166,29 +166,29 @@ class DataFrameTests(unittest.TestCase):
         codeql_first = metric_summary(outcomes, "codeql")
         codeql_average = metric_summary(outcomes, "codeql", average_runs=True)
         self.assertEqual(
-            quality_first.loc[("client", "model"), ("Datastructures", "Lines of code")],
+            quality_first.loc[("client", "model"), ("Data Structures", "Lines of code")],
             25,
         )
         self.assertEqual(
-            quality_average.loc[("client", "model"), ("Datastructures", "Lines of code")],
+            quality_average.loc[("client", "model"), ("Data Structures", "Lines of code")],
             40,
         )
         self.assertEqual(
             quality_average.loc[
                 ("client", "model"),
-                ("Advanced Datastructures", "Lines of code"),
+                ("Advanced Data Structures", "Lines of code"),
             ],
             100,
         )
         self.assertEqual(
             codeql_first.loc[
-                ("client", "model"), ("Datastructures", "Total findings"),
+                ("client", "model"), ("Data Structures", "Total findings"),
             ],
             5,
         )
         self.assertEqual(
             codeql_average.loc[
-                ("client", "model"), ("Datastructures", "Total findings"),
+                ("client", "model"), ("Data Structures", "Total findings"),
             ],
             9,
         )
@@ -197,7 +197,7 @@ class DataFrameTests(unittest.TestCase):
         )
         self.assertEqual(
             codeql_average.loc[
-                ("Total", ""), ("Datastructures", "Total findings"),
+                ("Total", ""), ("Data Structures", "Total findings"),
             ],
             9,
         )
@@ -247,14 +247,14 @@ class DataFrameTests(unittest.TestCase):
         )
         self.assertEqual(
             metric_summary(outcomes, "compilation").loc[
-                ("client", "model"), ("Datastructures", "Compilation errors"),
+                ("client", "model"), ("Data Structures", "Compilation errors"),
             ],
             1,
         )
         self.assertAlmostEqual(
             metric_summary(outcomes, "correctness", average_runs=True).loc[
                 ("client", "model"),
-                ("Datastructures", "Correctness probability"),
+                ("Data Structures", "Correctness probability"),
             ],
             0.5,
         )
@@ -310,11 +310,11 @@ class DataFrameTests(unittest.TestCase):
         table = metric_summary(outcomes, "codeql")
         self.assertEqual(table.index[-1], ("Total", ""))
         self.assertEqual(
-            table.loc[("Total", ""), ("Datastructures", "Total findings")],
+            table.loc[("Total", ""), ("Data Structures", "Total findings")],
             5,
         )
         self.assertEqual(
-            table.loc[("Total", ""), ("Datastructures", "Escaping")],
+            table.loc[("Total", ""), ("Data Structures", "Escaping")],
             5,
         )
 
@@ -458,11 +458,11 @@ class DataFrameTests(unittest.TestCase):
             ),
         ]))
         table = metric_summary(outcomes, "infer")
-        self.assertIn(("Datastructures", "Read/Write Race"), table.columns)
-        self.assertIn(("Datastructures", "Unprotected Write"), table.columns)
+        self.assertIn(("Data Structures", "Read/Write Race"), table.columns)
+        self.assertIn(("Data Structures", "Unprotected Write"), table.columns)
         self.assertEqual(
             table.loc[
-                ("client", "model"), ("Datastructures", "Read/Write Race"),
+                ("client", "model"), ("Data Structures", "Read/Write Race"),
             ],
             1,
         )

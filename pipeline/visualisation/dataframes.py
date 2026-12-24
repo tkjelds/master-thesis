@@ -98,9 +98,15 @@ def heatmap_model_label(client: str, model: str) -> str:
     return f"{display_names.get(client, client)}: {short_model}"
 
 
-def _category_label(category: str) -> str:
+def category_label(category: str) -> str:
     if not category:
         return "Uncategorised"
+    labels = {
+        "datastructures": "Data Structures",
+        "advanced_datastructures": "Advanced Data Structures",
+    }
+    if category in labels:
+        return labels[category]
     return category.replace("_", " ").title()
 
 
@@ -216,7 +222,7 @@ def metric_summary(
     table = pd.DataFrame(index=models)
     labels = []
     for category_name in categories:
-        label = _category_label(category_name)
+        label = category_label(category_name)
         if category_name in grouped.index.get_level_values("category"):
             category_values = grouped.xs(
                 category_name, level="category",

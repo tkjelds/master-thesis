@@ -74,8 +74,8 @@ GPT-4 and GPT-3.5 performed best, and holistic generation was only the best stra
 
 ClassEval-Pro was motivated by the cost of manually curating tasks and by the risk that the older ClassEval tasks have been exposed to the training data of newer models.
 It consists of 300 class-level tasks across 11 domains, built through an automated pipeline that collects Python code from GitHub repositories created after January 2025, and merges classes within or across domains.
-Where ClassEval relies on manual curation, ClassEval-Pro uses LLMs for construction: a model generates a test suite for each class skeleton, three LLM judges check that the skeleton and tests are compatible, and a separate model writes the solution.
-Only tasks where at least two judges give full marks, and where the solution passes all tests with at least 90\% line coverage, are kept.
+ClassEval-Pro uses LLMs for evaluation, where a model generates a test suite for each class skeleton, three LLM judges check that the skeleton and tests are compatible, and a separate model writes the solution.
+Only tasks where at least two judges give full marks, and where the solution passes all tests with at least 90\% line coverage, are seen as passes.
 The evaluation itself still uses pass@k on the test suites.
 The authors evaluated five LLMs, GPT-5.1, Gemini-2.5-Pro, Kimi-K2, Qwen3-480B, and Qwen3-30B, under five generation strategies, adding top-down and bottom-up generation to the three from ClassEval.
 They concluded that class-level generation is far from solved, as the best model reached only 45.6\% pass@1, and that the best strategy depends on the model.
@@ -148,13 +148,13 @@ As such the tools used within report a low false positive ratio.
 
 	1 Paragraph about the usage of infer at facebook and their results with the tools. reference the original infer paper.
 \end{comment}
+\begin{comment}
+\section{Software quality analysis}
+	Don't know if this is going to be anything but I will have it here just in case
 \begin{itemize}
 	\item{Papers using static analysis tools for concurrency analysis}
 	\item{Paper about comparison of different tools}
 	\item{Paper from raul about codeql.}
 	\item{Include infer}
 \end{itemize}
-\begin{comment}
-\section{Software quality analysis}
-	Don't know if this is going to be anything but I will have it here just in case
 \end{comment}

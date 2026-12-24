@@ -1,0 +1,41 @@
+% Generated from Final_generations/visualisation/errors.csv.
+\begin{table}[p]
+    \centering
+    \caption{Sokrates mean unit size (loc per unit) by problem category, summarized across successful program-runs in runs 1--3.}
+    \label{tab:sokrates-mean-unit-size}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+        \toprule
+        Model & Data Structures & \shortstack{Advanced Data\\Structures} & Novel Problems \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textbf{Anthropic API}} \\
+        \addlinespace[1pt]
+        \hspace{1em}Claude Haiku 5.5 & \shortstack[l]{Mean: 9.83\\Median: 9.19\\Max: 16.29\\Min: 6.60} & \shortstack[l]{Mean: 11.66\\Median: 10.41\\Max: 17.82\\Min: 7.54} & \shortstack[l]{Mean: 10.47\\Median: 10.92\\Max: 16.90\\Min: 6.10} \\
+        \hspace{1em}Claude Sonnet 5.5 & \shortstack[l]{Mean: 10.72\\Median: 10.35\\Max: 16.73\\Min: 5.30} & \shortstack[l]{Mean: 11.74\\Median: 11.20\\Max: 18.55\\Min: 6.59} & \shortstack[l]{Mean: 12.31\\Median: 11.75\\Max: 20.50\\Min: 7.11} \\
+        \specialrule{0.8pt}{2pt}{2pt}
+        \multicolumn{4}{@{}l}{\textbf{OpenAI API}} \\
+        \addlinespace[1pt]
+        \hspace{1em}GPT-6 Luna & \shortstack[l]{Mean: 10.55\\Median: 9.43\\Max: 21.25\\Min: 4.67} & \shortstack[l]{Mean: 12.95\\Median: 11.41\\Max: 24.89\\Min: 8.31} & \shortstack[l]{Mean: 11.74\\Median: 11.93\\Max: 21.25\\Min: 6.09} \\
+        \hspace{1em}GPT-6.1 Terra & \shortstack[l]{Mean: 10.18\\Median: 9.79\\Max: 20.46\\Min: 4.62} & \shortstack[l]{Mean: 12.42\\Median: 11.53\\Max: 19.43\\Min: 8.35} & \shortstack[l]{Mean: 12.88\\Median: 12.79\\Max: 26.00\\Min: 6.67} \\
+        \specialrule{0.8pt}{2pt}{2pt}
+        \multicolumn{4}{@{}l}{\textbf{Harness}} \\
+        \addlinespace[1pt]
+        \hspace{1em}Claude Haiku 5.5 & \shortstack[l]{Mean: 9.89\\Median: 9.40\\Max: 17.67\\Min: 4.73} & \shortstack[l]{Mean: 11.73\\Median: 10.52\\Max: 18.71\\Min: 6.48} & \shortstack[l]{Mean: 10.17\\Median: 10.10\\Max: 19.33\\Min: 5.67} \\
+        \hspace{1em}Claude Sonnet 5.5 & \shortstack[l]{Mean: 14.08\\Median: 9.54\\Max: 136.00\\Min: 4.90} & \shortstack[l]{Mean: 10.34\\Median: 10.06\\Max: 17.36\\Min: 5.82} & \shortstack[l]{Mean: 14.23\\Median: 11.74\\Max: 112.00\\Min: 7.00} \\
+        \hspace{1em}GPT-6 Luna & \shortstack[l]{Mean: 11.10\\Median: 9.67\\Max: 23.00\\Min: 5.44} & \shortstack[l]{Mean: 12.47\\Median: 11.10\\Max: 22.39\\Min: 7.97} & \shortstack[l]{Mean: 11.80\\Median: 11.55\\Max: 20.50\\Min: 7.10} \\
+        \hspace{1em}GPT-6.1 Terra & \shortstack[l]{Mean: 10.17\\Median: 9.79\\Max: 17.00\\Min: 5.50} & \shortstack[l]{Mean: 11.62\\Median: 10.92\\Max: 19.33\\Min: 7.19} & \shortstack[l]{Mean: 13.81\\Median: 13.17\\Max: 27.71\\Min: 7.90} \\
+        \specialrule{0.8pt}{2pt}{2pt}
+        \multicolumn{4}{@{}l}{\textbf{Local}} \\
+        \addlinespace[1pt]
+        \hspace{1em}Gemma 4 E4B & \shortstack[l]{Mean: 10.73\\Median: 10.73\\Max: 19.00\\Min: 5.00} & \shortstack[l]{Mean: 7.96\\Median: 7.52\\Max: 13.40\\Min: 4.74} & \shortstack[l]{Mean: 12.92\\Median: 11.93\\Max: 29.60\\Min: 5.82} \\
+        \hspace{1em}Qwen2.5-Coder 7B Instruct (MLX) & \shortstack[l]{Mean: 8.47\\Median: 8.17\\Max: 16.40\\Min: 3.00} & \shortstack[l]{Mean: 9.96\\Median: 9.07\\Max: 19.14\\Min: 5.00} & \shortstack[l]{Mean: 10.32\\Median: 8.87\\Max: 24.00\\Min: 5.20} \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        Summary statistics are calculated across successful program-run measurements with usable values for this metric from runs 1--3; missing metric values are excluded.
+    \end{minipage}
+\end{table}
