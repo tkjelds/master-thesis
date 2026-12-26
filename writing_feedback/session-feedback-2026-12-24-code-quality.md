@@ -1,0 +1,23 @@
+# Results — Code Quality section review
+
+**Scope:** `thesis/chapters/results.tex`, lines 193–265. This is Results-chapter prose, so it should state measured Sokrates observations neutrally; explanations of methods or implications belong elsewhere.
+
+## Actionable feedback
+
+- **Lines 194–198 — clarify the plotted statistics and sample.** The explanation gives the symbols, but line 195 says the figures show the median and IQR while the captions and line 197 also show means. Introduce all three together: circles are medians, diamonds are means, and whiskers are IQRs. State that the figures cover runs 1–3 and explain that each `n` label is the number of successfully compiled program observations represented. This makes the filter and aggregation visible without making readers infer them from figure filenames.
+
+- **Lines 200, 196 — distinguish plots from appendix summaries.** The compiled-only filter is stated for the distribution figures, but the appendix sentence does not say whether its summary statistics use the same subset. In `Final_generations/visualisation/errors.csv`, the Claude Sonnet 5.5 / Advanced Data Structures / `TreeDictionary` / run 1 record has failed compilation and successful Sokrates analysis. Thus, Sokrates summaries can include programs excluded from the plots. Explicitly describe the appendix table's population/filter so readers do not treat its statistics as a compiled-only summary.
+
+- **Line 263 — the plotted means are supported by the filtered data.** Recalculation from `Final_generations/visualisation/errors.csv` using the distribution-figure filter gives 3.876 for Local Gemma 4 E4B and 3.837 for Harness Claude Sonnet 5.5, which round to the reported 3.88 and 3.84. The appendix table uses a different population and should not replace these plotted values.
+
+- **Line 265 — the plotted IQR ranking is supported by the filtered data.** Recalculation gives Anthropic API Claude Sonnet 5.5 the widest Novel Problems IQR (1.740), followed by Harness Claude Sonnet 5.5 (1.654).
+
+- **Lines 211–265 — keep observations, but reduce subjective and repetitive wording.** The section correctly treats LOC, unit size, and conditional complexity as structural measurements, separate from correctness and static-analysis findings; it does not call them direct quality scores. Preserve that distinction. Replace evaluative terms such as “notably,” “closely followed,” and “less pronounced” with direct comparisons or values, and avoid repeating “the compiled-only figure” when the opening already defines the filter. Where the text reports multiple category comparisons, keep each paragraph focused on one metric/category comparison and avoid stacking several IQR rankings in one paragraph.
+
+- **Lines 211–245 — tighten naming and comparisons.** Define or avoid “frontier models,” and use a consistent form for model names (for example, `GPT-6 Luna` versus `GPT-6.1 Terra`). Phrases such as “both local means are lower” and “similar grouping” can be more exact: name the compared groups and the metric, or remove the sentence if it adds no distinct observation. The LOC ranges and API/Harness comparison are supported by the compiled-only distribution plot; keep them clearly framed as plotted results rather than appendix summaries.
+
+## Overall
+
+The section is appropriately placed and mostly reports observations rather than explaining causes. Its main priorities are to make the runs/sample represented by `n` explicit and distinguish compiled-only distributions from appendix summaries. The figures and prose concern Sokrates structural metrics only, so no correctness/static-analysis outcome needs to be added here.
+
+**Additional raw-data verification:** The reported compiled-only mean comparisons for unit size are supported: API means exceed Harness means in all four Advanced Data Structures pairs, and in three Novel Problems pairs (Harness GPT-6.1 Terra is the exception). Novel Problems mean unit size exceeds Data Structures for all ten pairs. For conditional complexity, the mean is higher in Advanced Data Structures than in Data Structures for all ten pairs; Novel Problems has the two highest means at 3.876 (Local Gemma) and 3.837 (Harness Claude Sonnet). The Novel Problems IQR is wider than both other categories for seven pairs. In the unit-size comparison between Novel Problems and Advanced Data Structures, six IQRs are narrower, three are wider, and the OpenAI GPT-6 Luna widths differ by only 0.036. These checks use the filter in `pipeline/visualisation/plotting.py` and the raw fine-grained rows in `Final_generations/visualisation/errors.csv`.

@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+    \centering
+    \caption{Mean Sokrates metrics for generated files with no counted CodeQL or Infer findings and their OpenJDK 17.0.18 counterparts.}
+    \label{tab:direct-juc-sokrates}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{@{}lrrrr>{\raggedright\arraybackslash}Xrrr@{}}
+        \toprule
+        Prompt & $n$ & \multicolumn{3}{c}{Benchmark} & \shortstack{JUC\\implementation} & \multicolumn{3}{c}{OpenJDK 17.0.18} \\
+        \cmidrule(lr){3-5}
+        \cmidrule(lr){7-9}
+        & & LOC & \shortstack{Mean unit\\size} & \shortstack{Mean\\McCabe} & & LOC & \shortstack{Mean unit\\size} & \shortstack{Mean\\McCabe} \\
+        \midrule
+        \texttt{skip\_list\_map} & 14 & 266.3 & 13.3 & 4.3 & \texttt{Concurrent\allowbreak Skip\allowbreak List\allowbreak Map} & 2,150 & 10.2 & 4.0 \\
+        \texttt{skip\_list\_set} & 16 & 223.8 & 14.3 & 4.4 & \texttt{Concurrent\allowbreak Skip\allowbreak List\allowbreak Set} & 168 & 4.4 & 1.4 \\
+        \texttt{set} & 14 & 154.2 & 9.8 & 2.7 & \texttt{Copy\allowbreak On\allowbreak Write\allowbreak Array\allowbreak Set} & 129 & 5.0 & 1.8 \\
+        \texttt{list} & 10 & 183.0 & 11.2 & 2.8 & \texttt{Copy\allowbreak On\allowbreak Write\allowbreak Array\allowbreak List} & 935 & 7.5 & 1.9 \\
+        \texttt{linked\_queue} & 3 & 59.3 & 8.2 & 1.9 & \texttt{Concurrent\allowbreak Linked\allowbreak Queue} & 528 & 10.7 & 4.3 \\
+        \texttt{linked\_deque} & 15 & 166.3 & 10.5 & 2.6 & \texttt{Concurrent\allowbreak Linked\allowbreak Deque} & 838 & 11.5 & 4.4 \\
+        \texttt{priority\_queue} & 17 & 157.4 & 11.4 & 2.8 & \texttt{Priority\allowbreak Blocking\allowbreak Queue} & 588 & 9.7 & 2.4 \\
+        \texttt{delay\_queue} & 11 & 144.0 & 12.9 & 3.4 & \texttt{DelayQueue} & 253 & 9.9 & 2.4 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        $n$ is the number of qualifying generated files for that prompt.
+        Benchmark metrics are means over these files, while each JUC metric is measured from one OpenJDK source file.
+        Mean unit size is mean LOC per analyzed unit.
+    \end{minipage}
+\end{table}

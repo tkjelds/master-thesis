@@ -1,0 +1,74 @@
+[
+  {
+    "problem": "map",
+    "juc_file": "ConcurrentHashMap.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "skip_list_map",
+    "juc_file": "ConcurrentSkipListMap.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentSkipListMap.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "skip_list_set",
+    "juc_file": "ConcurrentSkipListSet.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentSkipListSet.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "set",
+    "juc_file": "CopyOnWriteArraySet.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/CopyOnWriteArraySet.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "list",
+    "juc_file": "CopyOnWriteArrayList.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/CopyOnWriteArrayList.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "queue",
+    "juc_file": "ConcurrentLinkedQueue.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedQueue.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "deque",
+    "juc_file": "ConcurrentLinkedDeque.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedDeque.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "linked_queue",
+    "juc_file": "ConcurrentLinkedQueue.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedQueue.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "linked_deque",
+    "juc_file": "ConcurrentLinkedDeque.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedDeque.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "priority_queue",
+    "juc_file": "PriorityBlockingQueue.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/PriorityBlockingQueue.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "delay_queue",
+    "juc_file": "DelayQueue.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/DelayQueue.java",
+    "relationship": "direct"
+  },
+  {
+    "problem": "counter",
+    "juc_file": "LongAdder.java",
+    "juc_source_path": "sources/juc/openjdk-17.0.18-ga/src/java.base/share/classes/java/util/concurrent/atomic/LongAdder.java",
+    "relationship": "direct"
+  }
+]

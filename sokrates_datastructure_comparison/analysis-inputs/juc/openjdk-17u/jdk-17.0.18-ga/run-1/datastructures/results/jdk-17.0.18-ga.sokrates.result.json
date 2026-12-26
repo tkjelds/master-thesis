@@ -1,0 +1,158 @@
+{
+  "timestamp": "date:2026-12-25T15-35",
+  "model": "jdk-17.0.18-ga",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ConcurrentHashMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 4300,
+        "unit_count": 192,
+        "unit_size_total_loc": 3301,
+        "unit_size_max_loc": 134,
+        "unit_size_mean_loc": 17.192708333333332,
+        "conditional_complexity_total": 1216,
+        "conditional_complexity_max": 39,
+        "conditional_complexity_mean": 6.333333333333333
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 838,
+        "unit_count": 64,
+        "unit_size_total_loc": 733,
+        "unit_size_max_loc": 66,
+        "unit_size_mean_loc": 11.453125,
+        "conditional_complexity_total": 280,
+        "conditional_complexity_max": 24,
+        "conditional_complexity_mean": 4.375
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentLinkedQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 528,
+        "unit_count": 40,
+        "unit_size_total_loc": 427,
+        "unit_size_max_loc": 31,
+        "unit_size_mean_loc": 10.675,
+        "conditional_complexity_total": 172,
+        "conditional_complexity_max": 14,
+        "conditional_complexity_mean": 4.3
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 2150,
+        "unit_count": 163,
+        "unit_size_total_loc": 1665,
+        "unit_size_max_loc": 91,
+        "unit_size_mean_loc": 10.214723926380367,
+        "conditional_complexity_total": 654,
+        "conditional_complexity_max": 33,
+        "conditional_complexity_mean": 4.012269938650307
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 168,
+        "unit_count": 33,
+        "unit_size_total_loc": 146,
+        "unit_size_max_loc": 18,
+        "unit_size_mean_loc": 4.424242424242424,
+        "conditional_complexity_total": 45,
+        "conditional_complexity_max": 5,
+        "conditional_complexity_mean": 1.3636363636363635
+      },
+      "error": ""
+    },
+    {
+      "file": "CopyOnWriteArrayList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 935,
+        "unit_count": 108,
+        "unit_size_total_loc": 815,
+        "unit_size_max_loc": 30,
+        "unit_size_mean_loc": 7.546296296296297,
+        "conditional_complexity_total": 207,
+        "conditional_complexity_max": 10,
+        "conditional_complexity_mean": 1.9166666666666667
+      },
+      "error": ""
+    },
+    {
+      "file": "CopyOnWriteArraySet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 129,
+        "unit_count": 20,
+        "unit_size_total_loc": 100,
+        "unit_size_max_loc": 17,
+        "unit_size_mean_loc": 5.0,
+        "conditional_complexity_total": 35,
+        "conditional_complexity_max": 9,
+        "conditional_complexity_mean": 1.75
+      },
+      "error": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 253,
+        "unit_count": 21,
+        "unit_size_total_loc": 208,
+        "unit_size_max_loc": 40,
+        "unit_size_mean_loc": 9.904761904761905,
+        "conditional_complexity_total": 50,
+        "conditional_complexity_max": 11,
+        "conditional_complexity_mean": 2.380952380952381
+      },
+      "error": ""
+    },
+    {
+      "file": "LongAdder.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 88,
+        "unit_count": 15,
+        "unit_size_total_loc": 76,
+        "unit_size_max_loc": 11,
+        "unit_size_mean_loc": 5.066666666666666,
+        "conditional_complexity_total": 30,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 2.0
+      },
+      "error": ""
+    },
+    {
+      "file": "PriorityBlockingQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 588,
+        "unit_count": 52,
+        "unit_size_total_loc": 503,
+        "unit_size_max_loc": 30,
+        "unit_size_mean_loc": 9.673076923076923,
+        "conditional_complexity_total": 126,
+        "conditional_complexity_max": 11,
+        "conditional_complexity_mean": 2.423076923076923
+      },
+      "error": ""
+    }
+  ]
+}

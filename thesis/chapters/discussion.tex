@@ -1,57 +1,86 @@
 \chapter{Discussion}
+This chapter discusses and reflects on the results and work presented in this thesis.
+First, consideration regarding the differences found between clients and models, with an outlook on how to improve the performance on the benchmark.
+Next, a comparison between the distribution of reported findings with those found by Jåtten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} in public GitHub repositories, to those found for the benchmark.
+Then a comparison between this benchmark and the findings from ConCur~\cite{huang2026concur}, in relation to compilation and pass rate for the models.
+Finally, an examination of the extent the generated programs followed correctness, both in regards to requirements and program specification, also remarking on further steps to observe and identify incorrect behaviour.
 
-\section{Relationship between Code Quality and Reported Concurrency errors}
-\begin{itemize}
-	\item{Is there any relationship between the software quality metrics collected, and the chance of there being a concurrency error.}
-	\item{How does oracle solution (ie. java.concurrency libraries) perform in regards to the software metrics, when compared to generations from the dataset without reported errors.}
-\end{itemize}
-% {
-% - What do the associations reported in Results suggest about structural metrics and reported concurrency findings?
-% - Interpret CodeQL and Infer separately, and do not treat reported findings as confirmed defects unless manually validated.
-% - Keep Sokrates structural measures distinct from compilation and concurrency-analysis outcomes.
-% - Consider program size and differences between models or prompt categories as alternative explanations for observed patterns.
-% - Explain why an association does not establish that structural code quality causes or prevents concurrency defects.
-% - Relate the observations to the research questions and relevant prior work, and discuss their practical implications.
-% - Refer to the Results tables and figures rather than reproducing them; no new empirical display is needed.
-% - Leave detailed validity concerns to Threats to Validity, with a brief cross-reference where useful.
-% }
+\section{Clients and models}
+RQ.3 asks whether API calls and agentic harnesses differ in reported concurrency errors and structural code-quality metrics for comparable models and prompts.
+Based on the results in Chapter 5, we did not collect enough evidence to suggest a clear difference between the current harness setup and direct API calls.
+This conclusion is based in part on the pass\@3 results: GPT-Luna-6 had the highest rate, with both clients achieving 29/48.
+Additionally, as shown in the Results chapter, there was no consistent pattern of the API outperforming the harness or vice versa.
+The same pattern holds for the collected code-quality metrics, for which we also observed no clear evidence of a difference between the two client styles.
 
-\section{Harness and models}
-\begin{itemize}
-	\item{Based on the results did we see any meaningful difference between harnes and api calls given the same model}
-	\item{Harnesses are extensible in the tools that they can use, next step might be to use codeql and infer as tool calls for harness to check in real time.}
-\end{itemize}
-% {
-% - What do the matched harness/API outcomes imply for the research question about generation conditions?
-% - Interpret compilation and reported concurrency findings separately from Sokrates structural metrics.
-% - Treat any retained functional-correctness estimates as estimates rather than verified correctness.
-% - Discuss possible reasons for observed differences as hypotheses rather than established causes.
-% - Consider whether differences in model versions, prompts, settings, or available outputs limit attribution to the harness alone.
-% - Relate the comparison to relevant prior work and discuss what it suggests about evaluating models through different generation conditions.
-% - Refer to the Results tables and figures rather than repeating them, and do not introduce new empirical outcomes.
-% - Leave detailed confounding and validity analysis to Threats to Validity, with a brief cross-reference where useful.
-% }
+Model families are generally released in performance tiers (for example, Sol > Terra > Luna and Opus > Sonnet > Haiku).
+However, we did not observe this tiered performance pattern in our results: GPT-Luna-6 had the highest pass\@3 rate, despite being in the lowest tier of the GPT model family.
+We found a clear separation in performance between the local LLMs and the frontier models tested.
+Local models had substantially lower compilation and pass\@3 rates, indicating a large performance gap.
 
-\section{Distribution of errors when compared to related works}
-\begin{itemize}
-	\item{The study collected data regadring the error mix, does the generated files follow the same distribution}
-	\item{Does any model/harness combination have the closest reseemblance to the distribution.}		
-\end{itemize}
-\begin{comment}
-	Compare the results from raul codeql with the findings.
-	Distribution of error types.
-\end{comment}
+While API calls allow users little control over how a prompt is handled beyond selecting the model and reasoning level, a harness allows users to create custom skills, MCP servers, and other tools to specify behaviours for a particular workflow.
+The workflow used in this benchmark was a basic default setup that allowed only basic tool use, which might not reflect the extent of customization available when using harnesses.
+A possible future direction for evaluating harnesses on concurrency tasks would be to allow Infer and CodeQL to provide feedback.
+Ideally, this would create a feedback loop in which the model generates a possible solution, the tools analyse it and report potential findings, and the model amends the solution until the tools report no findings.
+This might create a clear distinction between the tested clients, but it would also increase the token cost of generation because the program would be generated repeatedly.
+Other side effects are also possible, such as the model amending the program in a way that violates the specification while attempting to fix the reported findings.
 
-\section{Concur benchmark results comparison}
-	\begin{itemize}
-		\item{Compare pass rates}
-		\item{Remark on models chosen}
-		\item{Given these two benchmarks what is the next step}
-	\end{itemize}
+
+\section{Distribution of errors}
+Jåtten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} evaluated their CodeQL queries on the top 1,000 Java repositories on GitHub.
+They reported 3,893 alerts: 3,209 (82.4\%) for insufficient synchronization, 559 (14.4\%) for unsafe publication, and 125 (3.2\%) for escaping fields.
+
+\input{figures/codeql_error_distribution_comparison.tex}
+
+Figure~\ref{fig:codeql-error-distribution-comparison} compares the relative shares of CodeQL finding categories in the two datasets.
+Jåtten et al. analyzed 3,632,865 Java classes across the top 1,000 GitHub repositories; the findings reported in their study came from 1,992 \texttt{@ThreadSafe}-annotated classes in 71 repositories.
+Across runs 1--3, CodeQL completed analysis for 1,214 compiled generated-program instances in our benchmark, yielding 5,705 findings in total.
+The largest difference was in the publication category: safe-publication findings accounted for 21.8\% of our findings, compared with 14.4\% unsafe-publication alerts in Jåtten et al., a difference of 7.5 percentage points.
+The two datasets had the same category ordering, from the most to the least frequent finding type.
+
+One possible explanation for this shared ordering is that language models reproduce patterns found in human-written code, although this comparison cannot test whether training-data exposure caused the result.
+The datasets also differ in scope.
+Jåtten et al. analyzed classes in existing projects, whereas this benchmark analyzes generated classes produced for isolated tasks.
+Therefore, this comparison does not establish that LLMs reproduce the same errors or that they manifest is the same way.
+It only shows that the reported finding categories had the same ordering in these datasets and almost the same distribution, as Jåtten et al.
+
+Future work could compare the code-level manifestations behind the findings, rather than only their category shares.
+Reviewing, if and how the manifestation show in both data sets and to investigate similarities and differences across the GitHub projects and code generated by LLMs.
+
+\section{Concur results comparison}
+ConCur~\cite{huang2026concur} is the benchmark most closely related to this thesis.
+It evaluates 115 Java concurrency problems, consisting of 43 problems derived from a concurrency textbook and 72 mutant variants.
+This benchmark evaluates 48 class-generation problems across data structures, advanced data structures, and novel problems.
+
+The evaluation framwork also differed.
+ConCur uses bounded model checking to examine program executions and thread interleavings, with a pass being no incorrect interleavings.
+The authors also provided oracle solutions wherein they could limit the depth to check for interleavings.
+This benchmark, instead uses static analysis tools on \@Threadsafe annotated classes, to check for escaping, unsafe publication and insufficient synchronization.
+The different problem set and evaluation method limit how directly the results can be compared, and differeing pass rates should not be interpreted as regression or progression in LLMs capabilities in generating concurrent coce.
+
+The models tested in the two benchmarks also differed.
+Some of the same providers were used, such as anthropic and OpenA.
+But the version of the models come from two different time periods.
+Concur used OpenAI-GPT-5 which was released  August 7, 2025, while this benchmark used OpenAI-GPT-6.1-Terra, which released October 26, 2026.
+Both ConCur and this benchmark used open-weight models, but their parameter sizes were very different.
+Concur primarily selected models with more than 30 billion parameters and used the largest publicly available variants when only smaller models were available.
+This benchmark used 7 and 4 billion parameter models that could be ran locally.
+This benchmark also viewed models differently depending on what client they were called from, I.e API or harness, while Concur only dealt with models being called from their providers API.
+
+ConCur~\cite{huang2026concur} reports pass@1 rates of 60.00\%--77.39\% and pass@3 rates of 73.91\%--91.30\% for its four frontier models (GPT-5, Claude Opus 4.1, Gemini 3 Pro, and GPT-4o) across 115 problems.
+Its 19 open-source models had pass@1 rates of 2.61\%--49.57\% and pass@3 rates of 12.17\%--66.96\%.
+In this benchmark, frontier model--client pairs had pass@3 rates between 21/48 (43.75\%) and 29/48 (60.42\%), while the two local models had pass@3 rates between 13/48 (27.08\%) and 15/48 (31.25\%).
+Across the two benchmarks, frontier models had higher pass@3 rates than the open-source models in ConCur and the local models in this study.
+This pattern is consistent across the studies, although their task sets and correctness criteria differ, so the ranges should not be treated as a direct comparison of model capability.
+
+Future work could use static-analysis tools as a fast first pass to identify generated classes with potential races, unsafe publication, or escaping objects, and then prioritize those classes for bounded JPF exploration.
+JPF could examine their thread interleavings and reveal behavior that static checks may not capture.
+Combining these analyses would provide a more holistic assessment of generated concurrent programs, giving more insight into the capabilities of the models.
 
 \section{Correctness of generated classes}
 \begin{itemize}
-	\item{Does the generated classes fulfill the specification}
+	\item{What is correctness, functional correctness(Does the program do what it is meant to), concurrency correcness (is it free of data races), requirement correctness (does it fulfill the requirements of the prompts, i.e. no imported libraries and such)}
 	\item{Do the classes follow the requirements, ie. no imported libraries and such or use collection-wide locks}
+    \item{What can we do to further increase confidence in generated programs, llms as judges, decision models for each requirements. Use llms as north stars for choosing which programs to manually review.}
+    \item{Problems regarding benchmark with large amount of generated files, specifically with investigating false positive and negatives}
 	
 \end{itemize}

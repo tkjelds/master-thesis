@@ -3,7 +3,7 @@
 # dependencies = ["pypandoc-binary==1.17"]
 # ///
 
-"""Report character-based page equivalents for the thesis chapters."""
+"""Report character-based page equivalents, excluding tables and inline code."""
 
 import argparse
 import json
@@ -26,8 +26,6 @@ def inline_text(inlines: list[object], notes: list[str]) -> str:
                 parts.append(text)
             case {"t": "Space" | "SoftBreak" | "LineBreak"}:
                 parts.append(" ")
-            case {"t": "Code", "c": [_, str(text)]}:
-                parts.append(text)
             case {"t": "Strong" | "Emph" | "Underline" | "SmallCaps"
                        | "Strikeout" | "Superscript" | "Subscript", "c": list(children)}:
                 parts.append(inline_text(children, notes))
@@ -59,9 +57,10 @@ def text_parts(node: object) -> Iterator[str]:
             for term, definitions in items:
                 yield from text_parts({"t": "Plain", "c": term})
                 yield from text_parts(definitions)
+        case {"t": "Table"}:
+            pass
         case {"t": "Div" | "BlockQuote" | "BulletList" | "OrderedList"
-                   | "Table" | "Figure", "c": children}:
-            # Table cells and captions contain ordinary prose blocks.
+                   | "Figure", "c": children}:
             yield from text_parts(children)
 
 
@@ -72,15 +71,23 @@ def normalize(text: str) -> str:
 def chapter_counts(blocks: list[object]) -> Iterator[tuple[str, int]]:
     title = None
     parts: list[str] = []
+    started = False
 
     for block in blocks:
         match block:
             case {"t": "Header", "c": [1, _, list(inlines)]}:
-                if title is not None:
+                heading = normalize(inline_text(inlines, []))
+                if not started:
+                    if heading != "Introduction":
+                        continue
+                    started = True
+                else:
                     yield title, len(normalize(" ".join(parts)))
-                title = normalize(inline_text(inlines, []))
+                    if title == "Conclusion":
+                        return
+                title = heading
                 parts = []
-        if title is not None:
+        if started:
             parts.extend(text_parts(block))
 
     if title is not None:

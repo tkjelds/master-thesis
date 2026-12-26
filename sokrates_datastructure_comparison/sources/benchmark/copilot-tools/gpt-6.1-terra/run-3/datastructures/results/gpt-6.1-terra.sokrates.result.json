@@ -1,0 +1,83 @@
+{
+  "timestamp": "date:2026-12-25T15-35",
+  "model": "gpt-6.1-terra",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ConcurrentCounter.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 45,
+        "unit_count": 6,
+        "unit_size_total_loc": 34,
+        "unit_size_max_loc": 12,
+        "unit_size_mean_loc": 5.666666666666667,
+        "conditional_complexity_total": 9,
+        "conditional_complexity_max": 3,
+        "conditional_complexity_mean": 1.5
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentList.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 240,
+        "unit_count": 26,
+        "unit_size_total_loc": 214,
+        "unit_size_max_loc": 24,
+        "unit_size_mean_loc": 8.23076923076923,
+        "conditional_complexity_total": 56,
+        "conditional_complexity_max": 6,
+        "conditional_complexity_mean": 2.1538461538461537
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 196,
+        "unit_count": 19,
+        "unit_size_total_loc": 166,
+        "unit_size_max_loc": 23,
+        "unit_size_mean_loc": 8.736842105263158,
+        "conditional_complexity_total": 43,
+        "conditional_complexity_max": 5,
+        "conditional_complexity_mean": 2.263157894736842
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 143,
+        "unit_count": 12,
+        "unit_size_total_loc": 121,
+        "unit_size_max_loc": 23,
+        "unit_size_mean_loc": 10.083333333333334,
+        "conditional_complexity_total": 34,
+        "conditional_complexity_max": 6,
+        "conditional_complexity_mean": 2.8333333333333335
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 190,
+        "unit_count": 11,
+        "unit_size_total_loc": 129,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 11.727272727272727,
+        "conditional_complexity_total": 37,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 3.3636363636363638
+      },
+      "error": ""
+    }
+  ]
+}

@@ -14,7 +14,8 @@ This standalone script uses Pandoc in its own `uv` environment. It reads
 the Python pipeline. It reports each chapter and the total at 2,400 characters
 per page. Counts include punctuation, normalized whitespace, headings,
 captions, table text, and footnotes. Front matter, the bibliography, citations,
-math, and standalone code listings are excluded.
+math, standalone code listings, and appendices are excluded. Chapter counts
+start at Introduction and include Conclusion.
 
 ## Complete Python pipeline
 

@@ -22,6 +22,7 @@ from pipeline.visualisation.plotting import (
     plot_error_count_heatmap,
     plot_metric_bar_panels,
     plot_metric_heatmap,
+    plot_quality_error_scatter,
     plot_sokrates_distribution,
     run,
 )
@@ -278,7 +279,7 @@ class PlottingTests(unittest.TestCase):
             ["OpenAI: model-a", "Anthropic: model-b"],
         )
 
-    def test_sokrates_distribution_shows_median_iqr_and_successful_sample_count(self):
+    def test_sokrates_distribution_shows_mean_median_iqr_and_sample_count(self):
         outcomes = outcomes_dataframe(pd.DataFrame([
             result(
                 client="openai", model="model-a", run=1,
@@ -289,8 +290,12 @@ class PlottingTests(unittest.TestCase):
                 sokrates_status="success", sokrates_lines_of_code=30,
             ),
             result(
-                client="openai", model="model-a", run=3,
+                client="openai", model="model-a", run=4,
                 sokrates_status="failed", sokrates_lines_of_code=1000,
+            ),
+            result(
+                client="openai", model="model-a", run=3,
+                sokrates_status="success", sokrates_lines_of_code=40,
             ),
             result(
                 client="copilot-tools", model="model-a", run=1,
@@ -327,19 +332,188 @@ class PlottingTests(unittest.TestCase):
         )
         first_axis = figure.axes[0]
         labels = [tick.get_text() for tick in first_axis.get_yticklabels()]
-        self.assertIn("OpenAI: model-a (n=2)", labels)
+        self.assertIn("OpenAI: model-a (n=3)", labels)
         self.assertIn("Harness: model-a (n=1)", labels)
         medians = [
             line.get_xdata()[0]
             for line in first_axis.lines
             if line.get_marker() == "o"
         ]
-        self.assertEqual(medians, [20, 20])
+        self.assertEqual(medians, [30, 20])
+        means = [
+            line.get_xdata()[0]
+            for line in first_axis.lines
+            if line.get_marker() == "D"
+        ]
+        self.assertAlmostEqual(means[0], 80 / 3)
+        self.assertEqual(means[1], 20)
+        self.assertIn(
+            "Mean",
+            [text.get_text() for text in figure.legends[0].get_texts()],
+        )
         first_iqr = (
             first_axis.containers[0].lines[2][0].get_segments()[0][:, 0].tolist()
         )
-        self.assertEqual(first_iqr, [15, 25])
+        self.assertEqual(first_iqr, [20, 35])
         self.assertLess(first_axis.get_xlim()[1], 1000)
+        advanced_figure = plot_sokrates_distribution(
+            outcomes,
+            "sokrates_lines_of_code",
+            category="advanced_datastructures",
+        )
+        self.addCleanup(advanced_figure.clear)
+        self.assertEqual(len(advanced_figure.axes), 1)
+        self.assertEqual(
+            advanced_figure.axes[0].get_title(loc="right"),
+            "Advanced Data Structures",
+        )
+        self.assertLess(
+            advanced_figure.get_size_inches()[1],
+            figure.get_size_inches()[1] / 2,
+        )
+        self.assertEqual(
+            [
+                tick.get_text()
+                for tick in advanced_figure.axes[0].get_yticklabels()
+                if tick.get_text()
+            ],
+            ["OpenAI: model-a (n=0)", "Harness: model-a (n=1)"],
+        )
+
+    def test_sokrates_category_distributions_share_metric_axis_limits(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(
+                model="model-a", category="datastructures", run=1,
+                sokrates_status="success", sokrates_lines_of_code=100,
+                sokrates_unit_size_mean_loc=8,
+                sokrates_conditional_complexity_mean=2,
+            ),
+            result(
+                model="model-a", category="advanced_datastructures", run=1,
+                sokrates_status="success", sokrates_lines_of_code=400,
+                sokrates_unit_size_mean=14,
+                sokrates_conditional_complexity_mean=4,
+            ),
+        ]))
+        for metric in (
+            "sokrates_lines_of_code",
+            "sokrates_unit_size_mean_loc",
+            "sokrates_conditional_complexity_mean",
+        ):
+            figures = [
+                plot_sokrates_distribution(
+                    outcomes, metric, category=category,
+                )
+                for category in ("datastructures", "advanced_datastructures")
+            ]
+            for figure in figures:
+                self.addCleanup(figure.clear)
+            self.assertEqual(
+                figures[0].axes[0].get_xlim(),
+                figures[1].axes[0].get_xlim(),
+            )
+            if metric == "sokrates_unit_size_mean_loc":
+                self.assertEqual(figures[0].axes[0].get_xlim(), (4.0, 17.0))
+            elif metric == "sokrates_conditional_complexity_mean":
+                self.assertEqual(figures[0].axes[0].get_xlim(), (1.0, 5.0))
+                combined_figure = plot_sokrates_distribution(outcomes, metric)
+                self.addCleanup(combined_figure.clear)
+                self.assertTrue(
+                    all(axis.get_xlim() == (1.0, 5.0)
+                        for axis in combined_figure.axes),
+                )
+
+    def test_quality_error_scatter_uses_compiled_files_with_both_analyses(self):
+        outcomes = outcomes_dataframe(pd.DataFrame([
+            result(
+                problem="first", run=1,
+                codeql_issues=2, infer_issues=3,
+                sokrates_status="success", sokrates_lines_of_code=30,
+                sokrates_unit_size_mean_loc=10,
+                sokrates_conditional_complexity_mean=2,
+            ),
+            result(
+                problem="second", category="advanced_datastructures", run=2,
+                codeql_issues=0, infer_issues=1,
+                sokrates_status="success", sokrates_lines_of_code=50,
+                sokrates_unit_size_mean_loc=15,
+                sokrates_conditional_complexity_mean=4,
+            ),
+            result(
+                problem="third", category="novel_problems", run=1,
+                codeql_issues=1, infer_issues=5,
+                sokrates_status="success", sokrates_lines_of_code=70,
+                sokrates_unit_size_mean_loc=18,
+                sokrates_conditional_complexity_mean=3,
+            ),
+            result(
+                problem="not-compiled", run=1,
+                compilation_errors=1, compilation_status="failed",
+                codeql_issues=100, infer_issues=100,
+                sokrates_status="success", sokrates_lines_of_code=100,
+                sokrates_unit_size_mean_loc=20,
+                sokrates_conditional_complexity_mean=5,
+            ),
+            result(
+                problem="codeql-missing", run=1,
+                codeql_status="failed", codeql_issues=100,
+                sokrates_status="success", sokrates_lines_of_code=120,
+                sokrates_unit_size_mean_loc=22,
+                sokrates_conditional_complexity_mean=6,
+            ),
+            result(
+                problem="infer-missing", run=1,
+                infer_status="missing", infer_issues=0,
+                sokrates_status="success", sokrates_lines_of_code=140,
+                sokrates_unit_size_mean_loc=24,
+                sokrates_conditional_complexity_mean=7,
+            ),
+        ]))
+        expected_x = {
+            "sokrates_unit_size_mean_loc": [10, 15, 18],
+            "sokrates_conditional_complexity_mean": [2, 4, 3],
+            "sokrates_lines_of_code": [30, 50, 70],
+        }
+        expected_colors = None
+        expected_categories = [
+            "Data Structures",
+            "Advanced Data Structures",
+            "Novel Problems",
+        ]
+        for metric, x_values in expected_x.items():
+            with self.subTest(metric=metric):
+                figure = plot_quality_error_scatter(outcomes, metric)
+                self.addCleanup(figure.clear)
+                axes = figure.axes[0]
+                self.assertEqual(
+                    sorted(
+                        (float(x), float(y))
+                        for collection in axes.collections
+                        for x, y in collection.get_offsets()
+                    ),
+                    sorted(zip(x_values, [5, 1, 6], strict=True)),
+                )
+                self.assertEqual(
+                    [text.get_text() for text in axes.get_legend().get_texts()],
+                    expected_categories,
+                )
+                self.assertEqual(axes.get_legend().get_title().get_text(), "Problem category")
+                self.assertTrue(
+                    all(collection.get_alpha() == 0.45
+                        for collection in axes.collections),
+                )
+                colors = [
+                    tuple(collection.get_facecolors()[0])
+                    for collection in axes.collections
+                ]
+                if expected_colors is None:
+                    expected_colors = colors
+                else:
+                    self.assertEqual(colors, expected_colors)
+                self.assertEqual(
+                    axes.get_ylabel(),
+                    "CodeQL + Infer reported findings per file",
+                )
 
     def test_exports_dataframes_and_nonempty_figures_with_coverage_warning(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -348,9 +522,13 @@ class PlottingTests(unittest.TestCase):
             pd.DataFrame([
                 result(run=1, infer_issues=2, infer_thread_safety_violation=2,
                        codeql_escaping=0, sokrates_status="success",
-                       sokrates_lines_of_code=30),
+                           sokrates_lines_of_code=30,
+                           sokrates_unit_size_mean_loc=10,
+                           sokrates_conditional_complexity_mean=2),
                 result(run=3, infer_thread_safety_violation=0, codeql_escaping=0,
-                       sokrates_status="success", sokrates_lines_of_code=60),
+                           sokrates_status="success", sokrates_lines_of_code=60,
+                           sokrates_unit_size_mean_loc=20,
+                           sokrates_conditional_complexity_mean=4),
             ]).to_csv(errors_file, index=False)
             (root / "passing_rates_table.png").write_bytes(b"legacy figure")
             stale_outputs = [
@@ -440,6 +618,30 @@ class PlottingTests(unittest.TestCase):
                 (
                     "distributions/sokrates",
                     "sokrates_quality_distributions_lines_of_code_avg_runs_1_3",
+                ),
+                (
+                    "distributions/sokrates",
+                    "sokrates_quality_distributions_lines_of_code_avg_runs_1_3_datastructures",
+                ),
+                (
+                    "distributions/sokrates",
+                    "sokrates_quality_distributions_mean_unit_size_avg_runs_1_3_datastructures",
+                ),
+                (
+                    "distributions/sokrates",
+                    "sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3_datastructures",
+                ),
+                (
+                    "quality_error_relationships/figures",
+                    "quality_error_relationships_mean_unit_size_scatter",
+                ),
+                (
+                    "quality_error_relationships/figures",
+                    "quality_error_relationships_mean_conditional_complexity_scatter",
+                ),
+                (
+                    "quality_error_relationships/figures",
+                    "quality_error_relationships_lines_of_code_scatter",
                 ),
                 (
                     "bar_charts/sokrates",

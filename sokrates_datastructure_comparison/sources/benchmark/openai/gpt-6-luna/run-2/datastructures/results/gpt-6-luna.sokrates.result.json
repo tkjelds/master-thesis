@@ -1,0 +1,53 @@
+{
+  "timestamp": "date:2026-12-25T15-35",
+  "model": "gpt-6-luna",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 203,
+        "unit_count": 10,
+        "unit_size_total_loc": 189,
+        "unit_size_max_loc": 37,
+        "unit_size_mean_loc": 18.9,
+        "conditional_complexity_total": 48,
+        "conditional_complexity_max": 10,
+        "conditional_complexity_mean": 4.8
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 60,
+        "unit_count": 4,
+        "unit_size_total_loc": 47,
+        "unit_size_max_loc": 22,
+        "unit_size_mean_loc": 11.75,
+        "conditional_complexity_total": 15,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 3.75
+      },
+      "error": ""
+    },
+    {
+      "file": "LinkedDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 153,
+        "unit_count": 19,
+        "unit_size_total_loc": 123,
+        "unit_size_max_loc": 12,
+        "unit_size_mean_loc": 6.473684210526316,
+        "conditional_complexity_total": 28,
+        "conditional_complexity_max": 2,
+        "conditional_complexity_mean": 1.4736842105263157
+      },
+      "error": ""
+    }
+  ]
+}

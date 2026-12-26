@@ -1,0 +1,83 @@
+{
+  "timestamp": "date:2026-12-25T15-35",
+  "model": "gpt-6-luna",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ConcurrentLinkedDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 287,
+        "unit_count": 16,
+        "unit_size_total_loc": 236,
+        "unit_size_max_loc": 43,
+        "unit_size_mean_loc": 14.75,
+        "conditional_complexity_total": 51,
+        "conditional_complexity_max": 8,
+        "conditional_complexity_mean": 3.1875
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentPriorityQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 194,
+        "unit_count": 19,
+        "unit_size_total_loc": 181,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 9.526315789473685,
+        "conditional_complexity_total": 50,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 2.6315789473684212
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 285,
+        "unit_count": 13,
+        "unit_size_total_loc": 197,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 15.153846153846153,
+        "conditional_complexity_total": 54,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 4.153846153846154
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSkipListSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 246,
+        "unit_count": 15,
+        "unit_size_total_loc": 168,
+        "unit_size_max_loc": 43,
+        "unit_size_mean_loc": 11.2,
+        "conditional_complexity_total": 52,
+        "conditional_complexity_max": 13,
+        "conditional_complexity_mean": 3.466666666666667
+      },
+      "error": ""
+    },
+    {
+      "file": "DelayQueue.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 107,
+        "unit_count": 8,
+        "unit_size_total_loc": 90,
+        "unit_size_max_loc": 27,
+        "unit_size_mean_loc": 11.25,
+        "conditional_complexity_total": 24,
+        "conditional_complexity_max": 8,
+        "conditional_complexity_mean": 3.0
+      },
+      "error": ""
+    }
+  ]
+}

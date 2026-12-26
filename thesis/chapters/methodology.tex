@@ -182,7 +182,7 @@ The intention of the step is to make the LLM output suitable for analysis, which
 The step is a best-effort attempt at automating this process.
 It was altered throughout the development of the pipeline, as more programs were generated during testing and observed for fixable errors.
 
-A frequent occurrence was the generation of Markdown delimiters, which make a Java file impossible to compile when written to it.
+A frequent occurrence was the generation of Markdown delimiters, which make a Java file unable to compile.
 These are removed in the preprocessing step through regular expressions.
 Before a program can be analyzed, the generated class also needs to be annotated with \texttt{@ThreadSafe}.
 Again, there is no guarantee that this occurs during generation, so the annotation is added in preprocessing.
@@ -205,7 +205,7 @@ This is the reason why the annotation is added during preprocessing.
 The first query, \textit{not thread-safe}, reports fields that are accessed without a monitor from a public method, and fields where no single monitor covers all of the accesses.
 The second query, \textit{safe publication}, reports fields of a thread-safe class that are not safely published.
 The third query, \textit{escaping}, reports non-private, non-final, and non-volatile fields that expose mutable state to other classes.
-The results are exported in the SARIF format, and each result is recorded with its query, message, file, and line.
+The results are exported in the SARIF format\footnote{SARIF stands for Static Analysis Results Interchange Format, a JSON-based standard for representing static-analysis results.}, and each result is recorded with its query, message, file, and line.
 
 \subsubsection{Infer}
 Infer is run with the RacerD and starvation checkers, where all of the default checkers are disabled~\cite{infer,blackshear2018racerd,infer-starvation}.

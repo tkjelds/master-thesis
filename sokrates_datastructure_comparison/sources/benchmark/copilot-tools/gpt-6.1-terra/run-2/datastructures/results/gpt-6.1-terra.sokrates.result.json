@@ -1,0 +1,53 @@
+{
+  "timestamp": "date:2026-12-25T15-35",
+  "model": "gpt-6.1-terra",
+  "tool": "sokrates",
+  "analysis_mode": "isolated-source-file",
+  "files": [
+    {
+      "file": "ConcurrentDeque.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 219,
+        "unit_count": 26,
+        "unit_size_total_loc": 203,
+        "unit_size_max_loc": 20,
+        "unit_size_mean_loc": 7.8076923076923075,
+        "conditional_complexity_total": 48,
+        "conditional_complexity_max": 5,
+        "conditional_complexity_mean": 1.8461538461538463
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentMap.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 168,
+        "unit_count": 14,
+        "unit_size_total_loc": 137,
+        "unit_size_max_loc": 25,
+        "unit_size_mean_loc": 9.785714285714286,
+        "conditional_complexity_total": 37,
+        "conditional_complexity_max": 7,
+        "conditional_complexity_mean": 2.642857142857143
+      },
+      "error": ""
+    },
+    {
+      "file": "ConcurrentSet.java",
+      "analyzed": true,
+      "metrics": {
+        "lines_of_code": 172,
+        "unit_count": 12,
+        "unit_size_total_loc": 134,
+        "unit_size_max_loc": 39,
+        "unit_size_mean_loc": 11.166666666666666,
+        "conditional_complexity_total": 39,
+        "conditional_complexity_max": 12,
+        "conditional_complexity_mean": 3.25
+      },
+      "error": ""
+    }
+  ]
+}

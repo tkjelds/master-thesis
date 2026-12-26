@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
@@ -31,6 +32,21 @@ from pipeline.visualisation.dataframes import (
     passing_rate_table,
     passing_rates,
 )
+
+QUALITY_ERROR_SCATTER_METRICS = (
+    ("mean_unit_size", "sokrates_unit_size_mean_loc", "Mean unit size (LOC)"),
+    (
+        "mean_conditional_complexity",
+        "sokrates_conditional_complexity_mean",
+        "Mean conditional complexity",
+    ),
+    ("lines_of_code", "sokrates_lines_of_code", "Lines of code"),
+)
+QUALITY_ERROR_CATEGORY_COLORS = {
+    "datastructures": "#4C72B0",
+    "advanced_datastructures": "#DD8452",
+    "novel_problems": "#55A868",
+}
 
 
 def _plot_grouped_table(
@@ -203,6 +219,8 @@ def _run_slug(average_runs: bool) -> str:
 
 
 def _figure_directory(output_dir: Path, name: str) -> Path:
+    if name.startswith("quality_error_relationships_"):
+        return output_dir / "quality_error_relationships" / "figures"
     if name.startswith("passing_rates"):
         kind = "heatmaps" if "heatmap" in name else "tables"
         group = "passing_rates"
@@ -759,7 +777,12 @@ def plot_metric_bar_panels(
     return figure
 
 
-def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
+def plot_sokrates_distribution(
+    outcomes: pd.DataFrame,
+    metric: str,
+    *,
+    category: str | None = None,
+) -> Figure:
         if metric not in (
             "sokrates_lines_of_code",
             "sokrates_unit_size_mean_loc",
@@ -791,8 +814,34 @@ def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
             n="size",
             q1=lambda values: values.quantile(0.25),
             median="median",
+            mean="mean",
             q3=lambda values: values.quantile(0.75),
         )
+        if summary.empty:
+            if metric == "sokrates_unit_size_mean_loc":
+                x_limits = (4, 17)
+            elif metric == "sokrates_conditional_complexity_mean":
+                x_limits = (1, 5)
+            else:
+                x_limits = (0, 100)
+        else:
+            lower = min(
+                float(summary["q1"].min()),
+                float(summary["mean"].min()),
+            )
+            upper = max(
+                float(summary["q3"].max()),
+                float(summary["mean"].max()),
+            )
+            if metric == "sokrates_conditional_complexity_mean":
+                x_limits = (1, 5)
+            elif metric == "sokrates_unit_size_mean_loc":
+                x_limits = (
+                    min(4, math.floor(lower * 0.95)),
+                    max(17, math.ceil(upper * 1.05)),
+                )
+            else:
+                x_limits = (0, math.ceil(upper * 1.05 / 100) * 100)
 
         models = list(ordered_model_index(pd.MultiIndex.from_frame(
             outcomes[MODEL_COLUMNS].drop_duplicates(),
@@ -810,18 +859,26 @@ def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
             client_order.get(item[0], 4),
             item[0],
         ))
-        categories = [
-            category for category in CATEGORY_ORDER
-            if outcomes["category"].eq(category).any()
-        ]
-        categories.extend(sorted(set(outcomes["category"]) - set(categories)))
+        if category is None:
+            categories = [
+                category_name for category_name in CATEGORY_ORDER
+                if outcomes["category"].eq(category_name).any()
+            ]
+            categories.extend(
+                sorted(set(outcomes["category"]) - set(categories)),
+            )
+        else:
+            categories = [category]
         colors = {
             "api": "#4C72B0",
             "harness": "#DD8452",
             "local": "#777777",
         }
         figure = Figure(
-            figsize=(8, max(6.5, 2.55 * len(categories) + 1.6)),
+            figsize=(
+                (8, 3.0) if category is not None
+                else (8, max(6.5, 2.55 * len(categories) + 1.6))
+            ),
             layout="constrained",
         )
         axes = figure.subplots(len(categories), 1, squeeze=False, sharex=True).ravel()
@@ -854,16 +911,29 @@ def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
                     capsize=2,
                     linewidth=1,
                 )
+                axis.plot(
+                    row["mean"],
+                    position,
+                    marker="D",
+                    markersize=4.5,
+                    markerfacecolor="none",
+                    markeredgecolor="#222222",
+                    linestyle="None",
+                    zorder=3,
+                )
             axis.set(
-                title=category_label(category),
+                title="" if category is not None else category_label(category),
                 yticks=positions,
                 yticklabels=labels,
             )
+            if category is not None:
+                axis.set_title(category_label(category), loc="right")
             axis.tick_params(axis="y", labelsize=7)
             axis.tick_params(axis="x", labelbottom=True, labelsize=8)
             axis.set_ylim(len(models) - 0.5, -0.5)
             axis.grid(axis="x", alpha=0.25)
             axis.set_axisbelow(True)
+            axis.set_xlim(*x_limits)
         axes[0].set_ylabel("Client / model")
         axes[-1].set_xlabel(_metric_title("sokrates", metric))
         figure.legend(
@@ -871,10 +941,14 @@ def plot_sokrates_distribution(outcomes: pd.DataFrame, metric: str) -> Figure:
                 Line2D([], [], color=colors["api"], marker="o", label="API"),
                 Line2D([], [], color=colors["harness"], marker="o", label="Harness"),
                 Line2D([], [], color=colors["local"], marker="o", label="Local"),
+                Line2D(
+                    [], [], color="#222222", marker="D",
+                    markerfacecolor="none", linestyle="None", label="Mean",
+                ),
             ],
             loc="upper left",
             bbox_to_anchor=(0.01, 1),
-            ncol=3,
+            ncol=4,
             frameon=False,
         )
         return figure
@@ -886,6 +960,131 @@ def _save_figure(figure: Figure, output_dir: Path, name: str) -> None:
     for extension in ("png", "pdf"):
         figure.savefig(destination_dir / f"{name}.{extension}", dpi=200)
     figure.clear()
+
+
+def plot_quality_error_scatter(outcomes: pd.DataFrame, metric: str) -> Figure:
+    metric_spec = next(
+        (
+            (column, label)
+            for _, column, label in QUALITY_ERROR_SCATTER_METRICS
+            if column == metric
+        ),
+        None,
+    )
+    if metric_spec is None:
+        raise ValueError(f"Unknown Sokrates quality metric: {metric}")
+    metric_column, metric_label = metric_spec
+    required_columns = (
+        "compilation_status",
+        "codeql_status",
+        "infer_status",
+        "sokrates_status",
+        "category",
+        metric_column,
+        "codeql_issues",
+        "infer_issues",
+    )
+    missing_columns = [
+        column for column in required_columns if column not in outcomes
+    ]
+    if missing_columns:
+        raise ValueError(
+            "Cannot plot quality/error relationship; missing columns: "
+            + ", ".join(missing_columns)
+        )
+
+    eligible = outcomes.loc[
+        outcomes["compilation_status"].eq("success")
+        & outcomes["codeql_status"].eq("success")
+        & outcomes["infer_status"].eq("success")
+        & outcomes["sokrates_status"].eq("success")
+    ]
+    values = pd.DataFrame({
+        "x": pd.to_numeric(
+            eligible[metric_column].replace("", pd.NA), errors="raise",
+        ),
+        "codeql": pd.to_numeric(
+            eligible["codeql_issues"].replace("", pd.NA), errors="raise",
+        ),
+        "infer": pd.to_numeric(
+            eligible["infer_issues"].replace("", pd.NA), errors="raise",
+        ),
+    })
+    values["reported_findings"] = values["codeql"] + values["infer"]
+    values = values.dropna(subset=["x", "reported_findings"])
+    finite = values.apply(
+        lambda column: column.map(lambda value: math.isfinite(float(value))),
+    ).all(axis=1)
+    values = values.loc[finite]
+    point_categories = eligible.loc[values.index, "category"].astype(str)
+    present_categories = set(point_categories)
+    categories = [
+        category for category in CATEGORY_ORDER
+        if category in present_categories
+    ]
+    categories.extend(sorted(present_categories - set(categories)))
+
+    figure = Figure(figsize=(7.2, 5), layout="constrained")
+    axes = figure.subplots()
+    for category in categories:
+        category_points = values.loc[point_categories.eq(category)]
+        axes.scatter(
+            category_points["x"],
+            category_points["reported_findings"],
+            color=QUALITY_ERROR_CATEGORY_COLORS.get(category, "#777777"),
+            alpha=0.45,
+            label=category_label(category),
+            s=24,
+        )
+    axes.set(
+        title=f"{metric_label} vs. CodeQL + Infer reported findings",
+        xlabel=metric_label,
+        ylabel="CodeQL + Infer reported findings per file",
+    )
+    axes.grid(alpha=0.25)
+    if categories:
+        axes.legend(title="Problem category", loc="best")
+    if values.empty:
+        axes.text(
+            0.5,
+            0.5,
+            "No compiled files with both analyses and a valid Sokrates metric",
+            ha="center",
+            va="center",
+            transform=axes.transAxes,
+        )
+    return figure
+
+
+def plot_quality_error_relationships(
+    outcomes: pd.DataFrame,
+    output_dir: Path,
+) -> None:
+    for slug, metric, _ in QUALITY_ERROR_SCATTER_METRICS:
+        required_columns = (
+            "compilation_status",
+            "codeql_status",
+            "infer_status",
+            "sokrates_status",
+            metric,
+            "codeql_issues",
+            "infer_issues",
+        )
+        missing_columns = [
+            column for column in required_columns if column not in outcomes
+        ]
+        if missing_columns:
+            print(
+                f"Warning: omitting {slug} quality/error scatter plot; "
+                "missing columns: " + ", ".join(missing_columns),
+                file=sys.stderr,
+            )
+            continue
+        _save_figure(
+            plot_quality_error_scatter(outcomes, metric),
+            output_dir,
+            f"quality_error_relationships_{slug}_scatter",
+        )
 
 
 def run(errors_file: Path) -> Path:
@@ -1130,6 +1329,19 @@ def run(errors_file: Path) -> Path:
                 output_dir,
                 f"sokrates_quality_distributions_{slug}_avg_runs_1_3",
             )
+            for category in categories:
+                category_slug = re.sub(
+                    r"[^a-z0-9]+", "_", category.lower(),
+                ).strip("_")
+                _save_figure(
+                    plot_sokrates_distribution(
+                        outcomes, metric, category=category,
+                    ),
+                    output_dir,
+                    "sokrates_quality_distributions_"
+                    f"{slug}_avg_runs_1_3_{category_slug}",
+                )
+    plot_quality_error_relationships(outcomes, output_dir)
     _remove_obsolete_aggregate_figures(output_dir)
     return output_dir
 

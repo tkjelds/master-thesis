@@ -2,7 +2,7 @@
 This chapter presents the results of the benchmark.
 The Overview summarizes compilation outcomes, pipeline pass rates, and analysis runtimes.
 The Concurrency section reports findings from CodeQL and Infer.
-The Code Quality section presents the structural measurements collected with Sokrates and examines their association with reported concurrency findings.
+The Code Quality section presents the structural measurements collected with Sokrates.
 The chapter ends with a summary of the main observations.
 
 \section{Overview}
@@ -189,81 +189,185 @@ For OpenAI GPT-6-Luna, the heatmaps show 8.33 Infer findings and 29.67 CodeQL fi
 Infer shows no findings for \texttt{GomokuVersionState} or \texttt{LexicalGraphProvider}, while CodeQL shows findings for both.
 
 Asterisks mark cells with fewer than three completed analyses, so these values, including zeros, should be interpreted cautiously.
+\newpage{}
+\section{Code Quality metrics}
+This section describes the code quality metrics obtained by using Sokrates on compilable files.
+The Sokrates tool reports lines of code (LOC), mean unit size, and mean conditional complexity.
+Ending with ... 
 
-\section{Code Quality}
-Sokrates metrics displayed in the following figures are LoC, Unit size and conditional complexity, respectively.
-The figures compare the median and interquartile range of each metrics across problem categories and client--model pairs.
-Only files that sucesfully compiled are included in the Sokrates analysis across the 3 runs.
-For the graphs, the dot marks the median, and the whiskers are the interquartile range.
-API and harness models are adjacent, while local models appear last.
+The following distribution figures summarize the mean, median, and interquartile range (IQR)\footnote{The interquartile range spans the 25th to the 75th percentile, covering the middle half of the data.} for successfully compiled programs from runs 1--3, grouped by problem category and client--model pair.
+Each $n$ label counts the measurements in that group, where non-compilable programs are excluded.
+Circles mark medians, diamonds mark means, and whiskers mark the IQR.
+API and Harness results appear next to each other, followed by the local models.
 
-Appendix~\ref{app:sokrates-statistics} lists the mean, median, min and max for each model.
-
-\begin{figure}[p]
+Appendix~\ref{app:sokrates-statistics} provides additional summary statistics, including minimum and maximum values, for each client--model pair and problem category.
+\subsubsection{Lines of code}
+\begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_lines_of_code_avg_runs_1_3.pdf}
-    \caption{Median and interquartile range of lines of code per program, by problem category and client--model pair.}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_lines_of_code_avg_runs_1_3_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_lines_of_code_avg_runs_1_3_advanced_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_lines_of_code_avg_runs_1_3_novel_problems.png}
+    \caption{Median, mean, and interquartile range of lines of code per program, by client--model pair.
+    The panels show Data Structures, Advanced Data Structures, and Novel Problems, respectively.
+    Circles mark medians, and diamonds mark means.}
     \label{fig:sokrates-lines-of-code}
 \end{figure}
 \FloatBarrier
 
-General ranking of mean LOC, is Advanced data structure, Novel Problems, and then data structures, with the fewest mean lines. 
-The mean LOC for the data structure ranged around 147 to 187 for the frontier models across the clients, while the local models are 58 to 84 LOC, showing substantially fewer lines of code.
-In Data Structures, mean LOC is higher for API than Harness in all four matched model pairs, while both local models have lower means than the hosted models.
-We can also observe that the API clients have larger interquartile range, while the local models are substantially more narrow, showing that the output tended to have a more consistent size across the problems in the category. 
+Figure~\ref{fig:sokrates-lines-of-code} showcases the distribution of LOC for all client--model pairs, across the problem categories.
+Based on the figure we can observe that, across categories, mean LOC is generally highest in Advanced Data Structures, followed by Novel Problems and Data Structures.
+The higher LOC may reflect the scope or structure of problem the models are being tasked with.
+In Data Structures, the plotted means range from about 147 to 185 LOC for frontier models and from about 55 to 82 LOC for local models.
+API means are higher than Harness means in all four matched model pairs, and both local means are lower than the hosted-model means.
+The figure shows wider IQRs for API models than for local models, indicating less variation in local-model program sizes.
 
-In advanced data structures we observe large jump in LOC across every client--model pair, with some jump being more than double. 
-We can also observe that most frontier models tend to cluster around the same mean LOC, except for Harness-Claude-Sonnet-5.5 which has a significantly smaller mean.
-Since we only analyzed compiled files, the local models have very few data points to plot, with 2 and 4 for Gemma-4 and Qwen-2.5, respectively.
-For novel problems, we see a step back in terms of LOC from advanced data structures.
-Here, we also observe that Harness-Claude-Sonnet-5.5 have the lowest mean of the frontier models, with API-GPT-6.1-Terra having the highest.
-The same clustering of client--model pairs that occured in advanced data structures is also present, but less pronounced.
+For Advanced Data Structures, mean LOC is higher than in Data Structures for every client--model pair, more than doubling in some cases.
+Frontier-model means are generally similar, except for Harness Claude Sonnet 5.5, which has a notably lower mean.
+The compiled-only figure includes only two Local Gemma and four Local Qwen programs in this category, so these distributions should be interpreted cautiously.
+In Novel Problems, mean LOC is lower than in Advanced Data Structures for every pair.
+Harness Claude Sonnet 5.5 has the lowest mean among frontier models, while OpenAI API GPT-6 Luna has the highest.
+The compiled-only figure shows a similar grouping of client--model pairs to Advanced Data Structures, but the clustering is less pronounced.
 
-\begin{figure}[p]
+\subsubsection{Mean unit size}
+\begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_unit_size_avg_runs_1_3.pdf}
-    \caption{Median and interquartile range of mean unit size (LOC per unit), by problem category and client--model pair.}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_unit_size_avg_runs_1_3_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_unit_size_avg_runs_1_3_advanced_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_unit_size_avg_runs_1_3_novel_problems.png}
+    \caption{Median, mean, and interquartile range of mean unit size (LOC per unit), by client--model pair.
+    The panels show Data Structures, Advanced Data Structures, and Novel Problems, respectively.
+    Circles mark medians, and diamonds mark means.}
     \label{fig:sokrates-mean-unit-size}
 \end{figure}
 \FloatBarrier
 
-In Data Structures, Harness mean unit size is higher than API in three of the four matched model pairs, contrasting the finding from LOC.
-Harness Claude Sonnet has the highest mean, while Local Gemma has the highest median in the compiled-only figure.
-The Harness Claude Sonnet appendix mean is well above its median, and its table maximum is much higher than the maxima for the other rows.
+Across categories, mean unit size is highest in Novel Problems, followed by Advanced Data Structures and Data Structures, perhaps again reflecting a progression in scope for each category.
+The mean unit size from frontier models across the categories range from 9.4 to 13.7, from Harness-Claude-Sonnet-5.5 and Harness-GPT-6.1-Terra, respectively. 
+This suggest a pretty uniform unit size across all the categories.
+In Data Structures, Harness and API mean unit size is very similar, never ranging more than than a single lien of code from each other.
+Local Qwen2.5-Coder 7B Instruct has the lowest plotted mean unit size among all pairs at around 8.2.
+Harness GPT-6 Luna has the widest IQR, with Harnes-Claude-Sonnet-5.5 having the most narrow, suggesting more consistent unit size.
 
-In Advanced Data Structures, API means exceed Harness means in three of the four matched pairs, and OpenAI API GPT-6 Luna has the largest appendix mean.
-The compiled-only local distributions include only two Gemma and four Qwen programs, so these rows should be interpreted cautiously.
+In Advanced Data Structures, API mean unit size exceeds the Harness mean in all four matched pairs, with small amount in all except Claude-Sonnet-5.5, where the gap is larger.
+Claude-Sonnet-5.5 also had the lowest mean by more than 1.5 LOC, when compared to the other frontier models.
+We also observe that GPT-6-Terra has the widest IQR for both API and harness.  
+As, with the Local models, due to them only generating 6 compilable advanced data structure files, there results are lacking.
+Overall, the figure generally shows wider IQRs than in Data Structures.
+In Novel Problems, API mean unit size is larger the Harness mean in three of the four matched pairs, with Harness-GPT-6.1 Terra being the exception.
+IQRs are generally narrower than in Advanced Data Structures, suggesting a slightly more consistent unit size.
+Here we also observe the Claude-Haiku-5.5, having the lowest mean and median unit sizes, of the frontier models, while also having the most narrow IQRs.
 
-In Novel Problems, Harness means exceed API means in three of the four matched pairs, with Claude Haiku the exception.
-Harness Claude Sonnet has the largest appendix mean unit size.
-
-Across categories, every appendix mean is higher for Novel Problems than for Data Structures, but the category with the largest mean varies by client--model pair.
-The compiled-only median is highest in Novel Problems for nine of the ten pairs.
-
-\begin{figure}[p]
+\subsubsection{Conditional complexity}
+\begin{figure}[!htb]
     \centering
-    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3.pdf}
-    \caption{Median and interquartile range of mean conditional complexity per program, by problem category and client--model pair.}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3_advanced_datastructures.png}
+\end{figure}
+\begin{figure}[!htb]
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{../Final_generations/visualisation/distributions/sokrates/sokrates_quality_distributions_mean_conditional_complexity_avg_runs_1_3_novel_problems.png}
+    \caption{Median, mean, and interquartile range of mean conditional complexity per program, by client--model pair.
+    The panels show Data Structures, Advanced Data Structures, and Novel Problems, respectively.
+    Circles mark medians, and diamonds mark means.}
     \label{fig:sokrates-mean-conditional-complexity}
 \end{figure}
 \FloatBarrier
 
-In Data Structures, Harness Claude Sonnet has the largest appendix mean conditional complexity, while Local Qwen has the smallest.
-The Harness Claude Sonnet mean is also notably above its median.
+Figure~\ref{fig:sokrates-mean-conditional-complexity} shows that mean conditional complexity is higher in both Advanced Data Structures and Novel Problems than in Data Structures for every client--model pair.
+Suggesting a separation from the basic data structures to the more advanced and novel problems.
+The means range from 2.10 to 2.88 in Data Structures, from 2.96 to 3.52 in Advanced Data Structures, and from 2.66 to 3.88 in Novel Problems.
 
-In Advanced Data Structures, Harness means are higher for both Claude models, while API means are higher for both GPT models.
-Harness Claude Sonnet has the largest appendix mean, followed by OpenAI API GPT-6 Luna.
-The compiled-only local distributions include only two Gemma and four Qwen programs, so these rows should be interpreted cautiously.
+In Data Structures, Anthropic API Claude Sonnet 5.5 has the highest mean and median, while Local Qwen2.5-Coder 7B Instruct has the lowest mean.
+There also does not seem to be a distinct difference between the API and harness client for the data structure category.
+In Advanced Data Structures, the medians are more tightly grouped than in Data Structures, and the IQR is narrower for seven of the ten pairs.
+This would suggest a very consistent branch complexity across the generations for this category.
 
-In Novel Problems, Harness Claude Sonnet has the largest appendix mean, while Local Gemma has the highest median in the compiled-only figure.
-The appendix maximum for Harness Claude Sonnet is far above its median, and maxima are substantially above medians for several other rows.
+In Novel Problems, Local Gemma 4 E4B has the highest mean (3.88), closely followed by Harness Claude Sonnet 5.5 (3.84).
+The IQR is wider than in both other categories for seven of the ten pairs, suggesting ver disparate results from generations.
+Claude-Sonnet-5.5 have the widest IQRs in this category, for both the harness and api version.
+These measurements describe structural branching complexity and do not by themselves establish code quality or the presence of errors.
 
-Across categories, every appendix mean is higher for Novel Problems than for Data Structures.
-Novel Problems or Advanced Data Structures has the highest appendix mean depending on the client--model pair, while the compiled-only median is highest in Advanced Data Structures for six of the ten pairs.
-Appendix means summarize successful Sokrates measurements with usable values, whereas the figures include only compiled programs.
+\subsection{Relationship with reported concurrency findings}
+This section examines whether Sokrates structural metrics are associated with the number of findings reported by CodeQL and Infer.
 
+\begin{figure}[!htb]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../Final_generations/visualisation/quality_error_relationships/figures/quality_error_relationships_mean_unit_size_scatter.png}
+        \par\small \textbf{A}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../Final_generations/visualisation/quality_error_relationships/figures/quality_error_relationships_mean_conditional_complexity_scatter.png}
+        \par\small \textbf{B}
+    \end{minipage}
 
+    \par\vspace{4pt}
+    \begin{minipage}[t]{0.62\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../Final_generations/visualisation/quality_error_relationships/figures/quality_error_relationships_lines_of_code_scatter.png}
+        \par\small \textbf{C}
+    \end{minipage}
+    \caption{Per-file Sokrates metrics versus reported errors from Infer and CodeQL.
+    Panels (a), (b), and (c) show mean unit size, mean conditional complexity, and lines of code, respectively.
+    Each point represents one analyzed file.}
+    \label{fig:discussion-quality-findings}
+\end{figure}
+In observing Figure~\ref{fig:discussion-quality-findings}, there is no clear visual relationship between mean unit size or mean conditional complexity and the number of combined CodeQL and Infer reported findings.
+Files with similar metric values can have very different finding counts, and zero- or low-finding files appear across the ranges of all three metrics.
+The lines-of-code plot shows some of the largest finding counts among larger files, but many large files also have few or no reported findings.
+Some smaller files also have comparatively high counts.
 
+The category colors show that the distributions differ across problem categories.
+Advanced Data Structures contains several of the highest-count observations, alongside many files with no reported errors.
+This variation suggests that problem category, is the main contributing factor to whether a program is going to report errors.
+The firgure~\ref{fig:codeql-problem-heatmaps} also show that some problems within the same category had markedly higher finding counts than others, and some with no reported findings across model-client pairs.
+Program LOC was also on average higher for Novel and Advanced data structure categories, as such LOC as metrics cannot in it of itself explain a relationship to reported errors.
 
+\subsection{Comparison with JDK implementations}
+This section compares Sokrates measurements for generated data structures with no counted CodeQL or Infer findings against measurements for corresponding OpenJDK implementations.
+The table covers eight prompts, with 30 generated files per prompt and 240 files in total.
+Of these, 100 files compiled successfully and had zero counted CodeQL and Infer findings.
+The $n$ column gives the number of qualifying generated files for each prompt, ranging from 3 for \texttt{linked\_queue} to 17 for \texttt{priority\_queue}.
+Benchmark values are means over the qualifying files for each prompt, while each JUC value is measured from one OpenJDK 17.0.18 source file.
+\input{tables/sokrates_direct_juc_comparison.tex}
 
+Benchmark mean LOC is lower than JUC LOC for six of the eight prompts; the exceptions are \texttt{skip\_list\_set} and \texttt{set}.
+At the same time, benchmark mean unit size and mean McCabe are higher for six prompts, with lower values only for \texttt{linked\_queue} and \texttt{linked\_deque}.
+Thus, \texttt{skip\_list\_map}, \texttt{list}, \texttt{priority\_queue}, and \texttt{delay\_queue} have lower total LOC but higher per-unit metrics than their JUC counterparts, while the linked queue and deque are lower on all three metrics.
+This shows that source size and per-unit structure do not vary in lockstep.
+These differences are descriptive because benchmark values average 3--17 generated files per prompt, whereas each JUC value comes from one source file.
+The sample includes only generated files that compiled and had no counted findings, so it does not describe all outputs.
+Differences in these Sokrates metrics do not establish that either source set has higher code quality.
+
+\FloatBarrier
+
+\section{Summary}
+
+The concurrency analyses reported different patterns across tools and problem categories.
+CodeQL reported the most findings in the not-thread-safe category, while escaping findings were rare; Infer reported more read/write races than unprotected writes.
+Advanced Data Structures had the highest mean findings per analyzed program for both tools, although CodeQL's share of programs with at least one finding was highest for Novel Problems.
+The API--Harness comparison showed no consistent difference for CodeQL, and Infer reported fewer mean findings for the harness in eight of twelve matched model--category comparisons.
+HashedArrayList and HierarchicalScheduler were prominent problem-level hotspots for both tools.
+
+Overall, the Sokrates figures show no consistent API--Harness pattern across the metrics, as the relative mean values vary by problem category and model.
+The distributions often overlap, and these structural measurements do not establish a general code-quality advantage for either client type.
+For Data Structures, Local models generally generated programs with fewer lines of code than the API and Harness models.
+Differences in mean unit size and mean conditional complexity were less consistent.
+
+The category ranking differs across metrics.
+Mean LOC is generally highest in Advanced Data Structures, whereas mean unit size is highest in Novel Problems.
+Data Structures generally has the lowest mean values across the metrics.
+This suggests a distinction between Data Structures and the other two categories.
 
