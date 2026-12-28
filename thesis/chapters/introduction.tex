@@ -2,7 +2,7 @@
 Large language models (LLMs) are used by developers to support software engineering tasks, including code generation.
 In the 2025 JetBrains State of Developer Ecosystem survey, 85\% of respondents reported regularly using AI tools for coding and development, and 62\% reported regularly using at least one AI coding assistant, agent, or code editor~\cite{jetbrains2025developer}.
 These tools offer different ways of interacting with a model.
-A developer may request code through a chat interface or an application programming interface (API), or use an agentic harness, like Claude code or Github Copilot which maintain a large enterprise market share.
+A developer may request code through a chat interface or an application programming interface (API), or use an agentic harness, like Claude code or Github Copilot.
 A harness manages the model's interaction with a development environment, allowing it to use tools such as terminal commands, file search and editing, and web search.
 The adoption of these developer-facing tools motivates investigating whether the environment through which a model generates code affects the quality or correctness of its output.
 
@@ -11,7 +11,7 @@ Modern software uses concurrency to make use of multicore hardware and to remain
 However, managing several threads that share resources introduces additional requirements for correctness.
 The outcome can depend on how operations from different threads are interleaved, and repeated executions may produce different results.
 In Java, a class intended for concurrent use must protect its shared mutable state and ensure that its initialization and updates are visible to other threads~\cite{goetz2006jcip}.
-An error in synchronization or object publication can therefore affect the correctness of code that otherwise appears to work.
+An error in synchronization or object publication can therefore affect the correctness of code.
 
 Concurrency errors are also difficult to detect through ordinary testing.
 A bug may only appear under a small set of thread interleavings, which a test suite may never execute.
@@ -20,7 +20,7 @@ This motivates analysis methods that examine more than the executions observed d
 J{\aa}tten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} developed CodeQL queries that examine whether Java classes protect their state, publish fields safely, and synchronize conflicting accesses.
 Their work provides a basis for investigating these properties in generated classes as well as in developer-written software.
 
-When review related work it was found that research on LLM-generated concurrent code is very limited.
+When reviewing related work it was found that research on LLM-generated concurrent code is very limited.
 At the time of writing (December 2026), only a single benchmark was found that analysed LLMs capabilities of generating concurrent. 
 The benchmark by Huang et al.~\cite{huang2026concur}, ConCur, addresses the emphasis on sequential code in existing code-generation benchmarks.
 It evaluates generated concurrent Java programs using Java PathFinder, a model checker that explores thread interleavings within configured bounds.
@@ -28,7 +28,8 @@ The authors found that models often produced compilable programs without produci
 This motivates further evaluation of generated code, including class-level thread-safety properties and the role of agentic harnesses rather than direct model access alone.
 
 This thesis investigates these questions through a benchmark for concurrent Java class generation.
-The benchmark uses CodeQL and Infer to identify concurrency-related errors in the generated class files.
+The benchmark uses CodeQL, and the static analysis tool Infer, to identify concurrency-related errors in the generated class files.
+To complement the correctness and concurrency-analysis outcomes, the benchmark also characterizes the generated solutions size and structure.
 The benchmark also compares code generated through direct API calls with code generated through agentic harnesses for comparable models and prompts, motivated by the adoption of LLM harnesses by enterprise.
 
 The runtime of the analysis pipeline is another practical concern.
@@ -42,7 +43,7 @@ As such, the thesis poses the following research questions:
 	\item{\textbf{RQ.1} What types and amounts of concurrency-related findings do CodeQL and Infer report in LLM-generated concurrent Java code?}
 	\item{\textbf{RQ.2} What is the structural code quality of LLM-generated concurrent Java code, as characterized by Sokrates metrics for lines of code, mean unit size, and mean conditional complexity (branching complexity)?}
 	\item{\textbf{RQ.3} For comparable models and prompts, how do direct API calls and agentic harnesses differ in reported concurrency findings and structural code-quality metrics?}
-	\item{\textbf{RQ.4} How long does the analysis pipeline take to run, and can it achieve a duration below the 3.4-minute GitHub Actions reference?}
+	\item{\textbf{RQ.4} How long does the analysis pipeline take to run on the problems posed by the benchmark, and can it achieve a duration below the 3.4-minute GitHub Actions reference?}
 \end{itemize}
 
 \subsubsection{Thesis Structure}
