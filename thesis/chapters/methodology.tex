@@ -1,16 +1,16 @@
 \chapter{Methodology}
 This chapter explains and motivates the processes used in the developed benchmark.
 First, it gives an overview of the benchmark pipeline, from prompt generation to analysis.
-Then, it describes the individual steps of the pipeline: prompt design and problem categorisation, the models and harnesses, preprocessing of the generated results, and the analysis step, wherein the various tools are also described.
+Then, it describes the individual stages of the pipeline: prompt design and problem categorisation, the models and harnesses, preprocessing of the generated results, and the analysis stage, wherein the various tools are also described.
 Next, it covers threats to validity, including the challenges regarding reproducibility.
 Finally, an AI disclosure describing how LLMs were used during this thesis.
 
 \section{Benchmarking pipeline overview}
-This section gives an overview of the pipeline, where the following subsection gives additional details and motivation for the individual steps.
-The benchmarking process is decomposed into separate steps that fit into a pipeline. 
-The pipeline is constructed so that every step can run without direct knowledge of previous steps, relying only on the arguments provided at execution.
+This section gives an overview of the pipeline, where the following subsection gives additional details and motivation for the individual stages.
+The benchmarking process is decomposed into separate stages that fit into a pipeline. 
+The pipeline is constructed so that every stage can run without direct knowledge of previous stages, relying only on the arguments provided at execution.
 This was done in part for composability, which makes it straightforward to add analysis tools or model/harnesses.
-The pipeline also produces artifacts from the steps which is to be used as inputs for the subsequent step.
+The pipeline also produces artifacts at each stage, which are used as inputs for the subsequent stage.
 The benchmark is developed in Python, version 3.14, and its dependencies are managed with \texttt{uv}.
 The official \texttt{openai} and \texttt{anthropic} software development kits are used to call the provider APIs, and \texttt{python-dotenv} loads the API keys from the environment.
 The external tools are run as subprocesses by the pipeline, namely the Java compiler, CodeQL, and Infer.
@@ -20,23 +20,23 @@ Figure~\ref{fig:benchmarking-pipeline} gives an overview of the benchmarking pip
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/Pipeilne_visualisation.png}
+    \includegraphics[width=\textwidth]{figures/Pipeline_final.png}
     \caption{Overview of the benchmarking pipeline.}
     \label{fig:benchmarking-pipeline}
 \end{figure}
 
-It starts with a prompt generation step, wherein prompts are constructed from a problem set and a base prompt skeleton, which contains an introduction and implementation requirements. 
-The prompts are saved as artifacts for review, and are the input of the next step.
-Code generation is handled by \textit{clients}, each of which wraps one model or harness behind the same Python interface, which exposes a single \texttt{call} method that takes a prompt and returns the response as text.
+It starts with a \textbf{prompt generation} stage, wherein prompts are constructed from a problem set and a base prompt skeleton, which contains an introduction and implementation requirements. 
+The prompts are saved as artifacts for review, and are the input of the next stage.
+\textbf{Code generation} is handled by \textit{clients}, each of which wraps one model or harness behind the same Python interface, which exposes a single \texttt{call} method that takes a prompt and returns the response as text.
 The runner sends every prompt to every configured client, and a new model or harness is added by implementing the interface, without changes to the rest of the pipeline.
-Following that, pre-processing happens, wherein it removes any leftover artifacts from generation, that would otherwise not allow the program to compile and be analyzed. 
-After, there is a compilation check, that records whether or not a file compiles with \texttt{javac}, the result is recorded and stored.
+Following that, \textbf{pre-processing} happens, wherein it removes any leftover artifacts from generation, that would otherwise not allow the program to compile and be analyzed. 
+After, there is a \textbf{compilation check}, that records whether or not a file compiles with \texttt{javac}, the result is recorded and stored.
 A program that fails to compile does not get analyzed.
-Next, is analysis, where the compiled files are examined with several tools.
+Next, is \textbf{analysis}, where the compiled files are examined with several tools.
 CodeQL and Infer report concurrency errors, Sokrates measures code quality metrics.
 The output from the tools are recorded and stored as reports in \texttt{.json} format.
-Those reports are then used by data-collection and visualization.
-The following sections describe each step in more detail.
+Those reports are then used by \textbf{data-collection and visualization}.
+The following sections describe each stage in more detail.
 
 \subsection{Prompt categorisation and structure}
 The 48 prompts in the benchmark are divided into three categories: 18 Data Structures, 10 Advanced Data Structures, and 20 Novel Problems.
@@ -77,11 +77,11 @@ The requirements can be seen below.
     \item Ensure that all public operations are thread-safe and preserve the specified invariants when called concurrently by multiple threads.
     \item Do not serialize the entire program or all ordinary operations behind a single global or collection-wide lock.
     \item Preserve every specified API, linearizability, atomicity, snapshot, blocking/progress, complexity, and error-handling requirement.
-    \item Define a clear policy for operations that cannot complete immediately, such as a full bounded structure or an empty structure.
+    \item Define a clear policy for operations that cannot complete immediately.
     If operations block, use \texttt{wait}/\texttt{notifyAll} correctly and guard waits with \texttt{while} loops.
-    \item Do not use busy-waiting, \texttt{Thread.sleep}, or arbitrary delays as a synchronization mechanism.
+    \item Do not use busy-waiting, \texttt{Thread.sleep}, or arbitrary delays as a synchronization mechanism./
     \item Output only the Java source code.
-    Do not include Markdown fences, explanations, tests, or additional files.
+    Do not include Markdown fences\footnote{Markdown fences are three backticks marking a code block, which would make a java program unable to compile}, explanations, tests, or additional files.
 \end{itemize}
 
 The following excerpt from the \texttt{RPGCharacter} prompt shows how the problem and its contract are combined with the intro and requirements.
@@ -175,22 +175,23 @@ The models chosen for the API clients are therefore mirrored in the harness sele
 This comparison is explored further in the results and discussion chapters.
 
 \subsection{Preprocessing}
-The step after code generation is not analysis, but preprocessing.
+The stage after code generation is not analysis, but preprocessing.
 Although care was taken to specify the format in which the LLM should output its code, there is no guarantee that the format is followed.
 Preprocessing is therefore necessary before analysis.
-The intention of the step is to make the LLM output suitable for analysis, which requires, in part, that the program can compile using \texttt{javac}.
-The step is a best-effort attempt at automating this process.
-It was altered throughout the development of the pipeline, as more programs were generated during testing and observed for fixable errors.
+The intention of the stage is to make the LLM output suitable for analysis, which requires, in part, that the program can compile using \texttt{javac}.
+This stage is a best-effort attempt at automating this process.
+The stage was refined throughout the development of the pipeline, as more programs were generated during testing and observed for fixable errors.
 
 A frequent occurrence was the generation of Markdown delimiters, which make a Java file unable to compile.
-These are removed in the preprocessing step through regular expressions.
+These are removed in the preprocessing stage through regular expressions.
 Before a program can be analyzed, the generated class also needs to be annotated with \texttt{@ThreadSafe}.
 Again, there is no guarantee that this occurs during generation, so the annotation is added in preprocessing.
 This is done by matching the class declaration with a regular expression, after which a line with the annotation is added above it.
 
 \subsection{Analysis}
-The analysis step examines every preprocessed file with four tools.
-CodeQL and Infer search for concurrency errors, Sokrates measures code quality metrics.
+The analysis stage examines every preprocessed file with four tools.
+CodeQL and Infer search for concurrency errors.
+Sokrates measures code quality metrics.
 Each tool is run on every model directory, and its output is stored as a report next to the generated files.
 A report contains one record per file, which states whether the file was analyzed, together with the findings or metrics, or the error that prevented the analysis.
 Files that could not be analyzed are therefore recorded, rather than silently dropped.
@@ -208,12 +209,9 @@ The third query, \textit{escaping}, reports non-private, non-final, and non-vola
 The results are exported in the SARIF format\footnote{SARIF stands for Static Analysis Results Interchange Format, a JSON-based standard for representing static-analysis results.}, and each result is recorded with its query, message, file, and line.
 
 \subsubsection{Infer}
-Infer is run with the RacerD and starvation checkers, where all of the default checkers are disabled~\cite{infer,blackshear2018racerd,infer-starvation}.
-RacerD reports data races through a compositional analysis of how fields are accessed, while the starvation checker reports deadlocks and blocking operations performed while a lock is held.
+Infer is run with the RacerD exclusively, and all of the default checkers are disabled~\cite{infer,blackshear2018racerd}.
 Infer observes the compilation of a file, and is therefore run on each file separately, through a \texttt{javac} invocation.
 The \texttt{@ThreadSafe} annotation that was added in preprocessing is registered as an alias, so that RacerD treats the class as intended for concurrent use.
-Infer fails on paths that contain a colon, which the timestamped generation directories do.
-Every file is therefore copied to a temporary directory without a colon, analyzed there, and the \texttt{infer-out} directory is then copied back.
 Each issue is recorded with its type, severity, procedure, and location.
 A file for which Infer exits with an error is recorded as not analyzed, together with the last lines of its output.
 

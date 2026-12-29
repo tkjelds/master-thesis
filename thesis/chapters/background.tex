@@ -7,24 +7,24 @@ Finally, it introduces static analysis, both in general and as a means of findin
 
 \section{Large Language Models in software engineering}
 Many people may have first encountered large language models in late 2022, when OpenAI publicly released ChatGPT.
-The foundational paper, which introduced the Transformer architecture that underpins LLMs, was published in 2017.
+The foundational paper, which introduced the Transformer architecture that underpins LLMs, was published in 2017~\cite{vaswani2017attention}.
 The paper's main contribution was to enable parallel training and improve the modeling of long-range relationships across tokens.
 
-LLMs are neural networks trained on vast corpora of text, and some are also trained on audio, image, and video data.
+LLMs are neural networks trained on vast corpora of text, and some are also trained on audio, image, and video data~\cite{zhao2023survey}.
 When training an LLM, the parameters are adjusted, those being the weight that gets used in calculations when generating an output.
 These number in the billions for on-device models and in the trillions for frontier-lab models.
 A parameter is a learned value in the neural network, such as a weight.
 During training, the model adjusts its parameter values to better reflect patterns in the training data.
-
 Before training, the data is preprocessed through a process called tokenization.
-Tokenization is a text-embedding method in which raw text is converted into numerical IDs that models can process.
+Tokenization is a text-embedding method in which raw text is converted into numerical IDs that neural networks can process.
 The tokenizer's vocabulary is the set of token units it can represent, with each unit associated with an integer ID.
-Each ID is a key into an embedding matrix, which maps the ID to a high-dimensional vector.
+Each ID is a key into an embedding matrix, which mapsfsdfsadf the ID to a high-dimensional vector.
 During training, the model adjusts these vectors so that tokens used in similar contexts lie closer together in the multidimensional space.
-Older precursors of LLMs assigned each ID a single static vector regardless of context, whereas modern Transformer models use self-attention to dynamically update and blend a token vector based on the surrounding tokens.
+Traditional word embeddings assign one context-independent vector to each word, whereas LLMs produce context-dependent representations for tokens based on their input context~\cite{peters2018deepcontextualized,zhao2023survey}.
+This initial stage of training an LLM is called pre-training.
 
-After pretraining, many language models undergo post-training to make their responses more useful and better aligned with instructions and human preferences.
-This can include supervised fine-tuning on examples of prompts and desired responses, as well as preference-based methods such as reinforcement learning from human feedback.
+After pre-training, many language models undergo post-training to make their responses more useful and better aligned with instructions and human preferences.
+This can include supervised fine-tuning on examples of prompts and desired responses, as well as preference-based methods such as reinforcement learning from human feedback, changing the weights to make highly-rated answers more likely.
 These methods shape how a model responds, but they do not guarantee that its answers are correct or that generated code is safe.
 The specific methods vary between models, and are not always publicly disclosed.
 \begin{figure}[!htbp]
@@ -37,7 +37,7 @@ The specific methods vary between models, and are not always publicly disclosed.
 
 Conversations with language models are often represented as sequences of messages, each marked with a role that identifies its source.
 A system message typically contains instructions supplied by the application, while a user message contains the user's request and any context they provide.
-Assistant messages contain model-generated responses, and tool messages may contain results returned by external tools.
+Tool messages may contain results returned by external tools.
 The exact roles and how they are handled depend on the model and interface.
 
 Input and output tokens describe how tokens are used in an interaction, rather than distinct kinds of tokens.
@@ -49,36 +49,35 @@ For an LLM, this usually means generating a response one token at a time.
 At each step, the model uses the prompt and previously generated tokens to calculate probabilities for possible next tokens, and a decoding method selects one to append to the context.
 This process repeats until a stopping condition is met, such as generating an end token or reaching a length limit.
 The prompt, available context, and decoding settings can affect the generated tokens.
-{insert diagram/figure: Decoder-only LLM inference flow from tokenization and embeddings through Transformer layers to next-token selection and the generation loop here}
 
 An LLM harness uses these different message roles to perform tool calls. 
-The LLM can therefore generate specific token that can activate tool calls on the caller machine.
-When a tool call then returns an output, I.e the contents of a file or a grep command through the terminal, the harness then appends the content and uses that as a part of inference when generating the next token. 
+The LLM can therefore generate specific tokens that can activate tool calls on the caller machine.
+When a tool call returns output, such as a file's contents or the results of a terminal command, the harness appends it to the context for generating the next token.
 As a user you can restrict which tools the harness should be able to call.  
 
 Most of the models evaluated in this thesis are reasoning models, which are designed to use additional computation during inference before returning a final response.
 Depending on the model, this may involve generating intermediate tokens, often called reasoning tokens, before generating the final answer.
 These reasoning tokens are not always exposed in the user-facing response, and their format and visibility vary by model and interface.
-Typically, When interacting with models the degree in which they spend additional computation on reasoning can be set by the user, typically set as low, medium, high, and is generally known as reasoning effort.
-This additional processing has been shown to generally improve performance on benchmark, also scaling with reasoning effort.
+Typically, when interacting with models the degree in which they spend additional computation on reasoning can be set by the user, typically set as low, medium, high, and is generally known as reasoning effort.
+This additional processing has been shown to generally improve performance on benchmark.
 
 \section{Concurrency}
-Concurrency is the property of a program that allows several tasks to make progress during overlapping periods of time.
+Concurrency is a programming approach in which a program is structured so that several tasks can make progress during overlapping periods of time.
 It is commonly distinguished from parallelism, where multiple tasks are executed at the simultaenously on separate processing units.
 A concurrent program may run on a single core by interleaving its tasks, whereas a parallel program requires hardware that can execute them simultaneously.
 In practice, the two are often combined, as modern processors have multiple cores and concurrent programs are scheduled across them.
 
-The main motivation for concurrency is to make better use of this hardware and to keep programs responsive while waiting for slow operations, such as disk or network access.
+The main motivation for concurrency is to make better use of multi-core hardware and to keep programs responsive while waiting for slow operations, such as disk or network access.
 The unit of execution in most concurrent programs is the thread, which is an independent sequence of instructions that shares the memory of the process it belongs to.
 Because threads share memory, they can communicate cheaply, but they can also interfere with each other when they access the same data.
 The operating system or runtime decides when each thread runs, and a programmer can generally not assume anything about the order in which operations from different threads are interleaved.
 
 Within a single thread, operations follow program order, so if a thread performs the operations a1, a2, and a3, they appear to execute in exactly that order.
 Between threads, however, there is no such guarantee, and operations a1, b1, and c1 from three different threads may be interleaved in any order unless the program explicitly constrains it.
-To control this, programs use synchronization primitives, such as locks, which allow only one thread at a time to execute a protected section of code, as well as condition variables, semaphores, and atomic variables~\cite{goetz2006jcip}.
+To control this, programs use synchronization primitives, such as locks, which allow only one thread at a time to execute a protected section of code, as well semaphores and atomic variables~\cite{goetz2006jcip}.
 Used correctly, these restrict the possible interleavings, but used incorrectly they can introduce errors that are hard to reproduce, since they depend on the timing of a particular execution.
 Two further concerns are how an object is made visible to other threads, known as safe publication, and how the internal state of a class is kept private so that other threads cannot reach it without going through its synchronization~\cite{goetz2006jcip}.
-the programmer intended
+
 Concurrency implementation strategies can also differ in their granularity.
 Coarse-grained synchronization protects a large portion of a data structure or class with a single lock, which simplifies coordination but can prevent independent operations from executing concurrently, and when taken to extremes can make a program functionally sequential.
 Fine-grained synchronization uses separate locks for different parts of the shared state, allowing independent operations to proceed concurrently but making it more difficult to preserve consistency.
@@ -86,16 +85,16 @@ Generally, the task of a developer is to balance complexity, while achieving the
 
 The following section introduces the concurrency model of Java, what it means for a program to be thread-safe, and the concurrency errors investigated in this thesis.
 
-\subsection{Java memory model}
+\subsection{Java memory model (JMM)}
 The work done in this thesis is based on generation of concurrent Java class files, therefore it is prudent to get a base understanding of the Java memory model.
 Modern compilers may generate instructions in a different order than the one suggested by the source code, or store variables in registers instead of in memory~\cite[sec.~16.1]{goetz2006jcip}.
-In sequential programming, absent of threads, these optimizations done by the compiler usually do not affect the execution of the program, except to speed up its execution.
-But in multi-threaded environments, these optimizations can have an effect on correctness when threads share resources, as we have no guarantee of the interleavings between threads.
+In sequential programming, absence of threads, these optimizations done by the compiler do not affect the execution of the program, except to speed up its execution.
+But in multi-threaded environments, these optimizations can have an effect on correctness when threads share resources, as we have no guarantee of the interleavings between threads or the safe-publication of classes.
 The memory model thus creates a set of rules that the JVM follows, which specify when a write to a variable becomes visible to other threads.
 
 In the JMM, a happens-before relationship is a formal guarantee that memory writes performed by one specific statement are visible to another specific statement.
-Without a happens-before relation, there are no guarantees in how the JVM might reorder the instructions.
-There are many happens-before relations specified by the JMM, some of the most relevant are~\cite[sec.~16.1.3]{goetz2006jcip}:
+Without a happens-before relation, there are no guarantees in how the JVM might reorder the instructions nor the visibility.
+The JMM specifies several rules regarding a happens-before relation; the most relevant to this thesis are~\cite[sec.~16.1.3]{goetz2006jcip}:
 \begin{itemize}
     \item \textbf{Program order:} each action in a thread happens-before every later action in that same thread.
 	\item \textbf{Monitor lock:} releasing a monitor happens-before every later acquisition of that same monitor, so everything the releasing thread did is visible to the next thread that acquires the lock.
@@ -104,7 +103,7 @@ There are many happens-before relations specified by the JMM, some of the most r
 	\item \textbf{Transitivity:} if A happens-before B, and B happens-before C, then A happens-before C.
 \end{itemize}
 
-The consequences of having no happens-before relation can be seen in the following example, where two threads each write one shared variable and then read the other:
+The consequences of having no happens-before relation between shared memory can be seen in the following example, where two threads each write one shared variable and then read the other:
 
 \begin{lstlisting}[style=javacode]
 class Example {
@@ -131,7 +130,8 @@ The outcome $(0, 0)$ cannot be explained this way, since whichever read executes
 However, since neither \texttt{x} nor \texttt{y} is volatile, there is no happens-before relation between the write in one thread and the read in the other.
 The JVM and the hardware may therefore reorder the write and the read within a thread, as they access different variables, and $(0, 0)$ becomes a possible outcome~\cite[sec.~16.1]{goetz2006jcip}.
 This shows that the memory model concerns not only the interleaving of threads, but also which values a read is allowed to observe.
-Declaring both \texttt{x} and \texttt{y} volatile removes the reordering, as volatile accesses are ordered consistently across threads, and only the three interleaving outcomes remain.
+One way to prevent this outcome is to declare both \texttt{x} and \texttt{y} volatile; protecting the accesses with the same lock can also establish the required ordering.
+With both variables volatile, the resulting ordering guarantees exclude $(0, 0)$, leaving only the three interleaving outcomes.
 
 These guarantees concern visibility and ordering only, and do not make compound operations atomic.
 A volatile field does not prevent two threads from interleaving a read-modify-write such as \texttt{count++}, and updates can still be lost, whereas a lock provides both atomicity and visibility~\cite[sec.~3.1.4]{goetz2006jcip}.
@@ -142,16 +142,15 @@ Definitions for thread safety are many, but a frequent and popular choice is one
 
  ``A class is thread-safe if it behaves correctly when accessed from multiple threads, regardless of the scheduling or interleaving of the execution of those threads by the runtime environment, and with no additional synchronization or other coordination on the part of the calling code''~\cite[sec.~2.1]{goetz2006jcip}.
 
-Correct behavior is here understood as adherence to the specification of the class. 
-Which describes its invariants and the post-conditions of its operations.
+Correct behavior is here understood as adherence to the specification of the class,
+which describes its invariants and the post-conditions of its operations.
 
 The definition also places the responsibility for synchronization in the class itself, since clients should not need to add any coordination of their own.
 Note, however, that this holds for the individual operations of the class.
 A sequence of calls to individually thread-safe methods is not necessarily thread-safe, as another thread may interleave between the calls.
 Which is the case for compound actions such as check-then-act or read-modify-write~\cite[sec.~2.2]{goetz2006jcip}.
 
-One of the main objectives when writing a concurrent class is avoiding data races.
-A data race occurs when two threads access the same variable, at least one of the accesses is a write, and the accesses are not ordered by happens-before~\cite{goetz2006jcip}.
+A data race occurs when two threads access the same variable, at least one of the accesses is a write, and the accesses are not ordered by happens-before~\cite[sec.~16.1.3]{goetz2006jcip}.
 Since the JMM then permits a read to observe a stale value, or a value written out of program order, the outcome of the program depends on the timing of the threads.
 A class that contains a data race cannot satisfy Goetz's definition, as its behavior then depends on the scheduling and interleaving of the threads that access it.
 
@@ -162,13 +161,8 @@ There are many ways in which a class can accidentally allow such an execution, f
 \label{subsec:concurrency-errors}
 Ensuring that a class is thread-safe is a difficult task for developers.
 There is a large variety of concurrency bugs, as has been investigated by Lu  et al.~\cite{lu2008learning}.
-The concurrency errors that are investigated by static analysis tools are: Data races, inconsistent locking, Unsafe publication and Escaping state. 
+The concurrency errors that are investigated by static analysis tools are: Inconsistent locking, Unsafe publication and Escaping state. 
 What follows is a description of each error, with a code example where it aids understanding.
-
-\subsubsection{Data race}
-A data race, as defined in the previous section, can be an unsynchronized read-write conflict, where a reader may observe a stale value, or a write-write conflict, where one update may overwrite another.
-A common case is a read-modify-write such as \texttt{count++} on an unprotected field, which consists of a separate read, increment, and write, so two threads can read the same value and one increment is lost~\cite[sec.~2.2]{goetz2006jcip}.
-As shown in the memory model example above, the absence of happens-before also allows reads to observe values that cannot be explained by any interleaving of the threads.
 
 \subsubsection{Inconsistent locking}
 Inconsistent locking occurs when a field is protected by a lock in some accesses but accessed without it in others.
@@ -213,26 +207,22 @@ class Holder {
 \end{lstlisting}
 
 Since \texttt{config} is neither \texttt{volatile} nor \texttt{final}, and is not guarded by a lock, a thread calling \texttt{getConfig} may observe \texttt{null}, or a \texttt{Config} object whose fields still hold their default values, after another thread has called \texttt{init}.
-An object can be published safely by initializing it in a static initializer, storing its reference in a \texttt{volatile} field, an \texttt{AtomicReference}, or a \texttt{final} field or by storing it in a field guarded by a lock.
+An object can be published safely by initializing it in a static initializer, by using the types default value, storing its reference in a \texttt{volatile} field, an \texttt{AtomicReference}, or a \texttt{final} field or by storing it in a field guarded by a lock.
 
 \subsubsection{Escaping mutable state}
 Escaping mutable state occurs when a thread-safe class exposes its internal mutable state, for example through a non-private field.
 Code outside the class can then read and write the state directly, circumventing any synchronization the class uses internally.
 The class can then no longer guarantee its invariants regardless of how carefully its own methods are written~\cite[sec.~3.2]{goetz2006jcip}.
 
-If one thread calls \texttt{left} and acquires \texttt{a} while another thread calls \texttt{right} and acquires \texttt{b}, each thread then waits forever for the lock held by the other.
-The usual remedy is to impose a global order in which all threads acquire locks.
-
 \section{Static-analysis tools}
-In the context of programming and software development, A static analysis tools examines source code without executing it.
+In the context of programming and software development, static analysis tools examine source code without executing it.
 Different static analysis tools serve different purposes and aims, with some focusing on specific bug patters, while others focus on stylistic aspect of the code. 
-Since the static analysis tools don't need to execute the code they can operate safely and fast.
 They are designed to catch errors and bugs, before the file is ever executed.
-As a result of their speed, they are often included safety checks of a CI/CD pipeline, where they assist in automating code quality and safety checks.
+They are often included safety checks of a CI/CD pipeline, where they assist in automating code quality and safety checks.
 
 Static analysis tools work differently depending on their purpose and the language they are made for.
 Linters such as Pylint for Python check the code for errors, violations of a coding standard, and code smells without running it~\cite{pylint}.
-On a technicla level, a linter first parses the source code into an abstract syntax tree (AST)
+On a technical level, a linter first parses the source code into an abstract syntax tree (AST)
 An AST is a representation of the syntactic structure of the program, the linter then runs a set of checkers that visit the nodes of the tree and report those matching an identified problematic pattern.
 Some static analysis tools also allow developers to write their own checkers, which can help maintain a specific coding standard across teams.
 
@@ -243,34 +233,26 @@ Infer and CodeQL, the two tools used in this thesis, belong to this latter categ
 
 \subsection{Infer}
 Infer is a collection of static tool analysis tools for a multitude of languages, Java being one of them.
-It was developed at Facebook, now Meta, where it runs as part of the continuous integration pipeline to check every code modification~\cite{infer}.
-Infer is bundled as a single program, but it contains a collection of static analysis tools, that each target a specific class of bugs.
-Infer allows different static analysis tools to be enabled, partly, due to not every tool being able to analyze every language.
+Infer allows different static analysis tools to be enabled, since not every tool can analyze every language.
 Unlike the linters described above, these checkers can reason about bugs that involve multiple methods in different files.
 For this thesis, RacerD was chosen.
 
 RacerD is a compositional data race detector for Java, developed by Blackshear et al. and published in 2018~\cite{blackshear2018racerd}.
 The tool computes a summary for each method, detailing the fields the method accesses together with the locks held and the threads it may run on.
 The tool can then reuse these summaries at call sites instead of reanalyzing the called methods.
-This makes the analysis fast enough to analyze code changes in a continuous integration environment, and it has been deployed internally at Facebook since 2017.
 RacerD only analyzes code that it believes may run concurrently, meaning classes that are annotated as \texttt{@ThreadSafe} or that use locks through the \texttt{synchronized} keyword~\cite{infer-racerd}.
 
-\begin{comment}
-The issue types most relevant to this thesis, and how they connect to the concurrency errors from the earlier section\ref{subsec:concurrency-errors} that they report, are the following:
-\begin{itemize}
-	\item \texttt{THREAD\_SAFETY\_VIOLATION} reports data races.
-	\item \texttt{LOCK\_\allowbreak CONSISTENCY\_\allowbreak VIOLATION} reports inconsistent locking.
-	\item \texttt{DEADLOCK} reports deadlocks.
-	\item \texttt{STARVATION} reports starvation.
-	It focuses on cases where a thread may be blocked for an unbounded time, for example by performing a blocking operation, such as I/O, \texttt{Thread.sleep}, or waiting on a future, while holding a lock that other threads need.
-\end{itemize}
-\end{comment}
+RacerD is designed to report high-confidence bugs rather than to prove the absence of races, it prioritises avoiding false positives over avoiding false negatives.
+It runs in Facebook's continuous integration on every code change, and during its first year of deployment it flagged more than 2,500 issues that were fixed by developers before reaching production.
+It was also used to support the conversion of the News Feed layout in the Facebook Android app from a single-threaded to a multi-threaded architecture.
+Around 50\% of the issues reported on a code change were fixed before the change was committed, but since developers may decline to fix a warning for reasons other than it being a false positive, the authors instead estimate the false positive rate to be around 20\%, altough they express that it cannot be known precisely.
+Only three missed races were reported from production during the migration, all caused by implementation errors in the tool, and the authors report no confirmed false negatives beyond these.
 
 \subsection{CodeQL}
 CodeQL is the second static analysis tool that is used.
 It is developed and maintained by GitHub~\cite{codeql-about}.
 CodeQL is a logic programming language, and its query language QL is declarative and object-oriented, compiling to Datalog~\cite{avgustinov2016ql,jåtten2025scalablethreadsafetyanalysisjava}.
-CodeQL works by constructing a database with a relational representation of the program, it contains the abstract syntax tree, name binding, and type information~\cite{codeql-about,avgustinov2016ql}.
+CodeQL works by constructing a database with a relational representation of the program, including the abstract syntax tree, name binding, and type information, among other things~\cite{codeql-about,avgustinov2016ql}.
 For compiled languages such as Java, the database is created by an extractor that observes the build of the project~\cite{codeql-about}.
 
 After the creation of the database developers are able to write queries that check certain conditions.
@@ -281,6 +263,20 @@ This makes possible to express conditions that span several methods~\cite{codeql
 
 The queries used for this benchmark originate from Jåtten et al., who encode a set of properties to ensure thread safety of Java classes~\cite{jåtten2025scalablethreadsafetyanalysisjava}.
 The queries identify classes that developers have marked as thread-safe with the \texttt{@ThreadSafe} annotation, but that are not thread-safe according to the Java memory model.
+
+J{\aa}tten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} used CodeQL to analyse the thread-safety of Java classes, and the queries they developed are the ones used in this thesis.
+Following the design guidelines of Java Concurrency in Practice~\cite{goetz2006jcip}, they define three properties that together ensure a class is free of data races under the Java memory model.
+The first is that class state must not escape, meaning that fields must be private.
+The second is that fields must be safely published, meaning that each field is initialised to its default value, final, or volatile.
+The third is that conflicting field accesses must be protected by locks on the same monitor.
+The authors implement one CodeQL query for each of them, targeting classes annotated as \texttt{@ThreadSafe}.
+
+The queries were run on the 1,000 most popular Java repositories on GitHub, which together contain 3,632,865 classes, 1,992 of them annotated as \texttt{@ThreadSafe}, and they reported 3,893 alerts.
+A selection of five alerts was submitted as pull requests to Apache Flink, gRPC, and Jib, where the developers replied to all of them and one started a discussion on restructuring the code to fix the issue.
+The authors manually inspected 1,024 of the alerts and found 110 false positives, of which 1 came from the escaping query, 6 from the safe publication query, and 103 from the synchronization query.
+They attribute these to the use of thread-safe classes from libraries that the queries do not recognise, and to locking mechanisms outside the standard lock API, such as read-write and stamped locks.
+In contrast to the findings of the survey, the authors found that their queries had a low false positive rate, as 110 of the 1,024 inspected alerts, roughly 11\%, were false positives.
+The authors found 2 reasons for the amount of false positives: fields instantiated on thread-safe classes that their queries did not know to be thread-safe, and not using standard lock APIs/classes.
 
 \begin{comment}
 CodeQL reports the concurrency errors described in Section~\ref{subsec:concurrency-errors} with the following queries:
@@ -293,7 +289,7 @@ CodeQL reports the concurrency errors described in Section~\ref{subsec:concurren
 \end{comment}
 
 \section{Software quality metrics}
-Software quality is a multidimensional concept that means different things to different individuals~\cite{kitchenham1996}.
+Software quality is a multidimensional concept that has many facets~\cite{kitchenham1996}.
 A user may care about reliability and up-time.
 A developer might care about maintainability.
 An organisation could care about costs.

@@ -64,3 +64,10 @@ This perspective motivates RQ.2 and provides structural outcomes for the compari
 
 This addition fills the current motivational gap without implying that higher or lower Sokrates values establish that a program is better.
 If you revise RQ.2 later, consider wording it around “structural code characteristics” rather than “the structural code quality” to make the scope of these measures especially clear; this is an optional phrasing suggestion, not a change to the thesis source or an adopted research question.
+
+# Feedback: Background, line 15
+
+**Chapter and section:** Background, “Large Language Models in software engineering.”
+
+The sentence is not missing a verb: “number” is the verb, and “These” refers to the parameters mentioned immediately before.
+For clarity, you could write: “These parameters number in the billions for on-device models and in the trillions for frontier-lab models.”
