@@ -1,0 +1,84 @@
+# Methodology
+
+Manual inspection of a subset of the generated programs was performed to supplement the automated evaluation.
+The selection strategy was designed to ensure coverage across all ten model–client pairs and all three problem categories.
+
+For each model–client pair, three generations were selected from the Data Structures category, two from the Advanced Data Structures category, and four from the Novel Problems category. 
+The samples were selected such that every problem in the benchmark was represented at least once. 
+This resulted in nine generations per model–client pair and a total of 90 manually inspected programs. 
+An overview of the selected programs is provided in Appendix X. 
+All selected programs were drawn from the first generation run.
+Within each problem category, problems were randomly sampled without replacement. 
+Once all problems within a category had been selected, the sampling pool was replenished. 
+
+The manual inspection investigated three aspects of correctness: functional, concurrency, and adherence to the prompt requirements.
+Functional correctness concerned whether the generated program implemented the functionality specified in the problem description.
+Concurrency correctness concerned whether reported concurrency errors could be confirmed through manual inspection.
+Requirement adherence concerned whether the implementation complied with the explicit constraints specified in the prompt, such as restrictions on library usage.
+
+During the inspection, qualitative observations regarding implementation characteristics were also recorded, including naming conventions and the extent of code commenting.
+
+
+------------------------------------------------------------------------------------------
+# Results
+
+This section presents the findings from the manual inspection of 90 generated programs distributed across the model–client pairs and problem categories. 
+The programs were inspected with respect to functional correctness, reported concurrency errors, and adherence to the prompt requirements. Qualitative observations regarding implementation characteristics were also recorded.
+
+Of the 90 inspected programs, X failed to compile. 
+The majority of the compilation failures came from local models.
+The causes ranged from incorrect Java syntax to residual LLM output artefacts that had not been removed during preprocessing.
+
+In terms of functional correctness, the manually inspected programs generally exhibited a high degree of conformity with the problem specifications. 
+Across the inspected implementations, the requested interfaces, methods, and fields were largely present, and the implementations generally provided the intended functionality. 
+The shortcomings identified during manual inspection were predominantly related to concurrency correctness and adherence to the implementation requirements rather than the functionality of the programs themselves.
+
+Concurrency errors were reported in X of the inspected programs. 
+Among the reported errors, one was identified as a potential false positive. 
+This case concerned an implementation that employed a custom synchronization mechanism rather than relying on standard Java synchronization primitives. 
+No previously unreported concurrency errors were identified during the manual inspection.
+
+A recurring concurrency error observed across multiple generations concerned unsafe publication. An example from [generation identifier] is presented in Listing X.
+
+Listing X
+
+private long clockEra;
+private long lastTick;
+
+public ConcurrentDelayQueue() {
+    lastTick = System.nanoTime();
+}
+
+private static boolean unsignedLess(long a, long b) {
+    return (a ^ Long.MIN_VALUE) < (b ^ Long.MIN_VALUE);
+}
+
+private TimePoint now() {
+    synchronized (clockMonitor) {
+        long tick = System.nanoTime();
+
+        if (unsignedLess(tick, lastTick)) {
+            clockEra++;
+        }
+
+        lastTick = tick;
+        return new TimePoint(clockEra, tick);
+    }
+}
+
+In this implementation, the initialization of the field and its subsequent access by other threads lack a guaranteed happens-before relationship. 
+Similar instances were identified across multiple generations, making unsafe publication the most frequently observed concurrency error pattern during manual inspection.
+
+Regarding requirement adherence, X programs contained library imports that violated the explicit requirements of the prompt. The imported packages varied across generations, ranging from standard Java packages, such as java.lang.*, to references to non-existent libraries.
+
+The extent of the commenting code also varied considerably, ranging from non-existing to multiple comments per function.
+
+------------------------------------------------------------------------------------------
+
+# Discusssion
+Things to talk about in discussion:
+	- Granularity of concurrency.
+	- Random empty class.
+	- Different definiation of concurrency
+		- Relied on the caller to safely publish the class.
+		- If defined in the prompt, may exhibit fewer errors.

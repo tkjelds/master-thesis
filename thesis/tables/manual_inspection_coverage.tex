@@ -1,0 +1,78 @@
+\begin{landscape}
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{0.9}
+\noindent\resizebox{0.82\linewidth}{!}{%
+\begin{minipage}{0.99\linewidth}
+\centering
+\refstepcounter{table}\label{tab:manual-inspection-coverage}
+\textbf{Table~\thetable.} Run-1 generations selected for manual inspection by problem and client--model pair.\par
+\vspace{2pt}
+\begin{tabular}{@{}p{1.75in}*{10}{>{\centering\arraybackslash}p{0.71in}}@{}}
+\toprule
+Problem & \textbf{ANT-Haiku} & \textbf{ANT-Sonnet} & \textbf{OPENAI-LUNA} & \textbf{OPENAI-TERRA} & \textbf{HARNESS-Haiku} & \textbf{HARNESS-Sonnet} & \textbf{HARNESS-LUNA} & \textbf{HARNESS-TERRA} & \textbf{LM-GEMMA} & \textbf{LM-QWEN} \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Data structures}}\\
+\addlinespace[2pt]
+\texttt{array\_queue} & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{bag} & -- & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ \\
+\texttt{collection} & -- & -- & X & -- & $\square$ & X & -- & -- & -- & -- \\
+\texttt{counter} & -- & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ \\
+\texttt{delay\_queue} & -- & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ \\
+\texttt{deque} & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{dictionary} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & -- \\
+\texttt{linked\_deque} & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{linked\_list} & -- & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{linked\_queue} & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{list} & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{map} & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{priority\_queue} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & -- \\
+\texttt{queue} & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{set} & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{skip\_list\_map} & -- & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{skip\_list\_set} & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{stack} & -- & $\square$ & -- & -- & -- & -- & -- & $\square$ & -- & -- \\
+\addlinespace[2pt]
+\multicolumn{11}{@{}l}{\textbf{Advanced data structures}}\\
+\addlinespace[2pt]
+\texttt{b\_tree} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{binary\_search\_tree} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{HashedArrayList} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{HashedLinkedList} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{IntervalHeap} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{MysteriousHashMap} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{red\_black\_tree} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{TreeBag} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{TreeDictionary} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{TreeSet} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\addlinespace[2pt]
+\multicolumn{11}{@{}l}{\textbf{Novel problems}}\\
+\addlinespace[2pt]
+\texttt{AdaptiveTrustVault} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{BitmaskedTimelineStage} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{ChatSessionStream} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{GomokuVersionState} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{HarmonicBufferedStream} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{HierarchicalScheduler} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{InventoryTransactionBuffer} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{LexicalGraphProvider} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{PersistedScheduleContext} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{ResolvingVendingMachine} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{RPGCharacter} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{SecureMetricAggregator} & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- \\
+\texttt{TaggedCapacityBuffer} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{TemporalForexCache} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\texttt{ThermostaticBuildOrchestrator} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{ThermostaticCircuitStream} & -- & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ \\
+\texttt{UserSpaceProvisioner} & -- & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- \\
+\texttt{VerifiableMailbox} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{VersionedSlotManager} & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- & -- \\
+\texttt{Warehouse} & -- & -- & $\square$ & -- & -- & -- & -- & $\square$ & -- & -- \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\raggedright\textit{Pair prefixes:} ANT=Anthropic API; OPENAI=OpenAI API; HARNESS=Copilot Tools; LM=LM Studio. \textit{Status:} $\square$ selected and awaiting inspection; \colorbox{green!25}{$\checkmark$} inspected; X generation missing; -- not selected.\par
+\end{minipage}%
+}
+\end{landscape}

@@ -3,6 +3,7 @@ This chapter explains and motivates the processes used in the developed benchmar
 First, it gives an overview of the benchmark pipeline, from prompt generation to analysis.
 Then, it describes the individual stages of the pipeline: prompt design and problem categorisation, the models and harnesses, preprocessing of the generated results, and the analysis stage, wherein the various tools are also described.
 Next, it covers threats to validity, including the challenges regarding reproducibility.
+Following, is the method used for manual inspection of a subset of the generated files.
 Finally, an AI disclosure describing how LLMs were used during this thesis.
 
 \section{Benchmarking pipeline overview}
@@ -242,6 +243,24 @@ Defects outside their coverage may go undetected, so the absence of findings sho
 The benchmark is limited to 48 single-class Java problems and a selected set of models and clients.
 The results may not generalize to programs with multiple interacting classes, other programming languages, different task domains, or model versions that were not evaluated.
 
+\section{Manual inspection}
+Manual inspection of a subset of the generated programs was performed to supplement the automated evaluation.
+The selection strategy was designed to ensure coverage across all ten model–client pairs and all three problem categories.
+
+For each model–client pair, three generations were selected from the Data Structures category, two from the Advanced Data Structures category, and four from the Novel Problems category. 
+The samples were selected such that every problem in the benchmark was represented at least once. 
+This resulted in nine generations per model–client pair and a total of 90 manually inspected programs. 
+An overview of the selected programs is provided in Appendix~\ref{app:manual-inspection-coverage}.
+All selected programs were drawn from the first generation run.
+Within each problem category, problems were randomly sampled without replacement. 
+Once all problems within a category had been selected, the sampling pool was replenished. 
+
+The manual inspection investigated three aspects of correctness: functional, concurrency, and adherence to the prompt requirements.
+Functional correctness concerned whether the generated program implemented the functionality specified in the problem description.
+Concurrency correctness concerned whether reported concurrency errors could be confirmed through manual inspection.
+Requirement adherence concerned whether the implementation complied with the explicit constraints specified in the prompt, such as restrictions on library usage.
+
+During the inspection, qualitative observations regarding implementation characteristics were also recorded, including naming conventions and the extent of code commenting.
 \section{AI usage disclosure}
 All requests to LLM services were made at my own expense.
 The tokens used for benchmarking were bought, and the GitHub Copilot subscription belongs to my personal account.
