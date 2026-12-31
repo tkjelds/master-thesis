@@ -18,7 +18,7 @@ During training, the model adjusts its parameter values to better reflect patter
 Before training, the data is preprocessed through a process called tokenization.
 Tokenization is a text-embedding method in which raw text is converted into numerical IDs that neural networks can process.
 The tokenizer's vocabulary is the set of token units it can represent, with each unit associated with an integer ID.
-Each ID is a key into an embedding matrix, which mapsfsdfsadf the ID to a high-dimensional vector.
+Each ID is a key into an embedding matrix, which maps the ID to a high-dimensional vector.
 During training, the model adjusts these vectors so that tokens used in similar contexts lie closer together in the multidimensional space.
 Traditional word embeddings assign one context-independent vector to each word, whereas LLMs produce context-dependent representations for tokens based on their input context~\cite{peters2018deepcontextualized,zhao2023survey}.
 This initial stage of training an LLM is called pre-training.

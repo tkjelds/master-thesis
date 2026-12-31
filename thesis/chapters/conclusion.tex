@@ -5,18 +5,18 @@ The benchmark was ran with ten client--model pairs and three runs per problem, t
 The pipeline compiled the generated files, analyzed reported concurrency findings with CodeQL and Infer, measured structural characteristics with Sokrates, and recorded analysis runtime.
 
 Across frontier model--client pairs, pipeline pass@$3$ ranged from 21/48 to 29/48, while local models passed between 13 and 15 of the 48 problems.
-For RQ.1, CodeQL most frequently reported not-thread-safe findings and rarely reported escaping findings, whereas Infer reported more read/write races than unprotected writes.
+For \textbf{RQ.1}, CodeQL most frequently reported not-thread-safe findings and rarely reported escaping findings, whereas Infer reported more read/write races than unprotected writes.
 Advanced Data Structures had the highest findings-per-analyzed-program rates for both tools.
 As these are reported findings and have not been confirmed, they should not be taken as direct proof of an incorrect concurrent implementation.
 Although previous studies reported low false-positive rates for both tools, these findings still suggest that modern LLMs have room to improve in concurrent Java class generation.
-For RQ.2, Sokrates measures varied across task categories: mean LOC was generally highest for Advanced Data Structures, mean unit size was highest for Novel Problems, and mean conditional complexity was higher in Advanced Data Structures and Novel Problems than in Data Structures.
+For \textbf{RQ.2}, Sokrates measures varied across task categories: mean LOC was generally highest for Advanced Data Structures, mean unit size was highest for Novel Problems, and mean conditional complexity was higher in Advanced Data Structures and Novel Problems than in Data Structures.
 No observable difference was found between the client-model pairs.
-For RQ.3, matched API and harness results showed no consistent difference, so neither client type had a demonstrated general advantage.
+For \textbf{RQ.3}, matched API and harness results showed no consistent difference, so neither client type had a demonstrated general advantage.
 Further investigation into harness capabilities using custom tools could provide a clearer picture of potential performance improvements.
-For RQ.4, the reported mean analysis runtime was 85.32 seconds, below the 3.4-minute reference on the tested setup.
+For \textbf{RQ.4}, the reported mean analysis runtime was 85.32 seconds, below the 3.4-minute reference on the tested setup.
 This suggests potential for using the pipeline in a CI/CD environment to catch concurrency errors early.
 
 Future work could manually review samples of CodeQL and Infer results, focusing on hotspot programs and programs with no reported findings, to better understand whether the findings are related to the prompt specification or other factors.
 A future benchmark could combine static analysis with bounded model checking, such as Java Pathfinder, to get a more holistic view of concurrent code generation.
-To better test the capabilities of the harness clients, one could develop a runnable tool that provides analyzer feedback, ideally resulting in fewer reported errors.
+To better test the capabilities of the harness clients, one could develop a runnable tool that provides CodeQL and Infer feedback, ideally resulting in fewer reported errors.
 

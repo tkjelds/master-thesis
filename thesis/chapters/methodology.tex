@@ -2,8 +2,8 @@
 This chapter explains and motivates the processes used in the developed benchmark.
 First, it gives an overview of the benchmark pipeline, from prompt generation to analysis.
 Then, it describes the individual stages of the pipeline: prompt design and problem categorisation, the models and harnesses, preprocessing of the generated results, and the analysis stage, wherein the various tools are also described.
-Next, it covers threats to validity, including the challenges regarding reproducibility.
 Following, is the method used for manual inspection of a subset of the generated files.
+Next, it covers threats to validity, including the challenges regarding reproducibility.
 Finally, an AI disclosure describing how LLMs were used during this thesis.
 
 \section{Benchmarking pipeline overview}
@@ -225,24 +225,6 @@ The unit size is the number of lines of code in a unit, and the conditional comp
 For both, the total, maximum, and mean over the units of the file are stored.
 The analysis is rejected if the number of exported units does not match the number that Sokrates reports, so that incomplete metrics are not stored.
 
-\section{Threats to validity}
-Reproducibility is a challenge in LLM benchmarking because the same prompt can produce different outputs when submitted to the same model at different times.
-Rerunning the full benchmark is therefore likely to produce different results.
-To support reproducibility, the pipeline is divided into separate stages.
-Given the same input, every stage except code generation produces the same result.
-Post-training is also a common part of a models life-cycle, resulting in altered weights, culminating in worse reproducibility.
-If benchmark prompts or generated outputs are included in training data, exposure to the tasks could increase the likelihood that a model recalls them, rather than reason about concurrency.
-
-The number of generated programs is another threat to validity.
-Manually checking every file for functional correctness and identifying all false-positive and false-negative analyzer results is infeasible.
-As a result, many files have not been reviewed manually, and the evaluation relies primarily on static-analysis tools to identify concurrency errors.
-CodeQL and Infer were selected in part because previous work reports low false-positive rates for both tools.
-However, CodeQL's custom queries and Infer's configured checkers cover only selected classes of concurrency defects.
-Defects outside their coverage may go undetected, so the absence of findings should not be interpreted as ultimate evidence that a class is thread-safe.
-
-The benchmark is limited to 48 single-class Java problems and a selected set of models and clients.
-The results may not generalize to programs with multiple interacting classes, other programming languages, different task domains, or model versions that were not evaluated.
-
 \section{Manual inspection}
 Manual inspection of a subset of the generated programs was performed to supplement the automated evaluation.
 The selection strategy was designed to ensure coverage across all ten model–client pairs and all three problem categories.
@@ -261,6 +243,24 @@ Concurrency correctness concerned whether reported concurrency errors could be c
 Requirement adherence concerned whether the implementation complied with the explicit constraints specified in the prompt, such as restrictions on library usage.
 
 During the inspection, qualitative observations regarding implementation characteristics were also recorded, including naming conventions and the extent of code commenting.
+
+\section{Threats to validity}
+Reproducibility is a challenge in LLM benchmarking because the same prompt can produce different outputs when submitted to the same model at different times.
+Rerunning the full benchmark is therefore likely to produce different results.
+To support reproducibility, the pipeline is divided into separate stages.
+Given the same input, every stage except code generation produces the same result.
+Post-training is also a common part of a models life-cycle, resulting in altered weights, culminating in worse reproducibility.
+If benchmark prompts or generated outputs are included in training data, exposure to the tasks could increase the likelihood that a model recalls them, rather than reason about concurrency.
+
+The number of generated programs is another threat to validity.
+Manually checking every file for functional correctness and identifying all false-positive and false-negative analyzer results is infeasible.
+As a result, many files have not been reviewed manually, and the evaluation relies primarily on static-analysis tools to identify concurrency errors.
+CodeQL and Infer were selected in part because previous work reports low false-positive rates for both tools.
+However, CodeQL's custom queries and Infer's configured checkers cover only selected classes of concurrency defects.
+Defects outside their coverage may go undetected, so the absence of findings should not be interpreted as ultimate evidence that a class is thread-safe.
+
+The benchmark is limited to 48 single-class Java problems and a selected set of models and clients.
+The results may not generalize to programs with multiple interacting classes, other programming languages, different task domains, or model versions that were not evaluated.
 \section{AI usage disclosure}
 All requests to LLM services were made at my own expense.
 The tokens used for benchmarking were bought, and the GitHub Copilot subscription belongs to my personal account.

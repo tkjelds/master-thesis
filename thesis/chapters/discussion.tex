@@ -12,7 +12,7 @@ This conclusion is based in part on the pass\@3 results: GPT-Luna-6 had the high
 Additionally, as shown in the Results chapter, there was no consistent pattern of the API outperforming the harness or vice versa.
 The same pattern holds for the collected code-quality metrics, for which we also observed no clear evidence of a difference between the two client styles.
 
-Model families are generally released in performance tiers (for example, Sol > Terra > Luna and Opus > Sonnet > Haiku).
+Model families are generally released in performance tiers (for example, Sol $>$ Terra $>$ Luna and Opus $>$ Sonnet $>$ Haiku).
 However, we did not observe this tiered performance pattern in our results: GPT-Luna-6 had the highest pass\@3 rate, despite being in the lowest tier of the GPT model family.
 We found a clear separation in performance between the local LLMs and the frontier models tested.
 Local models had substantially lower compilation and pass\@3 rates, indicating a large performance gap.
@@ -24,21 +24,6 @@ Ideally, this would create a feedback loop in which the model generates a possib
 This might create a clear distinction between the tested clients, but it would also increase the token cost of generation because the program would be generated repeatedly.
 Other side effects are also possible, such as the model amending the program in a way that violates the specification while attempting to fix the reported findings.
 
-\section{Problem categories}
-The problem categories were designed to represent an intended progression in difficulty, with a basis on presumed inclusion in the LLM training set.
-Across runs 1--3, the pass rate for Advanced Data Structures was slightly higher than for Data Structures, while Novel Problems had a lower pass rate than both.
-
-The category patterns also depend on which outcome is considered.
-Advanced Data Structures had the highest CodeQL and Infer findings-per-analyzed-program rates, whereas Results reports the highest share of programs with any CodeQL finding for Novel Problems.
-Generally advanced data structures and novel problems had higher reported error findings, showing a potential separation between them and the data structure category.
-Thus, the results do not support a simple ordering in which each category is consistently more difficult than the previous one.
-
-The heatmaps identify \texttt{HashedArrayList} in Advanced Data Structures and \texttt{HierarchicalScheduler} in Novel Problems as problem-level hotspots.
-These hotspots are candidates for further investigation, but the aggregate findings do not establish their causes.
-One possible factor to examine is whether the problem specifications posed different synchronization or implementation demands.
-Similarly, the absence of reported findings for \texttt{MysteriousHashMap}, \texttt{TreeSet}, and \texttt{TreeDictionary} in Advanced Data Structures warrants similar investigation.
-A follow-up could examine each generation alongside its prompt, specification, and generated code to determine whether these patterns persist across models and clients.
-
 \section{Distribution of errors}
 Jåtten et al.~\cite{jåtten2025scalablethreadsafetyanalysisjava} evaluated their CodeQL queries on the top 1,000 Java repositories on GitHub.
 They reported 3,893 alerts: 3,209 (82.4\%) for insufficient synchronization, 559 (14.4\%) for unsafe publication, and 125 (3.2\%) for escaping fields.
@@ -46,9 +31,9 @@ They reported 3,893 alerts: 3,209 (82.4\%) for insufficient synchronization, 559
 \input{figures/codeql_error_distribution_comparison.tex}
 
 Figure~\ref{fig:codeql-error-distribution-comparison} compares the relative shares of CodeQL finding categories in the two datasets.
-Jåtten et al. analyzed 3,632,865 Java classes across the top 1,000 GitHub repositories; the findings reported in their study came from 1,992 \texttt{@ThreadSafe}-annotated classes in 71 repositories.
-Across runs 1--3, CodeQL completed analysis for 1,214 compiled generated-program instances in our benchmark, yielding 5,705 findings in total.
-The largest difference was in the publication category: safe-publication findings accounted for 21.8\% of our findings, compared with 14.4\% unsafe-publication alerts in Jåtten et al., a difference of 7.5 percentage points.
+Jåtten et al. analyzed 3,632,865 Java classes across the top 1,000 GitHub repositories; the findings reported in their study came from 1,992 \texttt{@ThreadSafe}-annotated classes in 71 repositorines.
+Across runs 1--3, CodeQL completed analysis for 1,214 compiled generated-program instances in our benchmark, yielding 5,158 findings in total.
+The largest difference was in the publication category: safe-publication findings accounted for 20.6\% of our findings, compared with 14.4\% unsafe-publication alerts in Jåtten et al., a difference of 6.2 percentage points.
 The two datasets had the same category ordering, from the most to the least frequent finding type.
 
 One possible explanation for this shared ordering is that language models reproduce patterns found in human-written code, although this comparison cannot test whether training-data exposure caused the result.
@@ -96,10 +81,26 @@ Compilation establishes that a class can be built, but not that it behaves as re
 Functional correctness concerns whether the implementation meets its behavioral specification, while concurrency correctness concerns whether it remains safe under concurrent use.
 A generated class may also violate explicit prompt requirements, such as restrictions on external libraries or on using a global lock to serialize all operations.
 
+The observations made during manual inspection illustrate the distinction between these dimensions of correctness. 
+While the inspected implementations generally conformed to their functional specifications, shortcomings were primarily identified in relation to concurrency correctness and adherence to the prompt requirements. 
+
+One notable example beyond concurrency correctness, concerns the granularity of synchronization employed in the generated programs. 
+Several inspected implementations employed collection-wide synchronization using a single monitor, even when individual operations could potentially be executed concurrently. 
+An example of this was observed in a stack implementation, where read-only operations such as `peek()` were synchronized using the same monitor as `push()` and `pop()`. 
+While this synchronization strategy can ensure thread safety, it limits the degree of concurrency by preventing multiple readers from accessing the data structure simultaneously, even in the absence of a writer. 
+Future work could investigate the ability of LLMs to generate implementations that not only ensure thread safety but also satisfy explicit requirements regarding the degree of concurrent execution.
+
+Another observation was the range of output.
+As most generated programs fulfilled the specification set in the prompt and had a correct concurrent implementation.
+Others would contain contain just a class declaration without any implementation.
+Those generations do of course not emit any concurrency errors and are counted as passes by the automated pipeline, although they certainly do not fulfill the specification.
+This illustrates both a limitation of the automated evaluation and the range of possible outcomes, even from frontier LLMs. 
+From a software development perspective, the ability to generate complex and correct implementations does not necessarily imply the ability to do so consistently.
+An improvement on the current benchmark would be to employ a similar strategy as the class-eval benchmarks using a functional testing suite, comprised of unit test,for the generated programs~\cite{du2023classeval}.
+
 Evaluating these dimensions across a large corpus is challenging.
 The static analysis tools used in this thesis identify selected concurrency-related problems, but the absence of reported findings does not guarantee that a class is free of concurrency errors.
 The evaluation also does not directly establish functional correctness or comprehensive compliance with prompt requirements.
-
 
 Other benchmarks have explored using language models to support evaluation at scale.
 For example, ClassEval-Pro uses LLM judges to assess whether task skeletons and generated tests are compatible before evaluating generated solutions against the accepted tests~\cite{chen2026classevalpro}.

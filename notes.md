@@ -3,7 +3,7 @@
 # Related works
 
 ## LLM
-    - General theory
+    - General theory.md
     -  
 
 ## Concurrency

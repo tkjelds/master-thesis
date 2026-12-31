@@ -17,7 +17,7 @@ from pipeline.helpers import (
 )
 from pipeline.preprocessor.thread_safe import thread_safe_aliases
 
-CHECKERS = ["racerd", "starvation"]
+CHECKERS = ["racerd"]
 ISSUE_FIELDS = (
     "bug_type",
     "bug_type_hum",
@@ -54,7 +54,6 @@ def analyze_command(
         "run",
         "--no-default-checkers",
         "--racerd",
-        "--starvation",
         *(["--threadsafe-aliases", json.dumps(aliases)] if aliases else []),
         "--results-dir",
         str(results_dir),
@@ -182,7 +181,7 @@ def run(input_dir: Path, infer: str = "infer") -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run Infer's RacerD and starvation checkers and write per-model JSON reports."
+        description="Run Infer's RacerD checker and write per-model JSON reports."
     )
     parser.add_argument(
         "input_dir",
