@@ -26,6 +26,9 @@
 .pdf
 *.pdf
 !thesis/figures/*.pdf
+!Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_datastructures.pdf
+!Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_advanced_datastructures.pdf
+!Final_generations/visualisation/heatmaps/infer/infer_errors_heatmap_counts_avg_runs_1_3_novel_problems.pdf
 
 ## Bibliography auxiliary files (bibtex/biblatex/biber):
 *.bbl
